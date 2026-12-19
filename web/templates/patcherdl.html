@@ -8,57 +8,99 @@ BannerType=1
 {{/* prettier-ignore-end */}}
 {{ define "tpl" }}
   {{ $downEnabled := qb "SELECT value_int FROM system_settings WHERE name = 'patcher_download'" }}
-  <!--
-    RealistikDash was here.
-    I suck at design....
-    After 9 months its finally time to rearrange this template ~lenforiee
-  -->
   <div class="ui container">
     <div class="ui segment">
-      <div class="ui raised segments">
-        <h3 class="ui centered">
-          Akatsuki Patcher is a simple tool made to enhance your Akatsuki Relax
-          experience!
-          <br />
-          It restores critical features such as ranking panels to your relax
-          gameplay, sweetening the already great experience.
-          <br />
-          Simply run the executable, it will open osu! and restore the flavour
-          of normal gameplay!
-        </h3>
-        <div class="ui divider"></div>
-        <div class="ui stackable column grid">
-          <div class="eight wide column">
-            <h2 class="ui centered">Enable Relax Misses</h2>
-            <img src="/static/images/patcher/akatpatcher_misses.jpg" />
-          </div>
-          <div class="eight wide column">
-            <h2 class="ui centered">Show Relax Ranking Panels</h2>
-            <img src="/static/images/patcher/akatpatcher_panels.jpg" />
-          </div>
-        </div>
-        <div class="ui raised segments centered aligned">
-          <h4 class="ui horizontal divider header">
-            <i class="save icon"></i>
-            Download
-          </h4>
-          <h5>
-            Akatsuki Patcher is a single executable and requires no manual
-            client modification!
-          </h5>
-          {{ if not ($downEnabled.value_int.Bool) }}
-            <a class="ui green button disabled" href="#">
-              <i class="angle double down icon"></i>
-              Patcher is currently unavailable
+      <div class="ui stackable middle aligned two column grid">
+        <div class="column">
+          <h2 class="ui header">
+            {{ .T "Get more out of Relax and Autopilot" }}
+          </h2>
+          <p>
+            {{ .T "Akatsuki Patcher adds what osu! leaves out on these mods, such as misses and the ranking panel. It's a single program that starts osu! for you, so there's nothing to install." }}
+          </p>
+          {{ if $downEnabled.value_int.Bool }}
+            <a
+              class="ui large green button"
+              href="https://air_conditioning.akatsuki.gg/loader">
+              <i class="download icon"></i>
+              {{ .T "Download for Windows" }}
             </a>
           {{ else }}
-            <a
-              class="ui green button"
-              href="https://air_conditioning.akatsuki.gg/loader">
-              <i class="angle double down icon"></i>
-              Download Patcher
-            </a>
+            <button class="ui large disabled button" disabled>
+              {{ .T "Currently unavailable" }}
+            </button>
           {{ end }}
+          <p style="margin-top: 1em; color: var(--color-text-muted);">
+            {{ .T "The patcher sends us technical information, as described in our <a href='/doc/privacy'>privacy policy</a>." | html }}
+          </p>
+        </div>
+        <div class="column">
+          <img
+            class="ui fluid rounded image"
+            src="/static/images/patcher/akatpatcher_panels.jpg"
+            alt="{{ .T "The ranking panel after a Relax play, with the changes in rank, accuracy and pp" }}" />
+        </div>
+      </div>
+    </div>
+    <div class="ui segment">
+      <div class="ui stackable three column grid">
+        <div class="sixteen wide column">
+          <h2 class="ui header">{{ .T "What it adds" }}</h2>
+        </div>
+        <div class="column">
+          <h3 class="ui header">{{ .T "Misses and failing" }}</h3>
+          <p>
+            {{ .T "See your misses on Relax and Autopilot, and turn on failing if you want the challenge." }}
+          </p>
+        </div>
+        <div class="column">
+          <h3 class="ui header">{{ .T "Ranking panel" }}</h3>
+          <p>
+            {{ .T "After a play, see how it changed your rank, accuracy and pp." }}
+          </p>
+        </div>
+        <div class="column">
+          <h3 class="ui header">{{ .T "Live pp" }}</h3>
+          <p>
+            {{ .T "Watch your pp while you play. The in-game leaderboard can rank your play by pp too." }}
+          </p>
+        </div>
+        <div class="column">
+          <h3 class="ui header">{{ .T "Hit errors" }}</h3>
+          <p>
+            {{ .T "Show your unstable rate, and mark misaimed and mistimed taps on the hit error bar." }}
+          </p>
+        </div>
+        <div class="column">
+          <h3 class="ui header">{{ .T "Cursor and sliders" }}</h3>
+          <p>
+            {{ .T "Change the size and color of your cursor trail, use shaders, and adjust how sliders look." }}
+          </p>
+        </div>
+        <div class="column">
+          <h3 class="ui header">{{ .T "Song select" }}</h3>
+          <p>
+            {{ .T "Switch leaderboards by turning Relax or Autopilot on, and copy the mods of any score." }}
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="ui segment">
+      <div class="ui stackable grid">
+        <div class="sixteen wide column">
+          <h2 class="ui header">{{ .T "How to start" }}</h2>
+          <ol class="ui list">
+            <li>{{ .T "Download the patcher and open it." }}</li>
+            <li>
+              {{ .T "Press Launch. It starts osu! and connects you to Akatsuki." }}
+            </li>
+            <li>
+              {{ .T "In osu!'s options, go to Akatsuki to choose what you want to use." }}
+            </li>
+          </ol>
+          <p>
+            {{ .T "Something not working? See <a href='/doc/patcher_troubleshooting'>troubleshooting</a>." | html }}
+          </p>
         </div>
       </div>
     </div>
