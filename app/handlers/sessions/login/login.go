@@ -16,6 +16,7 @@ import (
 	"github.com/osuAkatsuki/hanayo/app/states/services"
 	au "github.com/osuAkatsuki/hanayo/app/usecases/auth"
 	"github.com/osuAkatsuki/hanayo/app/usecases/auth/cryptography"
+	"github.com/osuAkatsuki/hanayo/app/usecases/limits"
 	lu "github.com/osuAkatsuki/hanayo/app/usecases/localisation"
 	su "github.com/osuAkatsuki/hanayo/app/usecases/sessions"
 	tu "github.com/osuAkatsuki/hanayo/app/usecases/templates"
@@ -62,14 +63,36 @@ func LoginSubmitHandler(c *gin.Context) {
 	)
 	data.Privileges = common.UserPrivileges(data.pRaw)
 
-	switch {
-	case err == sql.ErrNoRows:
-		tu.SimpleReply(c, msg.ErrorMessage{lu.T(c, "Incorrect username or password.")})
-		return
-	case err != nil:
+	if err != nil && err != sql.ErrNoRows {
 		c.Error(err)
 		slog.ErrorContext(c, err.Error())
 		eh.Resp500(c)
+		return
+	}
+	accountExists := err == nil
+
+	address := su.ClientIP(c)
+	if allowed, err := limits.AllowLogin(address, data.ID); err != nil {
+		c.Error(err)
+		slog.ErrorContext(c, err.Error())
+		eh.Resp500(c)
+		return
+	} else if !allowed {
+		slog.WarnContext(c, "Refused a login after too many wrong passwords", "user_id", data.ID)
+		tu.SimpleReply(c, msg.ErrorMessage{lu.T(c, "There were too many wrong passwords from your network. Please try again in an hour.")})
+		return
+	}
+	countWrongPassword := func() {
+		passwordMD5 := cryptography.MakeMD5(c.PostForm("password"))
+		if err := limits.CountWrongPassword(address, strings.ToLower(strings.TrimSpace(u)), passwordMD5); err != nil {
+			c.Error(err)
+			slog.ErrorContext(c, err.Error())
+		}
+	}
+
+	if !accountExists {
+		countWrongPassword()
+		tu.SimpleReply(c, msg.ErrorMessage{lu.T(c, "Incorrect username or password.")})
 		return
 	}
 
@@ -85,6 +108,7 @@ func LoginSubmitHandler(c *gin.Context) {
 			"input_username",
 			data.Username,
 		)
+		countWrongPassword()
 		tu.SimpleReply(c, msg.ErrorMessage{lu.T(c, "Incorrect username or password.")})
 		return
 	}
