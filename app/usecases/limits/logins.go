@@ -2,69 +2,144 @@ package limits
 
 import (
 	"crypto/md5"
-	"database/sql"
 	"encoding/hex"
+	"errors"
 	"net/netip"
+	"strconv"
 	"time"
 
 	"github.com/osuAkatsuki/hanayo/app/states/services"
 	"gopkg.in/redis.v5"
 )
 
-// bancho-service-rs and score-service-rs use the same counts, so that nobody can go
-// on guessing in the game. The key, the fingerprints and the limits have to match.
+// The game server, the score server and the admin panel use the same counts, so that
+// nobody can go on guessing in another place. The keys, the fingerprints and the
+// limits have to match theirs.
 const (
-	wrongPasswordsPerAddress      = 20
-	wrongPasswordsPerKnownAddress = 100
-	wrongPasswordWindow           = time.Hour
+	wrongPasswordsPerAddress        = 20
+	wrongPasswordsPerAccount        = 10
+	wrongPasswordsPerTrustedAddress = 100
+	wrongPasswordWindow             = time.Hour
 )
 
-// AllowLogin has to be asked before checking the password of somebody who logs in.
-// Addresses that the account was used from before can guess more, so that somebody
-// else in a shared network can't easily lock its players out. userID is 0 if there
-// is no such account.
-func AllowLogin(address string, userID int) (bool, error) {
-	wrong, err := services.RD.SCard(wrongPasswordsKey(address)).Result()
-	if err != nil || wrong < wrongPasswordsPerAddress {
-		return err == nil, err
-	}
-	if wrong >= wrongPasswordsPerKnownAddress {
-		return false, nil
-	}
+var (
+	// ErrCaptchaNeeded means that a login is only possible with a solved captcha, or
+	// from an address that the account was used from before.
+	ErrCaptchaNeeded         = errors.New("a captcha is needed after too many wrong passwords")
+	ErrTooManyWrongPasswords = errors.New("too many wrong passwords")
+)
 
-	err = services.DB.QueryRow("SELECT 1 FROM ip_user WHERE userid = ? AND ip = ?", userID, address).Scan(new(int))
-	if err == sql.ErrNoRows {
-		return false, nil
-	}
-	return err == nil, err
+// LoginAttempt counts as a wrong password until Succeeded is called. Counting only
+// after checking the password would let many guesses through at the same moment.
+type LoginAttempt struct {
+	keys        []string
+	fingerprint string
 }
 
-// CountWrongPassword counts a wrong password once, however often it's tried: after a
-// password change, a running game goes on sending the old one.
-func CountWrongPassword(address string, account string, passwordMD5 string) error {
-	key := wrongPasswordsKey(address)
+// BeginLogin has to be called before checking a password. It counts the password once
+// for the address and once for the account, however often it's tried: after a password
+// change, a running game goes on sending the old one. userID is 0 and name is what was
+// entered if there is no such account.
+func BeginLogin(address string, userID int, name string, passwordMD5 string, captchaSolved bool) (LoginAttempt, error) {
+	account := name
+	keys := []string{addressKey(address)}
+	if userID != 0 {
+		account = strconv.Itoa(userID)
+		keys = append(keys, accountKey(userID))
+	}
+	attempt := LoginAttempt{fingerprint: fingerprint(account, passwordMD5)}
+
+	added := make([]*redis.IntCmd, len(keys))
+	counts := make([]*redis.IntCmd, len(keys))
 	_, err := services.RD.TxPipelined(func(pipe *redis.Pipeline) error {
-		pipe.SAdd(key, fingerprint(account, passwordMD5))
-		pipe.Expire(key, wrongPasswordWindow)
+		for i, key := range keys {
+			added[i] = pipe.SAdd(key, attempt.fingerprint)
+			pipe.Process(redis.NewIntCmd("expire", key, int(wrongPasswordWindow.Seconds()), "nx"))
+			counts[i] = pipe.SCard(key)
+		}
+		return nil
+	})
+	if err != nil {
+		return attempt, err
+	}
+	for i, key := range keys {
+		if added[i].Val() == 1 {
+			attempt.keys = append(attempt.keys, key)
+		}
+	}
+
+	if counts[0].Val() > wrongPasswordsPerTrustedAddress {
+		return attempt, firstError(attempt.Succeeded(), ErrTooManyWrongPasswords)
+	}
+	tooMany := counts[0].Val() > wrongPasswordsPerAddress ||
+		userID != 0 && counts[1].Val() > wrongPasswordsPerAccount
+	if !tooMany || captchaSolved {
+		return attempt, nil
+	}
+	known, err := isKnownAddress(userID, address)
+	if err != nil || known {
+		return attempt, err
+	}
+	return attempt, firstError(attempt.Succeeded(), ErrCaptchaNeeded)
+}
+
+// Succeeded takes the attempt back, because its password wasn't wrong.
+func (a LoginAttempt) Succeeded() error {
+	if len(a.keys) == 0 {
+		return nil
+	}
+	_, err := services.RD.TxPipelined(func(pipe *redis.Pipeline) error {
+		for _, key := range a.keys {
+			pipe.SRem(key, a.fingerprint)
+		}
 		return nil
 	})
 	return err
 }
 
-// fingerprint is so short that many passwords share it, so it can't reveal one.
-func fingerprint(account string, passwordMD5 string) string {
-	sum := md5.Sum([]byte(account + ":" + passwordMD5))
-	return hex.EncodeToString(sum[:2])
-}
-
-// wrongPasswordsKey counts an IPv6 network as one, because one customer gets all of it.
-func wrongPasswordsKey(address string) string {
-	if ip, err := netip.ParseAddr(address); err == nil {
-		ip = ip.Unmap().WithZone("")
-		address = ip.String()
-		if ip.Is6() {
-			address = netip.PrefixFrom(ip, 64).Masked().String()
+func firstError(errs ...error) error {
+	for _, err := range errs {
+		if err != nil {
+			return err
 		}
 	}
-	return "akatsuki:wrong_passwords:" + address
+	return nil
+}
+
+func isKnownAddress(userID int, address string) (bool, error) {
+	var known []string
+	err := services.DB.Select(&known, "SELECT ip FROM ip_user WHERE userid = ?", userID)
+	for _, k := range known {
+		if network(k) == network(address) {
+			return true, nil
+		}
+	}
+	return false, err
+}
+
+func addressKey(address string) string {
+	return "akatsuki:wrong_passwords:address:" + network(address)
+}
+
+func accountKey(userID int) string {
+	return "akatsuki:wrong_passwords:account:" + strconv.Itoa(userID)
+}
+
+// fingerprint is long enough that nobody can choose guesses that count as one.
+func fingerprint(account string, passwordMD5 string) string {
+	sum := md5.Sum([]byte(account + ":" + passwordMD5))
+	return hex.EncodeToString(sum[:8])
+}
+
+// network counts an IPv6 network as one address, because one customer gets all of it.
+func network(address string) string {
+	ip, err := netip.ParseAddr(address)
+	if err != nil {
+		return address
+	}
+	ip = ip.Unmap().WithZone("")
+	if ip.Is6() {
+		return netip.PrefixFrom(ip, 64).Masked().String()
+	}
+	return ip.String()
 }

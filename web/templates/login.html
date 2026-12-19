@@ -46,6 +46,17 @@ BannerType=1
                 name="redir"
                 value="{{ or (.Gin.Query "redir") .FormData.redir }}" />
               {{ ieForm .Gin }}
+              {{ if .RequestInfo.captcha }}
+                <div class="field">
+                  <div
+                    class="g-recaptcha"
+                    data-sitekey="{{ config "RECAPTCHA_SITE_KEY" }}"></div>
+                  <script
+                    src="https://www.google.com/recaptcha/api.js"
+                    async
+                    defer></script>
+                </div>
+              {{ end }}
             </form>
           </div>
           <div class="ui right aligned segment">
