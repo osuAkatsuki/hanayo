@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/osuAkatsuki/hanayo/app/states/services"
+	"golang.org/x/exp/slog"
 	"gopkg.in/redis.v5"
 )
 
@@ -33,6 +34,8 @@ var (
 // LoginAttempt counts as a wrong password until Succeeded is called. Counting only
 // after checking the password would let many guesses through at the same moment.
 type LoginAttempt struct {
+	address     string
+	userID      int
 	counted     []countedKey
 	fingerprint string
 }
@@ -49,7 +52,11 @@ type countedKey struct {
 // for the username or email address that was entered.
 func BeginLogin(address string, userID int, entered string, passwordMD5 string, captchaSolved bool) (LoginAttempt, error) {
 	account := accountName(userID, entered)
-	attempt := LoginAttempt{fingerprint: fingerprint(account, passwordMD5)}
+	attempt := LoginAttempt{
+		address:     address,
+		userID:      userID,
+		fingerprint: fingerprint(account, passwordMD5),
+	}
 	mayGoOn := func() (bool, error) {
 		if captchaSolved {
 			return true, nil
@@ -70,7 +77,7 @@ func BeginLogin(address string, userID int, entered string, passwordMD5 string, 
 			return attempt, err
 		}
 		if len(attempt.counted) == 1 && count > wrongPasswordsPerTrustedAddress {
-			return attempt, firstError(attempt.Succeeded(), ErrTooManyWrongPasswords)
+			return attempt, firstError(attempt.refuse(), ErrTooManyWrongPasswords)
 		}
 		if count <= limited.limit {
 			continue
@@ -78,7 +85,7 @@ func BeginLogin(address string, userID int, entered string, passwordMD5 string, 
 		if allowed, err := mayGoOn(); err != nil {
 			return attempt, err
 		} else if !allowed {
-			return attempt, firstError(attempt.Succeeded(), ErrCaptchaNeeded)
+			return attempt, firstError(attempt.refuse(), ErrCaptchaNeeded)
 		}
 	}
 	return attempt, nil
@@ -97,6 +104,32 @@ func (a *LoginAttempt) count(key string) (int64, error) {
 	}
 	a.counted = append(a.counted, countedKey{key, added.Val() == 1})
 	return count.Val(), nil
+}
+
+// Failed logs a wrong password. The same one is only logged once an hour.
+func (a LoginAttempt) Failed() {
+	for _, counted := range a.counted {
+		if counted.isNew {
+			a.log(false)
+			return
+		}
+	}
+}
+
+func (a LoginAttempt) refuse() error {
+	a.log(true)
+	return a.Succeeded()
+}
+
+// log never includes what was entered, because people sometimes type their password
+// into the wrong field. Lines with this event are kept for a shorter time than others,
+// because of the address (see config/loki in hetzner-infra).
+func (a LoginAttempt) log(refused bool) {
+	attributes := []any{"event", "failed_login", "ip", a.address, "refused", refused}
+	if a.userID != 0 {
+		attributes = append(attributes, "user_id", a.userID)
+	}
+	slog.Warn("Failed login", attributes...)
 }
 
 // Succeeded takes the attempt back, because its password wasn't wrong.
