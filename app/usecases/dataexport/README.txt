@@ -46,10 +46,13 @@ WHAT'S NOT IN HERE
   and your profile background, which is on your profile.
 - Your password, which we only store in a form that nobody can read, and your
   login tokens.
-- Screenshots you uploaded from the game. We don't store who uploaded them.
+- Screenshots you uploaded from the game. Their names are random, and only our
+  servers' logs, which we delete after a year at most, say who uploaded which one.
+  If you send us the link to a screenshot that shows you, we can delete it.
 - Reports about you, to protect the people who sent them.
-- Who paid for your Akatsuki+. That can be somebody else, so we don't show their
-  details.
+- Who paid for your Akatsuki+, because that can be somebody else. If you paid
+  yourself, write to us from the email address of your PayPal account, and we'll
+  send you those details.
 - Identifiers of your devices and browsers, information that we use to find
   cheating, and our staff's notes. We keep these, but don't share them, because
   that would help people get around our rules.
