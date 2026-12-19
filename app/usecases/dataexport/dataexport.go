@@ -4,6 +4,7 @@ package dataexport
 import (
 	"archive/zip"
 	"bufio"
+	"bytes"
 	"context"
 	_ "embed"
 	"encoding/json"
@@ -90,11 +91,11 @@ func encodeRow(columns []string, values []interface{}) ([]byte, error) {
 		if text, ok := value.([]byte); ok {
 			value = string(text)
 		}
-		encodedName, err := json.Marshal(column)
+		encodedName, err := encode(column)
 		if err != nil {
 			return nil, err
 		}
-		encodedValue, err := json.Marshal(value)
+		encodedValue, err := encode(value)
 		if err != nil {
 			return nil, err
 		}
@@ -106,4 +107,15 @@ func encodeRow(columns []string, values []interface{}) ([]byte, error) {
 		row = append(row, encodedValue...)
 	}
 	return append(row, '}'), nil
+}
+
+// encode leaves characters such as < readable, which json.Marshal would escape.
+func encode(value interface{}) ([]byte, error) {
+	var encoded bytes.Buffer
+	encoder := json.NewEncoder(&encoded)
+	encoder.SetEscapeHTML(false)
+	if err := encoder.Encode(value); err != nil {
+		return nil, err
+	}
+	return bytes.TrimSuffix(encoded.Bytes(), []byte("\n")), nil
 }

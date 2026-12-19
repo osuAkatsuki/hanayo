@@ -41,6 +41,10 @@ var tables = []table{
 		FROM user_tourmnt_badges ub
 		JOIN tourmnt_badges b ON b.id = ub.badge
 		WHERE ub.user = :user_id`},
+	{"owned_clan.json", `
+		SELECT name, tag, description, icon, background, invite
+		FROM clans
+		WHERE owner = :user_id`},
 	{"ip_addresses.json", `
 		SELECT ip, occurencies AS times_seen, last_used_at
 		FROM ip_user
@@ -101,11 +105,12 @@ var tables = []table{
 		FROM messages m
 		LEFT JOIN users u ON u.id = m.recipient_id
 		WHERE m.sender_id = :user_id`},
+	// Messages that were deleted before the player read them were never theirs to see.
 	{"messages_received.json", `
 		SELECT m.created_at, u.username AS sender, m.content
 		FROM messages m
 		LEFT JOIN users u ON u.id = m.sender_id
-		WHERE m.recipient_id = :user_id`},
+		WHERE m.recipient_id = :user_id AND (m.deleted_at IS NULL OR m.read_at IS NOT NULL)`},
 	{"comments.json", `
 		SELECT comment, beatmapset_id, beatmap_id, score_id, time AS milliseconds_into_map
 		FROM comments
@@ -118,7 +123,7 @@ var tables = []table{
 
 	// The payer can be somebody else, such as a friend, so their details stay out.
 	{"payments.json", `
-		SELECT JSON_UNQUOTE(notification->'$.payment_date') AS paid_at,
+		SELECT created_at AS paid_at,
 			JSON_UNQUOTE(notification->'$.payment_status') AS status,
 			JSON_UNQUOTE(notification->'$.item_name') AS item,
 			JSON_UNQUOTE(notification->'$.mc_gross') AS amount,

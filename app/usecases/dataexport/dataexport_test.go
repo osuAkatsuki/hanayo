@@ -25,12 +25,12 @@ func TestReadmeListsEveryFile(t *testing.T) {
 func TestEncodeRow(t *testing.T) {
 	row, err := encodeRow(
 		[]string{"username", "clan", "id", "played_at"},
-		[]interface{}{[]byte(`a "quoted" ü`), nil, int64(7), time.Unix(0, 0).UTC()},
+		[]interface{}{[]byte(`a "quoted" <ü>`), nil, int64(7), time.Unix(0, 0).UTC()},
 	)
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := `{"username": "a \"quoted\" ü", "clan": null, "id": 7, "played_at": "1970-01-01T00:00:00Z"}`
+	want := `{"username": "a \"quoted\" <ü>", "clan": null, "id": 7, "played_at": "1970-01-01T00:00:00Z"}`
 	if string(row) != want {
 		t.Errorf("got %s, want %s", row, want)
 	}

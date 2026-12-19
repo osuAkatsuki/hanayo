@@ -11,6 +11,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"golang.org/x/exp/slog"
 	"gopkg.in/mailgun/mailgun-go.v1"
+	"gopkg.in/redis.v5"
 
 	msg "github.com/osuAkatsuki/hanayo/app/models/messages"
 	"github.com/osuAkatsuki/hanayo/app/sessions"
@@ -23,7 +24,8 @@ import (
 )
 
 const (
-	dataExportsPerDay = 3
+	dataExportsPerDay          = 3
+	dataExportPasswordsPerHour = 10
 	// Cloudflare gives up on a page after 100 seconds.
 	dataExportTimeout = 80 * time.Second
 )
@@ -63,6 +65,16 @@ func DataExportSubmitHandler(c *gin.Context) {
 		fail(err)
 		return
 	}
+	passwordsKey := fmt.Sprintf("hanayo:data_export_passwords:%d", ctx.User.ID)
+	passwords, err := countUse(passwordsKey, time.Hour)
+	if err != nil {
+		fail(err)
+		return
+	}
+	if passwords > dataExportPasswordsPerHour {
+		refuse("You've tried this too often. Please try again in an hour.")
+		return
+	}
 	if err := au.CompareHashPasswords(user.Password, c.PostForm("currentpassword")); err != nil {
 		refuse("Wrong password.")
 		return
@@ -76,11 +88,16 @@ func DataExportSubmitHandler(c *gin.Context) {
 	}
 	archive, err := func() (*os.File, error) {
 		defer func() { <-dataExportSlot }()
-		allowed, err := countDataExport(ctx.User.ID)
-		if err != nil || !allowed {
+		exportsKey := fmt.Sprintf("hanayo:data_exports:%d", ctx.User.ID)
+		exports, err := countUse(exportsKey, 24*time.Hour)
+		if err != nil || exports > dataExportsPerDay {
 			return nil, err
 		}
-		return createDataExport(c.Request.Context(), ctx.User.ID)
+		archive, err := createDataExport(c.Request.Context(), ctx.User.ID)
+		if err != nil {
+			services.RD.Decr(exportsKey)
+		}
+		return archive, err
 	}()
 	if err != nil {
 		fail(err)
@@ -98,16 +115,21 @@ func DataExportSubmitHandler(c *gin.Context) {
 	c.Header("Cache-Control", "no-store")
 	c.Header("Content-Type", "application/zip")
 	c.Header("Content-Disposition", fmt.Sprintf(`attachment; filename="akatsuki-data-%d.zip"`, ctx.User.ID))
-	http.ServeContent(c.Writer, c.Request, "", time.Time{}, archive)
+	io.Copy(c.Writer, archive)
 }
 
-func countDataExport(userID int) (allowed bool, err error) {
-	key := fmt.Sprintf("hanayo:data_exports:%d", userID)
-	if err := services.RD.SetNX(key, 0, 24*time.Hour).Err(); err != nil {
-		return false, err
+// countUse returns how often the key was used, including now, since its window began.
+func countUse(key string, window time.Duration) (int64, error) {
+	var count *redis.IntCmd
+	_, err := services.RD.TxPipelined(func(pipe *redis.Pipeline) error {
+		pipe.SetNX(key, 0, window)
+		count = pipe.Incr(key)
+		return nil
+	})
+	if err != nil {
+		return 0, err
 	}
-	count, err := services.RD.Incr(key).Result()
-	return count <= dataExportsPerDay, err
+	return count.Val(), nil
 }
 
 // createDataExport returns a file that is gone from the disk once it's closed.
