@@ -18,9 +18,7 @@ import (
 // player gets no new emails, the last link they got still works.
 const PasswordResetWindow = 30 * time.Minute
 
-// Every email costs money, and people can enter somebody else's address. The kinds
-// are limited separately, so that nobody can use up the notices to an owner by
-// requesting password resets.
+// Every email costs money, and people can enter somebody else's address.
 const dailyPerKind = 100
 
 type Kind struct {
@@ -37,37 +35,48 @@ var (
 
 var ErrTooMany = errors.New("too many emails were sent")
 
-// Send returns ErrTooMany if a limit is reached.
-func Send(kind Kind, userID int, address string, subject string, html string) error {
+// Permit allows sending one email.
+type Permit struct {
+	kind   Kind
+	userID int
+}
+
+// Reserve returns ErrTooMany if a limit is reached. Ask for the permit before doing
+// what the email is about: if the owner of an account couldn't be told about a
+// change, it must not happen.
+func Reserve(kind Kind, userID int) (Permit, error) {
 	sent, err := limits.Count(fmt.Sprintf("hanayo:emails:%s:%d", kind.name, userID), kind.window)
 	if err != nil {
-		return err
+		return Permit{}, err
 	}
 	if sent > kind.perAccount {
-		return ErrTooMany
+		return Permit{}, ErrTooMany
 	}
 
 	total, err := limits.Count("hanayo:emails:"+kind.name+":total", 24*time.Hour)
 	if err != nil {
-		return err
+		return Permit{}, err
 	}
 	if total > dailyPerKind {
 		slog.Error("The daily limit for a kind of email is reached", "kind", kind.name, "limit", dailyPerKind)
-		return ErrTooMany
+		return Permit{}, ErrTooMany
 	}
+	return Permit{kind, userID}, nil
+}
 
+func (p Permit) Send(address string, subject string, html string) error {
 	message := mailgun.NewMessage(
 		"Akatsuki <"+settingsState.GetSettings().MAILGUN_FROM+">", subject, html, address)
 	message.SetHtml(html)
-	_, _, err = services.MG.Send(message)
+	_, _, err := services.MG.Send(message)
 	return err
 }
 
-// Notify sends an email without waiting for it. If that fails, it's only logged.
-func Notify(kind Kind, userID int, address string, subject string, html string) {
+// SendInBackground doesn't wait for the email. If sending fails, it's only logged.
+func (p Permit) SendInBackground(address string, subject string, html string) {
 	go func() {
-		if err := Send(kind, userID, address, subject, html); err != nil {
-			slog.Error("Failed to send a notice", "kind", kind.name, "user_id", userID, "error", err.Error())
+		if err := p.Send(address, subject, html); err != nil {
+			slog.Error("Failed to send an email", "kind", p.kind.name, "user_id", p.userID, "error", err.Error())
 		}
 	}()
 }
