@@ -21,7 +21,7 @@ const PasswordResetWindow = 30 * time.Minute
 // Every email costs money, and people can enter somebody else's address. The kinds
 // are limited separately, so that nobody can use up the notices to an owner by
 // requesting password resets.
-const dailyPerKind = 1000
+const dailyPerKind = 100
 
 type Kind struct {
 	name       string
