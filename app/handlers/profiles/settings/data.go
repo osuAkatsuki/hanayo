@@ -10,7 +10,6 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"golang.org/x/exp/slog"
-	"gopkg.in/mailgun/mailgun-go.v1"
 	"gopkg.in/redis.v5"
 
 	msg "github.com/osuAkatsuki/hanayo/app/models/messages"
@@ -19,13 +18,14 @@ import (
 	settingsState "github.com/osuAkatsuki/hanayo/app/states/settings"
 	au "github.com/osuAkatsuki/hanayo/app/usecases/auth"
 	"github.com/osuAkatsuki/hanayo/app/usecases/dataexport"
+	"github.com/osuAkatsuki/hanayo/app/usecases/limits"
 	lu "github.com/osuAkatsuki/hanayo/app/usecases/localisation"
+	"github.com/osuAkatsuki/hanayo/app/usecases/mail"
 	tu "github.com/osuAkatsuki/hanayo/app/usecases/templates"
 )
 
 const (
-	dataExportsPerDay          = 3
-	dataExportPasswordsPerHour = 10
+	dataExportsPerDay = 3
 	// Cloudflare gives up on a page after 100 seconds.
 	dataExportTimeout = 80 * time.Second
 )
@@ -65,13 +65,10 @@ func DataExportSubmitHandler(c *gin.Context) {
 		fail(err)
 		return
 	}
-	passwordsKey := fmt.Sprintf("hanayo:data_export_passwords:%d", ctx.User.ID)
-	passwords, err := countUse(passwordsKey, time.Hour)
-	if err != nil {
+	if allowed, err := limits.AllowPasswordCheck(ctx.User.ID); err != nil {
 		fail(err)
 		return
-	}
-	if passwords > dataExportPasswordsPerHour {
+	} else if !allowed {
 		refuse("You've tried this too often. Please try again in an hour.")
 		return
 	}
@@ -100,7 +97,7 @@ func DataExportSubmitHandler(c *gin.Context) {
 		if err != nil {
 			return nil, err
 		}
-		if _, err := countUse(exportsKey, 24*time.Hour); err != nil {
+		if _, err := limits.Count(exportsKey, 24*time.Hour); err != nil {
 			archive.Close()
 			return nil, err
 		}
@@ -117,26 +114,12 @@ func DataExportSubmitHandler(c *gin.Context) {
 	defer archive.Close()
 
 	slog.InfoContext(c, "A user exported their data", "user_id", ctx.User.ID)
-	notifyOfDataExport(c, user.Username, user.Email)
+	notifyOfDataExport(c, ctx.User.ID, user.Username, user.Email)
 
 	c.Header("Cache-Control", "no-store")
 	c.Header("Content-Type", "application/zip")
 	c.Header("Content-Disposition", fmt.Sprintf(`attachment; filename="akatsuki-data-%d.zip"`, ctx.User.ID))
 	io.Copy(c.Writer, archive)
-}
-
-// countUse returns how often the key was used, including now, since its window began.
-func countUse(key string, window time.Duration) (int64, error) {
-	var count *redis.IntCmd
-	_, err := services.RD.TxPipelined(func(pipe *redis.Pipeline) error {
-		pipe.SetNX(key, 0, window)
-		count = pipe.Incr(key)
-		return nil
-	})
-	if err != nil {
-		return 0, err
-	}
-	return count.Val(), nil
 }
 
 // createDataExport returns a file that is gone from the disk once it's closed.
@@ -164,23 +147,13 @@ func createDataExport(ctx context.Context, userID int) (*os.File, error) {
 
 // notifyOfDataExport tells the owner, in case somebody else is using their account.
 // The email has no data in it, because we don't verify that addresses are right.
-func notifyOfDataExport(c *gin.Context, username string, email string) {
-	settings := settingsState.GetSettings()
-	content := lu.T(c,
-		"Hey <b>%s</b>!<br/><br/>Somebody who is logged in to your account just downloaded a copy of your Akatsuki data. If that was you, you can ignore this email.<br/>Otherwise, please <a href='%s'>reset your password</a>.",
-		username,
-		settings.APP_BASE_URL+"/pwreset",
-	)
-	message := mailgun.NewMessage(
-		"Akatsuki <"+settings.MAILGUN_FROM+">",
+func notifyOfDataExport(c *gin.Context, userID int, username string, email string) {
+	mail.Notify(mail.DataExported, userID, email,
 		lu.T(c, "A copy of your Akatsuki data was downloaded"),
-		content,
-		email,
+		lu.T(c,
+			"Hey <b>%s</b>!<br/><br/>Somebody who is logged in to your account just downloaded a copy of your Akatsuki data. If that was you, you can ignore this email.<br/>Otherwise, please <a href='%s'>reset your password</a>.",
+			username,
+			settingsState.GetSettings().APP_BASE_URL+"/pwreset",
+		),
 	)
-	message.SetHtml(content)
-	go func() {
-		if _, _, err := services.MG.Send(message); err != nil {
-			slog.Error("Failed to send a data export notice", "error", err.Error())
-		}
-	}()
 }

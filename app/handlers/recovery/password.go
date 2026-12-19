@@ -16,9 +16,9 @@ import (
 	settingsState "github.com/osuAkatsuki/hanayo/app/states/settings"
 	au "github.com/osuAkatsuki/hanayo/app/usecases/auth"
 	lu "github.com/osuAkatsuki/hanayo/app/usecases/localisation"
+	"github.com/osuAkatsuki/hanayo/app/usecases/mail"
 	"github.com/osuAkatsuki/hanayo/app/usecases/misc"
 	tu "github.com/osuAkatsuki/hanayo/app/usecases/templates"
-	"gopkg.in/mailgun/mailgun-go.v1"
 )
 
 const passwordResetLifetime = 30 * time.Minute
@@ -126,15 +126,13 @@ func PasswordResetPageHandler(c *gin.Context) {
 		username,
 		settings.APP_BASE_URL+"/pwreset/continue?k="+key,
 	)
-	mailMessage := mailgun.NewMessage(
-		"Akatsuki <"+settings.MAILGUN_FROM+">",
-		lu.T(c, "Akatsuki password recovery instructions"),
-		content,
-		email,
-	)
-	mailMessage.SetHtml(content)
-	_, _, err = services.MG.Send(mailMessage)
-
+	err = mail.Send(mail.PasswordReset, id, email,
+		lu.T(c, "Akatsuki password recovery instructions"), content)
+	if err == mail.ErrTooMany {
+		// The last link they got keeps working, because nothing is committed.
+		showRecoveryRequestConfirmation(c)
+		return
+	}
 	if err != nil {
 		c.Error(err)
 		slog.ErrorContext(c, err.Error())
