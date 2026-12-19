@@ -103,6 +103,18 @@ func PasswordResetPageHandler(c *gin.Context) {
 		return
 	}
 
+	resetEmail, err := mail.Reserve(mail.PasswordReset, id)
+	if err == mail.ErrTooMany {
+		showRecoveryRequestConfirmation(c)
+		return
+	}
+	if err != nil {
+		c.Error(err)
+		slog.ErrorContext(c, err.Error())
+		eh.Resp500(c)
+		return
+	}
+
 	// generate key
 	key := common.RandomString(50)
 	now := time.Now().UTC()
@@ -142,13 +154,7 @@ func PasswordResetPageHandler(c *gin.Context) {
 		username,
 		settings.APP_BASE_URL+"/pwreset/continue?k="+key,
 	)
-	err = mail.Send(mail.PasswordReset, id, email,
-		lu.T(c, "Akatsuki password recovery instructions"), content)
-	if err == mail.ErrTooMany {
-		// The last link they got keeps working, because nothing is committed.
-		showRecoveryRequestConfirmation(c)
-		return
-	}
+	err = resetEmail.Send(email, lu.T(c, "Akatsuki password recovery instructions"), content)
 	if err != nil {
 		c.Error(err)
 		slog.ErrorContext(c, err.Error())

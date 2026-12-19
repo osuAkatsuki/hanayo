@@ -113,8 +113,17 @@ func DataExportSubmitHandler(c *gin.Context) {
 	}
 	defer archive.Close()
 
+	notice, err := mail.Reserve(mail.DataExported, ctx.User.ID)
+	if err == mail.ErrTooMany {
+		refuse("You can only download your data a few times a day. Please try again tomorrow.")
+		return
+	}
+	if err != nil {
+		fail(err)
+		return
+	}
+	notifyOfDataExport(c, notice, user.Username, user.Email)
 	slog.InfoContext(c, "A user exported their data", "user_id", ctx.User.ID)
-	notifyOfDataExport(c, ctx.User.ID, user.Username, user.Email)
 
 	c.Header("Cache-Control", "no-store")
 	c.Header("Content-Type", "application/zip")
@@ -147,8 +156,8 @@ func createDataExport(ctx context.Context, userID int) (*os.File, error) {
 
 // notifyOfDataExport tells the owner, in case somebody else is using their account.
 // The email has no data in it, because we don't verify that addresses are right.
-func notifyOfDataExport(c *gin.Context, userID int, username string, email string) {
-	mail.Notify(mail.DataExported, userID, email,
+func notifyOfDataExport(c *gin.Context, notice mail.Permit, username string, email string) {
+	notice.SendInBackground(email,
 		lu.T(c, "A copy of your Akatsuki data was downloaded"),
 		lu.T(c,
 			"Hey <b>%s</b>!<br/><br/>Somebody who is logged in to your account just downloaded a copy of your Akatsuki data. If that was you, you can ignore this email.<br/>Otherwise, please <a href='%s'>reset your password</a>.",

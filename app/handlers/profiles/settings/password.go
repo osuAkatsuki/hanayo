@@ -4,7 +4,6 @@ import (
 	"database/sql"
 	"fmt"
 	"strings"
-	"time"
 
 	"golang.org/x/exp/slog"
 
@@ -22,8 +21,6 @@ import (
 	tu "github.com/osuAkatsuki/hanayo/app/usecases/templates"
 	uu "github.com/osuAkatsuki/hanayo/app/usecases/user"
 )
-
-const emailChangesPerDay = 3
 
 func ChangePasswordPageHandler(c *gin.Context) {
 	ctx := sessions.GetContext(c)
@@ -92,6 +89,7 @@ func ChangePasswordSubmitHandler(c *gin.Context) {
 	services.DB.Get(&currentEmail, "SELECT email FROM users WHERE id = ?", ctx.User.ID)
 
 	emailChanged := email != "" && email != currentEmail
+	var notice mail.Permit
 	if emailChanged {
 		if services.DB.QueryRow("SELECT 1 FROM users WHERE email = ?", email).
 			Scan(new(int)) != sql.ErrNoRows {
@@ -104,14 +102,15 @@ func ChangePasswordSubmitHandler(c *gin.Context) {
 			return
 		}
 
-		changes, err := limits.Count(fmt.Sprintf("hanayo:email_changes:%d", ctx.User.ID), 24*time.Hour)
+		var err error
+		notice, err = mail.Reserve(mail.EmailChanged, ctx.User.ID)
+		if err == mail.ErrTooMany {
+			messages = append(messages, msg.ErrorMessage{lu.T(c, "You can only change your email address a few times a day. Please try again tomorrow.")})
+			return
+		}
 		if err != nil {
 			c.Error(err)
 			messages = append(messages, msg.ErrorMessage{lu.T(c, "Could not save your settings.")})
-			return
-		}
-		if changes > emailChangesPerDay {
-			messages = append(messages, msg.ErrorMessage{lu.T(c, "You can only change your email address a few times a day. Please try again tomorrow.")})
 			return
 		}
 
@@ -167,7 +166,7 @@ func ChangePasswordSubmitHandler(c *gin.Context) {
 		}
 	}
 	if emailChanged {
-		notifyOldAddress(c, ctx.User.ID, ctx.User.Username, currentEmail)
+		notifyOldAddress(c, notice, ctx.User.Username, currentEmail)
 	}
 	if newPasswordHash != "" {
 		sess := sessions.GetSession(c)
@@ -181,8 +180,8 @@ func ChangePasswordSubmitHandler(c *gin.Context) {
 }
 
 // notifyOldAddress tells the owner, in case somebody else is using their account.
-func notifyOldAddress(c *gin.Context, userID int, username string, oldAddress string) {
-	mail.Notify(mail.EmailChanged, userID, oldAddress,
+func notifyOldAddress(c *gin.Context, notice mail.Permit, username string, oldAddress string) {
+	notice.SendInBackground(oldAddress,
 		lu.T(c, "The email address of your Akatsuki account was changed"),
 		lu.T(c,
 			"Hey <b>%s</b>!<br/><br/>The email address of your Akatsuki account was just changed, so emails about it no longer come here. If that was you, you can ignore this email.<br/>Otherwise, somebody else may know your password. Please write to support@akatsuki.gg or open a ticket on our <a href='%s'>Discord server</a> right away.",
