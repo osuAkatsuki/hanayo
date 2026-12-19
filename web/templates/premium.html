@@ -123,21 +123,10 @@ AdditionalJS=https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/9.0.0/nouislider.
               target="_self">
               <input type="hidden" name="on0" value="Period" />
               <input type="hidden" name="os0" value="1 month" />
-              {{ range _range 24 }}
-                {{ $months := plus (float .) 1 }}
-                <input
-                  type="hidden"
-                  name="option_select{{ . }}"
-                  value="{{ $months }} month{{ if . }}s{{ end }}" />
-                <input
-                  type="hidden"
-                  name="custom"
-                  value="userid={{ $global.User.ID }}" />
-                <input
-                  type="hidden"
-                  name="option_amount{{ . }}"
-                  value="{{ calculatePremiumPrice $months }}" />
-              {{ end }}
+              <input
+                type="hidden"
+                name="custom"
+                value="userid={{ $global.User.ID }}" />
               <input
                 type="hidden"
                 name="on1"
