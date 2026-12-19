@@ -1,0 +1,50 @@
+{{/* prettier-ignore-start */}}
+{{/*###
+Handler=/settings/data
+TitleBar=Your data
+BannerContent=settings2.jpg
+BannerType=1
+Include=menu.html
+MinPrivileges=2
+*/}}
+{{/* prettier-ignore-end */}}
+{{ define "tpl" }}
+  <div class="ui container">
+    <div class="ui stackable grid">
+      {{ template "settingsSidebar" . }}
+      <div class="twelve wide column">
+        <div class="ui segment">
+          <h3 class="ui header">{{ .T "Download your data" }}</h3>
+          <p>
+            {{ .T "Get a copy of what we store about your account, such as your scores, statistics and messages. It's a zip file that also explains what's in it and what isn't." }}
+          </p>
+          <p>
+            {{ .T "It contains private messages and IP addresses, so be careful who you share it with. If you have many scores, it can take up to a minute before the download starts." }}
+          </p>
+          <form class="ui form" method="post" action="/settings/data">
+            <div class="field">
+              <label>{{ .T "Current password" }}</label>
+              <input
+                type="password"
+                name="currentpassword"
+                autocomplete="current-password"
+                required />
+            </div>
+            {{ csrfGenerate .Context.User.ID }}
+            <div style="text-align: right">
+              <button type="submit" class="ui blue button">
+                {{ .T "Download" }}
+              </button>
+            </div>
+          </form>
+        </div>
+        <div class="ui segment">
+          <h3 class="ui header">{{ .T "Delete your account" }}</h3>
+          <p>
+            {{ .T "Write to support@akatsuki.gg or open a ticket on our <a href='/discord'>Discord server</a>. Our <a href='/doc/privacy'>privacy policy</a> explains what we delete and what we keep." | html }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+{{ end }}
