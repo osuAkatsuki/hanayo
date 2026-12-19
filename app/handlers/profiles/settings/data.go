@@ -125,11 +125,6 @@ func DataExportSubmitHandler(c *gin.Context) {
 	notifyOfDataExport(c, notice, user.Username, user.Email)
 	slog.InfoContext(c, "A user exported their data", "user_id", ctx.User.ID)
 
-	// The page waits for this cookie to know that the download has started.
-	http.SetCookie(c.Writer, &http.Cookie{
-		Name: "data_download_started", Value: "1", Path: "/settings/data", MaxAge: 60,
-		Secure: sessions.SecureCookies(), SameSite: http.SameSiteLaxMode,
-	})
 	c.Header("Cache-Control", "no-store")
 	c.Header("Content-Type", "application/zip")
 	c.Header("Content-Disposition", fmt.Sprintf(`attachment; filename="akatsuki-data-%d.zip"`, ctx.User.ID))

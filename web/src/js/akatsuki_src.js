@@ -591,17 +591,63 @@ var singlePageSnippets = {
   },
 
   "/settings/data": function () {
-    // A download doesn't load a new page, so the server sets a cookie when it starts.
-    $(".ui.form").submit(function () {
-      var waiting = setInterval(function () {
-        if (document.cookie.indexOf("data_download_started=1") === -1) {
-          return;
-        }
-        clearInterval(waiting);
-        document.cookie =
-          "data_download_started=; path=/settings/data; max-age=0";
-        window.location.reload();
-      }, 500);
+    var form = $(".ui.form");
+    var password = form.find("[name=currentpassword]");
+
+    function save(archive) {
+      var link = document.createElement("a");
+      link.href = URL.createObjectURL(archive);
+      link.download = "akatsuki-data-" + currentUserID + ".zip";
+      link.click();
+      setTimeout(function () {
+        URL.revokeObjectURL(link.href);
+      }, 60 * 1000);
+    }
+
+    // The form's token only works once, so this takes over a new one from a page that
+    // was just loaded, and the error if there is one.
+    function update(html) {
+      var page = $(new DOMParser().parseFromString(html, "text/html"));
+      var token = page.find("[name=csrf]").val();
+      if (!token) {
+        window.location.reload(); // they were logged out
+        return;
+      }
+      form.find("[name=csrf]").val(token);
+      $("#messages-container").append(
+        page.find("#messages-container .ui.error.message")
+      );
+    }
+
+    form.submit(function (e) {
+      e.preventDefault();
+      $("#messages-container .ui.error.message").remove();
+      fetch("/settings/data", {
+        method: "POST",
+        body: new URLSearchParams(new FormData(this)),
+      })
+        .then(function (response) {
+          if (response.headers.get("Content-Type") !== "application/zip") {
+            return response.text();
+          }
+          return response.blob().then(function (archive) {
+            save(archive);
+            password.val("");
+            return fetch("/settings/data").then(function (response) {
+              return response.text();
+            });
+          });
+        })
+        .then(update)
+        .catch(function () {
+          showMessage(
+            "error",
+            "Something went wrong. Please reload the page and try again."
+          );
+        })
+        .then(function () {
+          form.removeClass("loading");
+        });
     });
   },
 
