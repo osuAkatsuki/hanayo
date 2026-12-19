@@ -2,107 +2,111 @@
 {{/*###
 Handler=/patcher
 TitleBar=Akatsuki Patcher
-BannerContent=documentation.jpg
-BannerType=1
 */}}
 {{/* prettier-ignore-end */}}
 {{ define "tpl" }}
   {{ $downEnabled := qb "SELECT value_int FROM system_settings WHERE name = 'patcher_download'" }}
-  <div class="ui container">
-    <div class="ui segment">
-      <div class="ui stackable middle aligned two column grid">
-        <div class="column">
-          <h2 class="ui header">
-            {{ .T "Get more out of Relax and Autopilot" }}
-          </h2>
-          <p>
-            {{ .T "Akatsuki Patcher adds what osu! leaves out on these mods, such as misses and the ranking panel. It's a single program that starts osu! for you, so there's nothing to install." }}
-          </p>
-          {{ if $downEnabled.value_int.Bool }}
-            <a
-              class="ui large green button"
-              href="https://air_conditioning.akatsuki.gg/loader">
-              <i class="download icon"></i>
-              {{ .T "Download for Windows" }}
-            </a>
-          {{ else }}
-            <button class="ui large disabled button" disabled>
-              {{ .T "Currently unavailable" }}
-            </button>
-          {{ end }}
-          <p style="margin-top: 1em; color: var(--color-text-muted);">
-            {{ .T "The patcher sends us technical information, as described in our <a href='/doc/privacy'>privacy policy</a>." | html }}
-          </p>
-        </div>
-        <div class="column">
-          <img
-            class="ui fluid rounded image"
-            src="/static/images/patcher/akatpatcher_panels.jpg"
-            alt="{{ .T "The ranking panel after a Relax play, with the changes in rank, accuracy and pp" }}" />
-        </div>
+  <link rel="stylesheet" href="{{ asset "/static/css/pages/home.min.css" }}" />
+  <link
+    rel="stylesheet"
+    href="{{ asset "/static/css/pages/patcher.min.css" }}" />
+
+  <div class="hero-section">
+    <div class="hero-content">
+      <h1 class="patcher-title">{{ .T "Akatsuki Patcher" }}</h1>
+      <p class="patcher-tagline">
+        {{ .T "Adds what osu! leaves out on Relax and Autopilot, and more ways to make the game yours." }}
+      </p>
+      <div class="hero-buttons patcher-buttons">
+        {{ if $downEnabled.value_int.Bool }}
+          <a
+            href="https://air_conditioning.akatsuki.gg/loader"
+            class="btn-primary">
+            {{ .T "Download for Windows" }}
+          </a>
+        {{ else }}
+          <span class="btn-secondary">{{ .T "Currently unavailable" }}</span>
+        {{ end }}
+        <a href="/doc/patcher_troubleshooting" class="btn-secondary">
+          {{ .T "Troubleshooting" }}
+        </a>
+      </div>
+      <p class="patcher-privacy">
+        {{ .T "The patcher sends us technical information, as described in our <a href='/doc/privacy'>privacy policy</a>." | html }}
+      </p>
+    </div>
+  </div>
+
+  <div class="homepage-main">
+    <h2 class="patcher-heading">{{ .T "What it adds" }}</h2>
+    <div class="patcher-features">
+      <div class="patcher-card">
+        <i class="patcher-icon fa-solid fa-circle-xmark"></i>
+        <h3>{{ .T "Misses and failing" }}</h3>
+        <p>
+          {{ .T "See your misses on Relax and Autopilot, and turn on failing if you want the challenge." }}
+        </p>
+      </div>
+      <div class="patcher-card">
+        <i class="patcher-icon fa-solid fa-ranking-star"></i>
+        <h3>{{ .T "Ranking panel" }}</h3>
+        <p>
+          {{ .T "After a play, see how it changed your rank, accuracy and pp." }}
+        </p>
+      </div>
+      <div class="patcher-card">
+        <i class="patcher-icon fa-solid fa-chart-line"></i>
+        <h3>{{ .T "Live pp" }}</h3>
+        <p>
+          {{ .T "Watch your pp while you play. The in-game leaderboard can rank your play by pp too." }}
+        </p>
+      </div>
+      <div class="patcher-card">
+        <i class="patcher-icon fa-solid fa-bullseye"></i>
+        <h3>{{ .T "Hit errors" }}</h3>
+        <p>
+          {{ .T "Show your unstable rate, and mark misaimed and mistimed taps on the hit error bar." }}
+        </p>
+      </div>
+      <div class="patcher-card">
+        <i class="patcher-icon fa-solid fa-arrow-pointer"></i>
+        <h3>{{ .T "Cursor and sliders" }}</h3>
+        <p>
+          {{ .T "Change the size and color of your cursor trail, use shaders, and adjust how sliders look." }}
+        </p>
+      </div>
+      <div class="patcher-card">
+        <i class="patcher-icon fa-solid fa-music"></i>
+        <h3>{{ .T "Song select" }}</h3>
+        <p>
+          {{ .T "Switch leaderboards by turning Relax or Autopilot on, and copy the mods of any score." }}
+        </p>
       </div>
     </div>
-    <div class="ui segment">
-      <div class="ui stackable three column grid">
-        <div class="sixteen wide column">
-          <h2 class="ui header">{{ .T "What it adds" }}</h2>
-        </div>
-        <div class="column">
-          <h3 class="ui header">{{ .T "Misses and failing" }}</h3>
-          <p>
-            {{ .T "See your misses on Relax and Autopilot, and turn on failing if you want the challenge." }}
-          </p>
-        </div>
-        <div class="column">
-          <h3 class="ui header">{{ .T "Ranking panel" }}</h3>
-          <p>
-            {{ .T "After a play, see how it changed your rank, accuracy and pp." }}
-          </p>
-        </div>
-        <div class="column">
-          <h3 class="ui header">{{ .T "Live pp" }}</h3>
-          <p>
-            {{ .T "Watch your pp while you play. The in-game leaderboard can rank your play by pp too." }}
-          </p>
-        </div>
-        <div class="column">
-          <h3 class="ui header">{{ .T "Hit errors" }}</h3>
-          <p>
-            {{ .T "Show your unstable rate, and mark misaimed and mistimed taps on the hit error bar." }}
-          </p>
-        </div>
-        <div class="column">
-          <h3 class="ui header">{{ .T "Cursor and sliders" }}</h3>
-          <p>
-            {{ .T "Change the size and color of your cursor trail, use shaders, and adjust how sliders look." }}
-          </p>
-        </div>
-        <div class="column">
-          <h3 class="ui header">{{ .T "Song select" }}</h3>
-          <p>
-            {{ .T "Switch leaderboards by turning Relax or Autopilot on, and copy the mods of any score." }}
-          </p>
-        </div>
-      </div>
-    </div>
-    <div class="ui segment">
-      <div class="ui stackable grid">
-        <div class="sixteen wide column">
-          <h2 class="ui header">{{ .T "How to start" }}</h2>
-          <ol class="ui list">
-            <li>{{ .T "Download the patcher and open it." }}</li>
-            <li>
-              {{ .T "Press Launch. It starts osu! and connects you to Akatsuki." }}
-            </li>
-            <li>
-              {{ .T "In osu!'s options, go to Akatsuki to choose what you want to use." }}
-            </li>
-          </ol>
-          <p>
-            {{ .T "Something not working? See <a href='/doc/patcher_troubleshooting'>troubleshooting</a>." | html }}
-          </p>
-        </div>
-      </div>
-    </div>
+
+    <h2 class="patcher-heading">{{ .T "How to start" }}</h2>
+    <ol class="patcher-steps">
+      <li class="patcher-card">
+        <span class="patcher-icon">1</span>
+        <h3>{{ .T "Download" }}</h3>
+        <p>
+          {{ .T "Download the patcher and open it. There's nothing to install." }}
+        </p>
+      </li>
+      <li class="patcher-card">
+        <span class="patcher-icon">2</span>
+        <h3>{{ .T "Launch" }}</h3>
+        <p>
+          {{ .T "Press Launch. It starts osu! and connects you to Akatsuki." }}
+        </p>
+      </li>
+      <li class="patcher-card">
+        <span class="patcher-icon">3</span>
+        <h3>{{ .T "Choose" }}</h3>
+        <p>
+          {{ .T "In osu!'s options, go to Akatsuki and pick what you want to use." }}
+        </p>
+      </li>
+    </ol>
   </div>
 {{ end }}
