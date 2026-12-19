@@ -14,38 +14,45 @@ import (
 	"github.com/osuAkatsuki/hanayo/app/usecases/limits"
 )
 
-// Every email costs money, and people can enter somebody else's address.
-const (
-	dailyPerAccountAndKind = 3
-	dailyInTotal           = 1000
+// PasswordResetWindow is also how long the link in such an email works. So while a
+// player gets no new emails, the last link they got still works.
+const PasswordResetWindow = 30 * time.Minute
+
+// Every email costs money, and people can enter somebody else's address. The kinds
+// are limited separately, so that nobody can use up the notices to an owner by
+// requesting password resets.
+const dailyPerKind = 1000
+
+type Kind struct {
+	name       string
+	perAccount int64
+	window     time.Duration
+}
+
+var (
+	PasswordReset = Kind{"password_reset", 3, PasswordResetWindow}
+	EmailChanged  = Kind{"email_changed", 3, 24 * time.Hour}
+	DataExported  = Kind{"data_exported", 3, 24 * time.Hour}
 )
 
-var ErrTooMany = errors.New("too many emails were sent today")
-
-type Kind string
-
-const (
-	PasswordReset Kind = "password_reset"
-	EmailChanged  Kind = "email_changed"
-	DataExported  Kind = "data_exported"
-)
+var ErrTooMany = errors.New("too many emails were sent")
 
 // Send returns ErrTooMany if a limit is reached.
 func Send(kind Kind, userID int, address string, subject string, html string) error {
-	sent, err := limits.Count(fmt.Sprintf("hanayo:emails:%s:%d", kind, userID), 24*time.Hour)
+	sent, err := limits.Count(fmt.Sprintf("hanayo:emails:%s:%d", kind.name, userID), kind.window)
 	if err != nil {
 		return err
 	}
-	if sent > dailyPerAccountAndKind {
+	if sent > kind.perAccount {
 		return ErrTooMany
 	}
 
-	total, err := limits.Count("hanayo:emails:total", 24*time.Hour)
+	total, err := limits.Count("hanayo:emails:"+kind.name+":total", 24*time.Hour)
 	if err != nil {
 		return err
 	}
-	if total > dailyInTotal {
-		slog.Error("The website's daily email limit is reached", "kind", kind, "limit", dailyInTotal)
+	if total > dailyPerKind {
+		slog.Error("The daily limit for a kind of email is reached", "kind", kind.name, "limit", dailyPerKind)
 		return ErrTooMany
 	}
 
@@ -60,7 +67,7 @@ func Send(kind Kind, userID int, address string, subject string, html string) er
 func Notify(kind Kind, userID int, address string, subject string, html string) {
 	go func() {
 		if err := Send(kind, userID, address, subject, html); err != nil {
-			slog.Error("Failed to send a notice", "kind", kind, "user_id", userID, "error", err.Error())
+			slog.Error("Failed to send a notice", "kind", kind.name, "user_id", userID, "error", err.Error())
 		}
 	}()
 }

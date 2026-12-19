@@ -15,13 +15,17 @@ import (
 	"github.com/osuAkatsuki/hanayo/app/states/services"
 	settingsState "github.com/osuAkatsuki/hanayo/app/states/settings"
 	au "github.com/osuAkatsuki/hanayo/app/usecases/auth"
+	"github.com/osuAkatsuki/hanayo/app/usecases/limits"
 	lu "github.com/osuAkatsuki/hanayo/app/usecases/localisation"
 	"github.com/osuAkatsuki/hanayo/app/usecases/mail"
 	"github.com/osuAkatsuki/hanayo/app/usecases/misc"
+	su "github.com/osuAkatsuki/hanayo/app/usecases/sessions"
 	tu "github.com/osuAkatsuki/hanayo/app/usecases/templates"
 )
 
-const passwordResetLifetime = 30 * time.Minute
+const passwordResetLifetime = mail.PasswordResetWindow
+
+const passwordResetsPerAddressAndDay = 10
 
 func requiresManualPasswordRecovery(userID int, privileges common.UserPrivileges) bool {
 	// Aika requires manual recovery even when its staff privileges are removed.
@@ -83,6 +87,18 @@ func PasswordResetPageHandler(c *gin.Context) {
 	if common.UserPrivileges(privileges)&
 		(common.UserPrivilegeNormal|common.UserPrivilegePendingVerification) == 0 &&
 		!requiresManualPasswordRecovery(id, common.UserPrivileges(privileges)) {
+		showRecoveryRequestConfirmation(c)
+		return
+	}
+
+	resets, err := limits.Count("hanayo:password_resets:"+su.ClientIP(c), 24*time.Hour)
+	if err != nil {
+		c.Error(err)
+		slog.ErrorContext(c, err.Error())
+		eh.Resp500(c)
+		return
+	}
+	if resets > passwordResetsPerAddressAndDay {
 		showRecoveryRequestConfirmation(c)
 		return
 	}
