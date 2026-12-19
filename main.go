@@ -240,6 +240,7 @@ func generateEngine() *gin.Engine {
 	r.POST("/settings/avatar", sameOrigin, profileEditHandlers.AvatarSubmitHandler)
 	// r.POST("/settings/flag", profileEditHandlers.FlagChangeSubmitHandler)
 	r.POST("/settings/username", sameOrigin, profileEditHandlers.NameChangeSubmitHandler)
+	r.POST("/settings/data", sameOrigin, profileEditHandlers.DataExportSubmitHandler)
 	//r.GET("/settings/discord/finish", profileEditHandlers.discordFinish)
 	r.POST(
 		"/settings/profbackground/:type",
