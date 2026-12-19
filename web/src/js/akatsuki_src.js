@@ -590,6 +590,21 @@ var singlePageSnippets = {
     });
   },
 
+  "/settings/data": function () {
+    // A download doesn't load a new page, so the server sets a cookie when it starts.
+    $(".ui.form").submit(function () {
+      var waiting = setInterval(function () {
+        if (document.cookie.indexOf("data_download_started=1") === -1) {
+          return;
+        }
+        clearInterval(waiting);
+        document.cookie =
+          "data_download_started=; path=/settings/data; max-age=0";
+        window.location.reload();
+      }, 500);
+    });
+  },
+
   "/settings/avatar": function () {
     $("#file").change(function (e) {
       var f = e.target.files;
