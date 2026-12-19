@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net/netip"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/osuAkatsuki/hanayo/app/states/services"
@@ -32,69 +33,83 @@ var (
 // LoginAttempt counts as a wrong password until Succeeded is called. Counting only
 // after checking the password would let many guesses through at the same moment.
 type LoginAttempt struct {
-	keys        []string
+	counted     []countedKey
 	fingerprint string
+}
+
+type countedKey struct {
+	key string
+	// isNew is false if the same password was counted before
+	isNew bool
 }
 
 // BeginLogin has to be called before checking a password. It counts the password once
 // for the address and once for the account, however often it's tried: after a password
-// change, a running game goes on sending the old one. userID is 0 and name is what was
-// entered if there is no such account.
-func BeginLogin(address string, userID int, name string, passwordMD5 string, captchaSolved bool) (LoginAttempt, error) {
-	account := name
-	keys := []string{addressKey(address)}
-	if userID != 0 {
-		account = strconv.Itoa(userID)
-		keys = append(keys, accountKey(userID))
-	}
+// change, a running game goes on sending the old one. userID is 0 if there is no account
+// for the username or email address that was entered.
+func BeginLogin(address string, userID int, entered string, passwordMD5 string, captchaSolved bool) (LoginAttempt, error) {
+	account := accountName(userID, entered)
 	attempt := LoginAttempt{fingerprint: fingerprint(account, passwordMD5)}
-
-	added := make([]*redis.IntCmd, len(keys))
-	counts := make([]*redis.IntCmd, len(keys))
-	_, err := services.RD.TxPipelined(func(pipe *redis.Pipeline) error {
-		for i, key := range keys {
-			added[i] = pipe.SAdd(key, attempt.fingerprint)
-			pipe.Process(redis.NewIntCmd("expire", key, int(wrongPasswordWindow.Seconds()), "nx"))
-			counts[i] = pipe.SCard(key)
+	mayGoOn := func() (bool, error) {
+		if captchaSolved {
+			return true, nil
 		}
+		return isKnownAddress(userID, address)
+	}
+
+	// The account comes second, so that a refused address never touches its count.
+	for _, limited := range []struct {
+		key   string
+		limit int64
+	}{
+		{"akatsuki:wrong_passwords:address:" + network(address), wrongPasswordsPerAddress},
+		{"akatsuki:wrong_passwords:account:" + account, wrongPasswordsPerAccount},
+	} {
+		count, err := attempt.count(limited.key)
+		if err != nil {
+			return attempt, err
+		}
+		if len(attempt.counted) == 1 && count > wrongPasswordsPerTrustedAddress {
+			return attempt, firstError(attempt.Succeeded(), ErrTooManyWrongPasswords)
+		}
+		if count <= limited.limit {
+			continue
+		}
+		if allowed, err := mayGoOn(); err != nil {
+			return attempt, err
+		} else if !allowed {
+			return attempt, firstError(attempt.Succeeded(), ErrCaptchaNeeded)
+		}
+	}
+	return attempt, nil
+}
+
+func (a *LoginAttempt) count(key string) (int64, error) {
+	var added, count *redis.IntCmd
+	_, err := services.RD.TxPipelined(func(pipe *redis.Pipeline) error {
+		added = pipe.SAdd(key, a.fingerprint)
+		pipe.Process(redis.NewIntCmd("expire", key, int(wrongPasswordWindow.Seconds()), "nx"))
+		count = pipe.SCard(key)
 		return nil
 	})
 	if err != nil {
-		return attempt, err
+		return 0, err
 	}
-	for i, key := range keys {
-		if added[i].Val() == 1 {
-			attempt.keys = append(attempt.keys, key)
-		}
-	}
-
-	if counts[0].Val() > wrongPasswordsPerTrustedAddress {
-		return attempt, firstError(attempt.Succeeded(), ErrTooManyWrongPasswords)
-	}
-	tooMany := counts[0].Val() > wrongPasswordsPerAddress ||
-		userID != 0 && counts[1].Val() > wrongPasswordsPerAccount
-	if !tooMany || captchaSolved {
-		return attempt, nil
-	}
-	known, err := isKnownAddress(userID, address)
-	if err != nil || known {
-		return attempt, err
-	}
-	return attempt, firstError(attempt.Succeeded(), ErrCaptchaNeeded)
+	a.counted = append(a.counted, countedKey{key, added.Val() == 1})
+	return count.Val(), nil
 }
 
 // Succeeded takes the attempt back, because its password wasn't wrong.
 func (a LoginAttempt) Succeeded() error {
-	if len(a.keys) == 0 {
-		return nil
-	}
-	_, err := services.RD.TxPipelined(func(pipe *redis.Pipeline) error {
-		for _, key := range a.keys {
-			pipe.SRem(key, a.fingerprint)
+	for _, counted := range a.counted {
+		if !counted.isNew {
+			continue
 		}
-		return nil
-	})
-	return err
+		if err := services.RD.SRem(counted.key, a.fingerprint).Err(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func firstError(errs ...error) error {
@@ -117,12 +132,18 @@ func isKnownAddress(userID int, address string) (bool, error) {
 	return false, err
 }
 
-func addressKey(address string) string {
-	return "akatsuki:wrong_passwords:address:" + network(address)
-}
-
-func accountKey(userID int) string {
-	return "akatsuki:wrong_passwords:account:" + strconv.Itoa(userID)
+// accountName tells apart how an account was found, because a captcha must not reveal
+// which username an email address belongs to. Names without an account are counted too,
+// so that it doesn't reveal which ones exist either.
+func accountName(userID int, entered string) string {
+	if userID == 0 {
+		sum := md5.Sum([]byte(entered))
+		return "unknown:" + hex.EncodeToString(sum[:8])
+	}
+	if strings.Contains(entered, "@") {
+		return "email:" + strconv.Itoa(userID)
+	}
+	return strconv.Itoa(userID)
 }
 
 // fingerprint is long enough that nobody can choose guesses that count as one.

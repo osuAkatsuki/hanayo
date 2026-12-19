@@ -73,9 +73,9 @@ func LoginSubmitHandler(c *gin.Context) {
 	}
 	accountExists := err == nil
 
-	name := strings.ToLower(strings.TrimSpace(u))
+	entered := strings.ToLower(strings.TrimSpace(u))
 	passwordMD5 := cryptography.MakeMD5(c.PostForm("password"))
-	attempt, err := limits.BeginLogin(su.ClientIP(c), data.ID, name, passwordMD5, captchaSolved(c))
+	attempt, err := limits.BeginLogin(su.ClientIP(c), data.ID, entered, passwordMD5, captchaSolved(c))
 	if err == limits.ErrTooManyWrongPasswords || err == limits.ErrCaptchaNeeded {
 		slog.WarnContext(c, "Refused a login after too many wrong passwords", "user_id", data.ID)
 		message := "There were too many wrong passwords. Please try again in an hour."
