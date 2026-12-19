@@ -89,15 +89,22 @@ func DataExportSubmitHandler(c *gin.Context) {
 	archive, err := func() (*os.File, error) {
 		defer func() { <-dataExportSlot }()
 		exportsKey := fmt.Sprintf("hanayo:data_exports:%d", ctx.User.ID)
-		exports, err := countUse(exportsKey, 24*time.Hour)
-		if err != nil || exports > dataExportsPerDay {
+		exports, err := services.RD.Get(exportsKey).Int64()
+		if err != nil && err != redis.Nil {
 			return nil, err
+		}
+		if exports >= dataExportsPerDay {
+			return nil, nil
 		}
 		archive, err := createDataExport(c.Request.Context(), ctx.User.ID)
 		if err != nil {
-			services.RD.Decr(exportsKey)
+			return nil, err
 		}
-		return archive, err
+		if _, err := countUse(exportsKey, 24*time.Hour); err != nil {
+			archive.Close()
+			return nil, err
+		}
+		return archive, nil
 	}()
 	if err != nil {
 		fail(err)
