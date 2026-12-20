@@ -1599,6 +1599,10 @@ main:focus-visible,
   text-align: center !important;
 }
 
+.modal-close + * {
+  border-radius: 0.28571429rem 0.28571429rem 0 0;
+}
+
 .message-close {
   top: 50%;
   transform: translateY(-50%);
