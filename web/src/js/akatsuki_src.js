@@ -962,11 +962,20 @@ var allMods = [
   ["MR", "Mirror", "conversion", [1, 1, 1, 1]],
 ];
 
+// osu! shows mods in this order of their types, and alphabetically within a type.
+var modTypes = ["easier", "harder", "conversion", "automation", "system"];
+
+// getMods returns the mods that the bits of a number stand for.
 function getMods(mods) {
   // Nightcore scores also have DT, and perfect ones SD.
   if (mods & 512) mods &= ~64;
   if (mods & 16384) mods &= ~32;
-  return allMods.filter((_, i) => mods & (1 << i));
+  return allMods
+    .filter((_, i) => mods & (1 << i))
+    .sort(
+      ([a, , typeA], [b, , typeB]) =>
+        modTypes.indexOf(typeA) - modTypes.indexOf(typeB) || a.localeCompare(b, "en")
+    );
 }
 
 // scoreMultiplier returns what mods multiply a score by, such as "1.12x", or "" if there is no such number.
