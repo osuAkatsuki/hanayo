@@ -121,6 +121,11 @@ func (b *BaseTemplateData) ScriptTranslations() map[string]string {
 	return locale.Scripts(b.Context.Language)
 }
 
+// MedalTranslations returns the names and descriptions of medals in the page's language.
+func (b *BaseTemplateData) MedalTranslations() map[string]string {
+	return locale.Medals(b.Context.Language)
+}
+
 // CountryName returns what the country with the given ISO code is called in the page's language.
 func (b *BaseTemplateData) CountryName(country string) string {
 	if b.Context.Language == locale.Default {

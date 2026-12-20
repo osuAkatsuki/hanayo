@@ -627,6 +627,45 @@ code {
   font-family: Menlo, Monaco, Consolas, courier new, monospace;
 }
 
+.mods {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  position: relative;
+  top: -1px;
+  vertical-align: middle;
+}
+
+/* Looks like a key, in the colour that osu! has for mods of this type */
+.mod {
+  --type: 102, 204, 255;
+  padding: 0 5px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 14px;
+  color: rgb(var(--type));
+  background: rgba(var(--type), 0.16);
+  border: 1px solid rgba(var(--type), 0.4);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+}
+
+.mod-easier {
+  --type: 178, 255, 102;
+}
+
+.mod-harder {
+  --type: 255, 102, 102;
+}
+
+.mod-conversion {
+  --type: 140, 102, 255;
+}
+
+.mod-system {
+  --type: 255, 204, 34;
+}
+
 .g-recaptcha > div {
   margin: 0 auto;
 }

@@ -925,55 +925,97 @@ function addCommas(nStr) {
   return x1 + x2;
 }
 
-// helper functions copied from user.js in old-frontend
-function getScoreMods(m, noplus) {
-  var r = [];
-  // has nc => remove dt
-  if ((m & 512) == 512) m = m & ~64;
-  // has pf => remove sd
-  if ((m & 16384) == 16384) m = m & ~32;
-  modsString.forEach(function (v, idx) {
-    var val = 1 << idx;
-    if ((m & val) > 0) r.push(v);
-  });
-  if (r.length > 0) {
-    return (noplus ? "" : "+") + r.join("");
-  } else {
-    return noplus ? T("None") : "";
-  }
+// allMods are in the order of their bits. The types are osu!'s own, and .mod-harder and so on have their
+// colours. The numbers are what mods multiply the score by in osu!, taiko, catch and mania. Those without
+// numbers make it 0 or depend on the beatmap.
+var allMods = [
+  ["NF", "No Fail", "easier", [0.5, 0.5, 0.5, 0.5]],
+  ["EZ", "Easy", "easier", [0.5, 0.5, 0.5, 0.5]],
+  ["TD", "Touch Device", "system", [1, 1, 1, 1]],
+  ["HD", "Hidden", "harder", [1.06, 1.06, 1.06, 1]],
+  ["HR", "Hard Rock", "harder", [1.06, 1.06, 1.12, 1]],
+  ["SD", "Sudden Death", "harder", [1, 1, 1, 1]],
+  ["DT", "Double Time", "harder", [1.12, 1.12, 1.06, 1]],
+  ["RX", "Relax", "automation"],
+  ["HT", "Half Time", "easier", [0.3, 0.3, 0.3, 0.5]],
+  ["NC", "Nightcore", "harder", [1.12, 1.12, 1.06, 1]],
+  ["FL", "Flashlight", "harder", [1.12, 1.12, 1.12, 1]],
+  ["AT", "Auto", "automation"],
+  ["SO", "Spun Out", "automation", [0.9, 0.9, 0.9, 0.9]],
+  ["AP", "Autopilot", "automation"],
+  ["PF", "Perfect", "harder", [1, 1, 1, 1]],
+  ["4K", "4 Keys", "conversion"],
+  ["5K", "5 Keys", "conversion"],
+  ["6K", "6 Keys", "conversion"],
+  ["7K", "7 Keys", "conversion"],
+  ["8K", "8 Keys", "conversion"],
+  ["FI", "Fade In", "harder", [1, 1, 1, 1]],
+  ["RD", "Random", "conversion"],
+  ["CN", "Cinema", "automation"],
+  ["TP", "Target Practice", "conversion"],
+  ["9K", "9 Keys", "conversion"],
+  ["CP", "Co-op", "conversion"],
+  ["1K", "1 Key", "conversion"],
+  ["3K", "3 Keys", "conversion"],
+  ["2K", "2 Keys", "conversion"],
+  ["V2", "ScoreV2", "system", [1, 1, 1, 1]],
+  ["MR", "Mirror", "conversion", [1, 1, 1, 1]],
+];
+
+// osu! shows mods in this order of their types, and alphabetically within a type.
+var modTypes = ["easier", "harder", "conversion", "automation", "system"];
+
+// getMods returns the mods that the bits of a number stand for.
+function getMods(mods) {
+  // Nightcore scores also have DT, and perfect ones SD.
+  if (mods & 512) mods &= ~64;
+  if (mods & 16384) mods &= ~32;
+  return allMods
+    .filter((_, i) => mods & (1 << i))
+    .sort(
+      ([a, , typeA], [b, , typeB]) =>
+        modTypes.indexOf(typeA) - modTypes.indexOf(typeB) || a.localeCompare(b, "en")
+    );
 }
 
-var modsString = [
-  "NF",
-  "EZ",
-  "TD",
-  "HD",
-  "HR",
-  "SD",
-  "DT",
-  "RX",
-  "HT",
-  "NC",
-  "FL",
-  "AU", // Auto.
-  "SO",
-  "AP", // Autopilot.
-  "PF",
-  "K4",
-  "K5",
-  "K6",
-  "K7",
-  "K8",
-  "FI", // FadeIn
-  "RN", // Random
-  "LM", // LastMod. Cinema?
-  "K9",
-  "K0",
-  "K1",
-  "K3",
-  "K2",
-  "V2",
-];
+// scoreMultiplier returns what mods multiply a score by, such as "1.12x", or "" if there is no such number.
+function scoreMultiplier(mods, mode) {
+  var total = 1;
+  for (var [, , , multipliers] of mods) {
+    if (!multipliers) return "";
+    total *= multipliers[mode];
+  }
+  return +total.toFixed(2) + "x";
+}
+
+// modBadges returns the HTML of a score's mods, which is empty if it has none.
+function modBadges(number, mode) {
+  var mods = getMods(number);
+  if (mods.length === 0) return "";
+  var total = scoreMultiplier(mods, mode);
+  var badges = mods.map((mod) => {
+    var multiplier = total && scoreMultiplier([mod], mode);
+    if (total && mods.length > 1)
+      multiplier = T("{{- multiplier }}, all mods together {{- total }}", { multiplier, total });
+    return `<span class="mod mod-${mod[2]}" data-name="${mod[1]}" data-multiplier="${escapeHTML(multiplier)}">${mod[0]}</span>`;
+  });
+  return `<span class="mods">${badges.join("")}</span>`;
+}
+
+// Pages add badges at any time, so they get their popup when somebody points at them.
+$(document).on("mouseenter", ".mod", function () {
+  $(this)
+    .popup({
+      title: $(this).data("name"),
+      content: $(this).data("multiplier"),
+      position: "top center",
+      on: "manual",
+    })
+    .popup("show");
+});
+$(document).on("mouseleave", ".mod", function () {
+  $(this).popup("hide");
+});
 
 // time format (seconds -> hh:mm:ss notation)
 function timeFormat(t) {

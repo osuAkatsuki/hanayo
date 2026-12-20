@@ -525,6 +525,11 @@ function initialiseUserpage() {
   });
 }
 
+// Medals come from the database, so scripts/translations has a list of them.
+function medalText(text) {
+  return medalTranslations[text] || text;
+}
+
 function initialiseAchievements() {
   // Compute combined mode value for relax/autopilot support
   // favouriteMode: 0=std, 1=taiko, 2=catch, 3=mania
@@ -580,13 +585,13 @@ function initialiseAchievements() {
                 "<img src='https://assets.ppy.sh/medals/client/" +
                   ach.icon +
                   ".png' alt='" +
-                  ach.name +
+                  escapeHTML(medalText(ach.name)) +
                   "' class='" +
                   (!ach.achieved ? "locked-achievement" : "achievement") +
                   "'>"
               ).popup({
-                title: ach.name,
-                content: ach.description,
+                title: medalText(ach.name),
+                content: medalText(ach.description),
                 position: "bottom center",
                 distanceAway: 10,
               })
@@ -929,7 +934,7 @@ function loadScoresPage(type, mode) {
               <div class="play-stats">
                 ${addCommas(
                   v.score
-                )} / ${addCommas(v.max_combo)}x / <b>${getScoreMods(v.mods, true)}</b>
+                )} / ${addCommas(v.max_combo)}x ${modBadges(v.mods, mode)}
               </div>
               <div class="map-date">
                 <time class="new timeago" datetime="${v.time}" title="${formatDateTime(v.time)}">
@@ -1032,10 +1037,7 @@ function do_pin(table, score, mode) {
 						</a>
 					</div>
 					<div class="play-stats">
-						${addCommas(score.score)} / ${addCommas(score.max_combo)}x / <b>${getScoreMods(
-    score.mods,
-    true
-  )}</b>
+						${addCommas(score.score)} / ${addCommas(score.max_combo)}x ${modBadges(score.mods, mode)}
 					</div>
 					<div class="map-date">
 						<time class="new timeago" datetime="${score.time}">
@@ -1237,7 +1239,14 @@ function viewScoreInfo() {
         (s.full_combo ? " " + T("(full combo)") : ""),
     ],
     [T("Difficulty"), T("{{ stars }} stars", { stars: difficulty })],
-    [T("Mods"), getScoreMods(s.mods, true)],
+    ...(s.mods ? [
+          [
+            T("Mods"),
+            modBadges(s.mods, s.play_mode) +
+              " " +
+              scoreMultiplier(getMods(s.mods), s.play_mode),
+          ],
+        ] : []),
     ...hitNames[s.play_mode].map((name, i) => [name, hits[i]]),
     [T("Ranked?"), s.completed == 3 ? T("Yes") : T("No")],
     [T("Achieved"), s.time],

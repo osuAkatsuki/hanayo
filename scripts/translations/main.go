@@ -84,22 +84,26 @@ func update(ctx context.Context, language locale.Language, f *found) error {
 	}
 	translations := map[string]string{}
 	unused := map[string]string{}
-	for _, part := range []map[string]string{catalog.Pages, catalog.Scripts} {
+	for _, part := range []map[string]string{catalog.Pages, catalog.Scripts, catalog.Medals} {
 		for text, translated := range part {
-			if !f.pages.has(text) && !f.scripts.has(text) {
+			if !f.pages.has(text) && !f.scripts.has(text) && !f.medals.has(text) {
 				unused[text] = translated
 			}
 		}
 	}
 	var missing texts
 	var broken []error
-	for _, text := range append(append(texts{}, f.pages...), f.scripts...) {
-		translated := catalog.Pages[text.Text]
-		if translated == "" {
-			translated = catalog.Scripts[text.Text]
+	for _, text := range append(append(append(texts{}, f.pages...), f.scripts...), f.medals...) {
+		translated := ""
+		for _, part := range []map[string]string{catalog.Pages, catalog.Scripts, catalog.Medals} {
+			if part[text.Text] != "" {
+				translated = part[text.Text]
+			}
 		}
 		if translated == "" {
-			missing = append(missing, text)
+			if !missing.has(text.Text) {
+				missing = append(missing, text)
+			}
 			continue
 		}
 		translations[text.Text] = translated
@@ -162,7 +166,7 @@ func writeCatalog(code string, f *found, translations, unused map[string]string)
 	encoder := json.NewEncoder(&file)
 	encoder.SetEscapeHTML(false)
 	encoder.SetIndent("", "  ")
-	if err := encoder.Encode(locale.Catalog{Pages: pages, Scripts: pick(f.scripts)}); err != nil {
+	if err := encoder.Encode(locale.Catalog{Pages: pages, Scripts: pick(f.scripts), Medals: pick(f.medals)}); err != nil {
 		return err
 	}
 	return os.WriteFile(catalogPath(code), file.Bytes(), 0o644)
@@ -188,6 +192,7 @@ What some texts mean:
 - "Get": a link that downloads a replay. "Achieved": when a score was set. "Points": the score. "Ranked?": whether it counts for the player's ranking.
 - "silenced": can't chat for a while. "restricted": hidden from others. "locked" and "banned": can't log in.
 - Texts that start with a space or a dash follow a link.
+- Medals are the achievements of osu!. Their names and descriptions are often jokes, so translate them freely and keep them short and fun. Keep the names of songs and artists.
 
 Answer with one translation for each text, in the same order.`
 

@@ -37,24 +37,6 @@ function updateModeAvailability() {
   }
 }
 
-// Convert mods integer to string (e.g., 24 -> "HDHR")
-function modsToString(mods) {
-  if (!mods || mods === 0) return '';
-
-  const modMap = {
-    1: 'NF', 2: 'EZ', 8: 'HD', 16: 'HR', 64: 'DT',
-    256: 'HT', 512: 'NC', 1024: 'FL', 2048: 'SO'
-  };
-
-  const parts = [];
-  for (const [flag, name] of Object.entries(modMap)) {
-    if (mods & parseInt(flag)) {
-      parts.push(name);
-    }
-  }
-  return parts.join('');
-}
-
 // Create activity item element. The links' outerHTML escapes the names in them.
 function createActivityItem(item, type) {
   const userid = Math.floor(item.userid);
@@ -115,16 +97,7 @@ function createActivityItem(item, type) {
   const metaDiv = document.createElement('div');
   metaDiv.className = 'activity-meta';
 
-  // Add mods if present
-  if (item.mods) {
-    const modsStr = modsToString(item.mods);
-    if (modsStr) {
-      const modsSpan = document.createElement('span');
-      modsSpan.className = 'activity-mods';
-      modsSpan.textContent = `+${modsStr}`;
-      metaDiv.appendChild(modsSpan);
-    }
-  }
+  metaDiv.innerHTML = modBadges(item.mods, currentMode);
 
   // Add time ago (using jQuery timeago plugin)
   const isoString = type === 'first-places' ? item.score_time : item.time;
@@ -219,6 +192,10 @@ document.querySelectorAll('#mode-selector .mode-btn').forEach(btn => {
 
 // Initialize mode availability on page load
 updateModeAvailability();
+
+document.querySelectorAll('[data-mods]').forEach(el => {
+  el.outerHTML = modBadges(Number(el.dataset.mods), currentMode);
+});
 
 // Initialize jQuery timeago for server-rendered content
 $(".new.timeago").timeago().removeClass("new");

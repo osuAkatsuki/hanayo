@@ -1,0 +1,514 @@
+[
+  {
+    "name": "Rising Star",
+    "description": "Can't go forward without the first steps."
+  },
+  {
+    "name": "Constellation Prize",
+    "description": "Definitely not a consolation prize. Now things start getting hard!"
+  },
+  {
+    "name": "Building Confidence",
+    "description": "Oh, you've SO got this."
+  },
+  {
+    "name": "Insanity Approaches",
+    "description": "You're not twitching, you're just ready."
+  },
+  {
+    "name": "These Clarion Skies",
+    "description": "Everything seems so clear now."
+  },
+  {
+    "name": "Above and Beyond",
+    "description": "A cut above the rest."
+  },
+  {
+    "name": "Supremacy",
+    "description": "All marvel before your prowess."
+  },
+  {
+    "name": "Absolution",
+    "description": "My god, you're full of stars!"
+  },
+  {
+    "name": "Event Horizon",
+    "description": "No force dares to pull you under."
+  },
+  {
+    "name": "Phantasm",
+    "description": "Fevered is your passion, extraordinary is your skill."
+  },
+  {
+    "name": "Totality",
+    "description": "All the notes. Every single one."
+  },
+  {
+    "name": "Business As Usual",
+    "description": "Two to go, please."
+  },
+  {
+    "name": "Building Steam",
+    "description": "Hey, this isn't so bad."
+  },
+  {
+    "name": "Moving Forward",
+    "description": "Bet you feel good about that."
+  },
+  {
+    "name": "Paradigm Shift",
+    "description": "Surprisingly difficult."
+  },
+  {
+    "name": "Anguish Quelled",
+    "description": "Don't choke."
+  },
+  {
+    "name": "Never Give Up",
+    "description": "Excellence is its own reward."
+  },
+  {
+    "name": "Aberration",
+    "description": "They said it couldn't be done. They were wrong."
+  },
+  {
+    "name": "Chosen",
+    "description": "Reign among the Prometheans, where you belong."
+  },
+  {
+    "name": "Unfathomable",
+    "description": "You have no equal."
+  },
+  {
+    "name": "500 Combo",
+    "description": "500 big ones! You're moving up in the world!"
+  },
+  {
+    "name": "750 Combo",
+    "description": "750 notes back to back? Woah."
+  },
+  {
+    "name": "1000 Combo",
+    "description": "A thousand reasons why you rock at this game."
+  },
+  {
+    "name": "2000 Combo",
+    "description": "Nothing can stop you now."
+  },
+  {
+    "name": "My First Don",
+    "description": "Marching to the beat of your own drum. Literally."
+  },
+  {
+    "name": "Katsu Katsu Katsu",
+    "description": "Hora! Izuko!"
+  },
+  {
+    "name": "Not Even Trying",
+    "description": "Muzukashii? Not even."
+  },
+  {
+    "name": "Face Your Demons",
+    "description": "The first trials are now behind you, but are you a match for the Oni?"
+  },
+  {
+    "name": "The Demon Within",
+    "description": "No rest for the wicked."
+  },
+  {
+    "name": "Drumbreaker",
+    "description": "Too strong."
+  },
+  {
+    "name": "The Godfather",
+    "description": "You are the Don of Dons."
+  },
+  {
+    "name": "Rhythm Incarnate",
+    "description": "Feel the beat. Become the beat."
+  },
+  {
+    "name": "Keeping Time",
+    "description": "Don, then katsu. Don, then katsu.."
+  },
+  {
+    "name": "To Your Own Beat",
+    "description": "Straight and steady."
+  },
+  {
+    "name": "Big Drums",
+    "description": "Bigger scores to match."
+  },
+  {
+    "name": "Adversity Overcome",
+    "description": "Difficult? Not for you."
+  },
+  {
+    "name": "Demonslayer",
+    "description": "An Oni felled forevermore."
+  },
+  {
+    "name": "Rhythm's Call",
+    "description": "Heralding true skill."
+  },
+  {
+    "name": "Time Everlasting",
+    "description": "Not a single beat escapes you."
+  },
+  {
+    "name": "The Drummer's Throne",
+    "description": "Percussive brilliance befitting royalty alone."
+  },
+  {
+    "name": "A Slice Of Life",
+    "description": "Hey, this fruit catching business isn't bad."
+  },
+  {
+    "name": "Dashing Ever Forward",
+    "description": "Fast is how you do it."
+  },
+  {
+    "name": "Zesty Disposition",
+    "description": "No scurvy for you, not with that much fruit."
+  },
+  {
+    "name": "Hyperdash ON!",
+    "description": "Time and distance is no obstacle to you."
+  },
+  {
+    "name": "It's Raining Fruit",
+    "description": "And you can catch them all."
+  },
+  {
+    "name": "Fruit Ninja",
+    "description": "Legendary techniques."
+  },
+  {
+    "name": "Dreamcatcher",
+    "description": "No fruit, only dreams now."
+  },
+  {
+    "name": "Lord of the Catch",
+    "description": "Your kingdom kneels before you."
+  },
+  {
+    "name": "Sweet And Sour",
+    "description": "Apples and oranges, literally."
+  },
+  {
+    "name": "Reaching The Core",
+    "description": "The seeds of future success."
+  },
+  {
+    "name": "Clean Platter",
+    "description": "Clean only of failure. It is completely full, otherwise."
+  },
+  {
+    "name": "Between The Rain",
+    "description": "No umbrella needed."
+  },
+  {
+    "name": "Addicted",
+    "description": "That was an overdose?"
+  },
+  {
+    "name": "Quickening",
+    "description": "A dash above normal limits."
+  },
+  {
+    "name": "Supersonic",
+    "description": "Faster than is reasonably necessary."
+  },
+  {
+    "name": "Dashing Scarlet",
+    "description": "Speed beyond mortal reckoning."
+  },
+  {
+    "name": "First Steps",
+    "description": "It isn't 9-to-5, but 1-to-9. Keys, that is."
+  },
+  {
+    "name": "No Normal Player",
+    "description": "Not anymore, at least."
+  },
+  {
+    "name": "Impulse Drive",
+    "description": "Not quite hyperspeed, but getting close."
+  },
+  {
+    "name": "Hyperspeed",
+    "description": "Woah."
+  },
+  {
+    "name": "Ever Onwards",
+    "description": "Another challenge is just around the corner."
+  },
+  {
+    "name": "Another Surpassed",
+    "description": "Is there no limit to your skills?"
+  },
+  {
+    "name": "Extra Credit",
+    "description": "See me after class."
+  },
+  {
+    "name": "Maniac",
+    "description": "There's just no stopping you."
+  },
+  {
+    "name": "Keystruck",
+    "description": "The beginning of a new story"
+  },
+  {
+    "name": "Keying In",
+    "description": "Finding your groove."
+  },
+  {
+    "name": "Hyperflow",
+    "description": "You can *feel* the rhythm."
+  },
+  {
+    "name": "Breakthrough",
+    "description": "Many skills mastered, rolled into one."
+  },
+  {
+    "name": "Everything Extra",
+    "description": "Giving your all is giving everything you have."
+  },
+  {
+    "name": "Level Breaker",
+    "description": "Finesse beyond reason"
+  },
+  {
+    "name": "Step Up",
+    "description": "A precipice rarely seen."
+  },
+  {
+    "name": "Behind The Veil",
+    "description": "Supernatural!"
+  },
+  {
+    "name": "5,000 Plays",
+    "description": "There's a lot more where that came from."
+  },
+  {
+    "name": "15,000 Plays",
+    "description": "Must.. click.. circles.."
+  },
+  {
+    "name": "25,000 Plays",
+    "description": "There's no going back."
+  },
+  {
+    "name": "50,000 Plays",
+    "description": "You're here forever."
+  },
+  {
+    "name": "30,000 Drum Hits",
+    "description": "Did that drum have a face?"
+  },
+  {
+    "name": "300,000 Drum Hits",
+    "description": "The rhythm never stops."
+  },
+  {
+    "name": "3,000,000 Drum Hits",
+    "description": "Truly, the Don of dons."
+  },
+  {
+    "name": "Catch 20,000 fruits",
+    "description": "That is a lot of dietary fiber."
+  },
+  {
+    "name": "Catch 200,000 fruits",
+    "description": "So, I heard you like fruit.."
+  },
+  {
+    "name": "Catch 2,000,000 fruits",
+    "description": "Downright healthy."
+  },
+  {
+    "name": "40,000 Keys",
+    "description": "Just the start of the rainbow."
+  },
+  {
+    "name": "400,000 Keys",
+    "description": "Four hundred thousand and still not even close."
+  },
+  {
+    "name": "4,000,000 Keys",
+    "description": "Is this the end of the rainbow?"
+  },
+  {
+    "name": "Finality",
+    "description": "High stakes, no regrets."
+  },
+  {
+    "name": "Perfectionist",
+    "description": "Accept nothing but the best."
+  },
+  {
+    "name": "Rock Around The Clock",
+    "description": "You can't stop the rock."
+  },
+  {
+    "name": "Time And A Half",
+    "description": "Having a right ol' time. One and a half of them, almost."
+  },
+  {
+    "name": "Sweet Rave Party",
+    "description": "Founded in the fine tradition of changing things that were just fine as they were."
+  },
+  {
+    "name": "Blindsight",
+    "description": "I can see just perfectly."
+  },
+  {
+    "name": "Are You Afraid Of The Dark?",
+    "description": "Harder than it looks, probably because it's hard to look."
+  },
+  {
+    "name": "Dial It Right Back",
+    "description": "Sometimes you just want to take it easy."
+  },
+  {
+    "name": "Risk Averse",
+    "description": "Safety nets are fun!"
+  },
+  {
+    "name": "Slowboat",
+    "description": "You got there. Eventually."
+  },
+  {
+    "name": "Burned Out",
+    "description": "One cannot always spin to win."
+  },
+  {
+    "name": "30,000,000 Drum Hits",
+    "description": "30 million drum hits in osu!taiko"
+  },
+  {
+    "name": "20,000,000 Fruits Caught",
+    "description": "20 million fruits caught in osu!catch"
+  },
+  {
+    "name": "40,000,000 Keys Pressed",
+    "description": "40 million keys pressed in osu!mania"
+  },
+  {
+    "name": "Top 50,000: osu!std",
+    "description": "Achieve a global rank of #50,000 or better in osu!std"
+  },
+  {
+    "name": "Top 10,000: osu!std",
+    "description": "Achieve a global rank of #10,000 or better in osu!std"
+  },
+  {
+    "name": "Top 5,000: osu!std",
+    "description": "Achieve a global rank of #5,000 or better in osu!std"
+  },
+  {
+    "name": "Top 1,000: osu!std",
+    "description": "Achieve a global rank of #1,000 or better in osu!std"
+  },
+  {
+    "name": "Top 50,000: osu!taiko",
+    "description": "Achieve a global rank of #50,000 or better in osu!taiko"
+  },
+  {
+    "name": "Top 10,000: osu!taiko",
+    "description": "Achieve a global rank of #10,000 or better in osu!taiko"
+  },
+  {
+    "name": "Top 5,000: osu!taiko",
+    "description": "Achieve a global rank of #5,000 or better in osu!taiko"
+  },
+  {
+    "name": "Top 1,000: osu!taiko",
+    "description": "Achieve a global rank of #1,000 or better in osu!taiko"
+  },
+  {
+    "name": "Top 50,000: osu!catch",
+    "description": "Achieve a global rank of #50,000 or better in osu!catch"
+  },
+  {
+    "name": "Top 10,000: osu!catch",
+    "description": "Achieve a global rank of #10,000 or better in osu!catch"
+  },
+  {
+    "name": "Top 5,000: osu!catch",
+    "description": "Achieve a global rank of #5,000 or better in osu!catch"
+  },
+  {
+    "name": "Top 1,000: osu!catch",
+    "description": "Achieve a global rank of #1,000 or better in osu!catch"
+  },
+  {
+    "name": "Top 50,000: osu!mania",
+    "description": "Achieve a global rank of #50,000 or better in osu!mania"
+  },
+  {
+    "name": "Top 10,000: osu!mania",
+    "description": "Achieve a global rank of #10,000 or better in osu!mania"
+  },
+  {
+    "name": "Top 5,000: osu!mania",
+    "description": "Achieve a global rank of #5,000 or better in osu!mania"
+  },
+  {
+    "name": "Top 1,000: osu!mania",
+    "description": "Achieve a global rank of #1,000 or better in osu!mania"
+  },
+  {
+    "name": "Don't let the bunny distract you!",
+    "description": "Complete any difficulty of Chatmonchy - Make Up! Make Up! with a full combo"
+  },
+  {
+    "name": "S-Ranker",
+    "description": "Achieve five S (or SS) ranks on different maps within 24 hours"
+  },
+  {
+    "name": "Most Improved",
+    "description": "Get a D rank, then achieve an A+ on the same map within 24 hours"
+  },
+  {
+    "name": "Non-stop Dancer",
+    "description": "Pass Yoko Ishida - paraparaMAX I with over 3,000,000 score"
+  },
+  {
+    "name": "Consolation Prize",
+    "description": "Get a D rank on any map with a score above 100,000"
+  },
+  {
+    "name": "Challenge Accepted",
+    "description": "Pass any approved map with an A rank or higher"
+  },
+  {
+    "name": "Stumbler",
+    "description": "Complete any map with a full combo and less than 85% accuracy"
+  },
+  {
+    "name": "Jackpot",
+    "description": "Pass a map where every digit of the score is identical"
+  },
+  {
+    "name": "Quick Draw",
+    "description": "Be the first to submit a score on any ranked or qualified map"
+  },
+  {
+    "name": "Obsessed",
+    "description": "Retry a map 100+ times and pass within 24 hours"
+  },
+  {
+    "name": "Nonstop",
+    "description": "Complete any map with a full combo and drain time of 8:41 or longer"
+  },
+  {
+    "name": "Jack of All Trades",
+    "description": "Reach 5,000+ playcount in all four game modes"
+  },
+  {
+    "name": "Twin Perspectives",
+    "description": "Pass any ranked mania map with 100 combo or more"
+  }
+]

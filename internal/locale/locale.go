@@ -18,6 +18,8 @@ type Catalog struct {
 	Scripts map[string]string `json:"scripts"`
 	// Pages are those that only the templates and the Go code use.
 	Pages map[string]string `json:"pages"`
+	// Medals are the names and descriptions of medals, which only profiles show.
+	Medals map[string]string `json:"medals"`
 }
 
 //go:embed translations/*.json
@@ -64,6 +66,11 @@ func Get(code, text string, vars ...interface{}) string {
 // Scripts returns the texts of the JavaScript in the language with code.
 func Scripts(code string) map[string]string {
 	return catalogs[code].Scripts
+}
+
+// Medals returns the names and descriptions of medals in the language with code.
+func Medals(code string) map[string]string {
+	return catalogs[code].Medals
 }
 
 // Country returns what the country with the given ISO code is called in the language with code, or "" if

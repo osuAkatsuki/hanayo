@@ -31,7 +31,7 @@ func TestEveryTextIsTranslated(t *testing.T) {
 		for _, part := range []struct {
 			texts        texts
 			translations map[string]string
-		}{{f.pages, catalog.Pages}, {f.scripts, catalog.Scripts}} {
+		}{{f.pages, catalog.Pages}, {f.scripts, catalog.Scripts}, {f.medals, catalog.Medals}} {
 			for _, text := range part.texts {
 				translated := part.translations[text.Text]
 				if translated == "" {

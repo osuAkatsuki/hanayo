@@ -273,10 +273,7 @@ function buildScore(game, score) {
                         ? `<div class='score-box-failed'>${T("FAILED")}</div>`
                         : ""
                     }
-                    <div class="score-box-right-mods">${getScoreMods(
-                      score.mods,
-                      false
-                    )}</div>
+                    <div class="score-box-right-mods">${modBadges(score.mods, game.mode)}</div>
                     ${scoringOrder
                       .map((scoring, idx) => buildScoringOrder(scoring, idx))
                       .join("")}
@@ -355,7 +352,7 @@ function buildGame(game) {
             </div>
             <div class="game-header-mods">
               <div class="shadow-text">
-                ${getScoreMods(game.mods, false)}
+                ${modBadges(game.mods, game.mode)}
               </div>
             </div>
             <div class="game-header-team-type">
