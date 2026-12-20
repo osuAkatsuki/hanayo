@@ -580,6 +580,16 @@
   flex: 2;
 }
 
+.play-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  /* As high as with mods, so that all scores look the same */
+  min-height: 17px;
+  margin: 4px 0 2px;
+}
+
 .map-date {
   font-size: 10px;
   font-weight: 500;

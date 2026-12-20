@@ -630,17 +630,18 @@ code {
 .mods {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 3px;
-  margin: -2px 0;
+  gap: 4px;
+  position: relative;
+  top: -1px;
   vertical-align: middle;
 }
 
 /* Looks like a key */
 .mod {
   padding: 0 5px;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
-  line-height: 16px;
+  line-height: 14px;
   color: rgba(255, 255, 255, 0.9);
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.2);
