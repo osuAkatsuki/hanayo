@@ -21,7 +21,7 @@ MinPrivileges=2
             {{ $f := ieForm .Gin }}
             {{ with .Get "users/userpage?id=%d&de=1" .Context.User.ID }}
               <form class="ui form" method="post">
-                <textarea tabindex="1" class="monospace" name="data">
+                <textarea class="monospace" name="data" aria-label="{{ $.T "Userpage" }}">
 {{ .userpage }}</textarea
                 >
                 <p>

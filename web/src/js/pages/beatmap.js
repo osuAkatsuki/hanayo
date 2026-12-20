@@ -36,6 +36,7 @@
         console.log(data);
         var tb = $(".ui.table tbody");
         tb.find("tr").remove();
+        $("table.sortable th").removeClass("ascending descending").removeAttr("aria-sort");
         if (data.scores == null) {
           data.scores = [];
         }
@@ -70,7 +71,9 @@
                   escapeHTML(T("View profile")) +
                   "'><img src='/static/images/flags/" +
                   countryToCodepoints(user.country.toUpperCase()) +
-                  ".svg' class='new-flag fixed--flag--margin'></img>" +
+                  ".svg' class='new-flag fixed--flag--margin' alt='" +
+                  escapeHTML(countryName(user.country)) +
+                  "'>" +
                   " " +
                   escapeHTML(user.username) +
                   "</a>"
@@ -184,7 +187,9 @@
   // loadLeaderboard(beatmapID, currentMode);
   $("#diff-menu .item").on("click", function (e) {
     e.preventDefault();
+    $("#diff-menu .active.item").removeClass("active");
     $(this).addClass("active");
+    $("#diff-menu > button").html($(this).html()).trigger("click").trigger("focus");
     beatmapID = $(this).data("bid");
     changeDifficulty(beatmapID);
   });
@@ -206,7 +211,20 @@
     toggleModeAvailability(currentMode, currentCmode);
     currentCmodeChanged = true;
   });
-  $("table.sortable").tablesort();
+  // Buttons, so that columns can be sorted with the keyboard too
+  $("table.sortable th:not(.no-sort, .disabled)").each(function () {
+    if ($(this).text().trim()) $(this).wrapInner('<button type="button" class="plain"></button>');
+  });
+  $("table.sortable")
+    .on("tablesort:complete", function () {
+      $(this).find("th").each(function () {
+        var $th = $(this);
+        if ($th.hasClass("ascending")) $th.attr("aria-sort", "ascending");
+        else if ($th.hasClass("descending")) $th.attr("aria-sort", "descending");
+        else $th.removeAttr("aria-sort");
+      });
+    })
+    .tablesort();
 
   // Preview audio
   var $previewAudio = $("#beatmap-preview");

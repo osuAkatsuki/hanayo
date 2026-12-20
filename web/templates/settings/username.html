@@ -14,7 +14,7 @@ AdditionalJS=https://cdnjs.cloudflare.com/ajax/libs/jquery-minicolors/2.2.4/jque
       {{ template "settingsSidebar" . }}
       <div class="twelve wide column">
         <div class="ui aligned segment">
-          <h3 class="ui header">{{ .T "Username" }}</h3>
+          <h2 class="ui medium header">{{ .T "Username" }}</h2>
           {{ if not (has .Context.User.Privileges 4) }}
             <p style="text-align: center; color: #FFAA00;">
               {{ .T "Attention! You are consuming your free username change!" }}
@@ -26,11 +26,10 @@ AdditionalJS=https://cdnjs.cloudflare.com/ajax/libs/jquery-minicolors/2.2.4/jque
             method="post"
             action="/settings/username">
             <div class="field">
-              <label>
+              <label for="field-name">
                 {{ .T "Username (2 to 15 characters, alphanumeric, spaces, <code>_[]-</code>)" | html }}
               </label>
-              <input
-                tabindex="1"
+              <input id="field-name"
                 type="text"
                 name="name"
                 placeholder="{{ .T " Username" }}"
@@ -42,7 +41,6 @@ AdditionalJS=https://cdnjs.cloudflare.com/ajax/libs/jquery-minicolors/2.2.4/jque
             <div class="ui divider"></div>
             <div class="ui right aligned">
               <button
-                tabindex="2"
                 class="ui primary button"
                 type="submit"
                 form="username-form">

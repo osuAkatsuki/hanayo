@@ -584,7 +584,12 @@ function initialiseAchievements() {
                 "<img src='https://assets.ppy.sh/medals/client/" +
                   ach.icon +
                   ".png' alt='" +
-                  escapeHTML(medalText(ach.name)) +
+                  escapeHTML(
+                    medalText(ach.name) +
+                      ": " +
+                      medalText(ach.description) +
+                      (ach.achieved ? "" : " (" + T("not unlocked yet") + ")")
+                  ) +
                   "' class='" +
                   (!ach.achieved ? "locked-achievement" : "achievement") +
                   "'>"
@@ -641,17 +646,17 @@ function setFriend(i) {
   switch (i) {
     case 0:
       b.addClass("blue")
-        .attr("title", T("Add friend"))
+        .attr({ title: T("Add friend"), "aria-label": T("Add friend") })
         .html(`<i class="fas fa-user-plus"></i>`);
       break;
     case 1:
       b.addClass("green")
-        .attr("title", T("Remove friend"))
+        .attr({ title: T("Remove friend"), "aria-label": T("Remove friend") })
         .html(`<i class="fas fa-user-times"></i>`);
       break;
     case 2:
       b.addClass("red")
-        .attr("title", T("Unmutual friend"))
+        .attr({ title: T("Unmutual friend"), "aria-label": T("Unmutual friend") })
         .html(`<i class="fas fa-user-friends"></i>`);
       break;
   }
@@ -675,7 +680,7 @@ function setDefaultScoreTable() {
     .append($("<div class='scores' />"))
     .append(
       $("<div class='extra-block' />").append(
-        $("<a class='show-button'>" + T("Load more") + "</a>").click(
+        $("<button type='button' class='show-button'>" + T("Load more") + "</button>").click(
           loadMoreClick
         )
       )
@@ -969,7 +974,9 @@ function loadScoresPage(type, mode) {
                 }
               </div>
               <div class="score-details_icon-block">
-                <i class="angle right icon"></i>
+                <button type="button" class="plain" aria-label="${escapeHTML(T("Score details"))}">
+                  <i class="angle right icon"></i>
+                </button>
               </div>
             </div>
           </div>
@@ -1061,7 +1068,9 @@ function do_pin(table, score, mode) {
 					${downloadStar(score.id)}
 					${userID == window.actualID ? unpinButton(score.id, preferRelax) : ""}
 					<div class="score-details_icon-block">
-						<i class="angle right icon"></i>
+						<button type="button" class="plain" aria-label="${escapeHTML(T("Score details"))}">
+							<i class="angle right icon"></i>
+						</button>
 					</div>
 				</div>
 			</div>
@@ -1088,6 +1097,7 @@ function pinSuccess(data) {
   }
 
   do_pin(table, score, favouriteMode);
+  $(".new.map-single").click(viewScoreInfo).removeClass("new");
   $(".new.timeago").timeago().removeClass("new");
   $(".new.downloadstar")
     .on("click", function (e) {
@@ -1155,11 +1165,11 @@ function unpinScore(id, rx) {
 }
 
 function pinButton(id, rx) {
-  return `<a href="#" class="new pinbutton" title="${escapeHTML(T("Pin Score"))}" onclick='pinScore("${id}", ${rx})'><i class='pin icon'></i></a>`;
+  return `<button type="button" class="plain new pinbutton" title="${escapeHTML(T("Pin Score"))}" onclick='pinScore("${id}", ${rx})'><i class='pin icon'></i></button>`;
 }
 
 function unpinButton(id, rx) {
-  return `<a href="#" class="new unpinbutton" title="${escapeHTML(T("Unpin Score"))}" onclick='unpinScore("${id}", ${rx})'><i class='pin icon'></i></a>`;
+  return `<button type="button" class="plain new unpinbutton" title="${escapeHTML(T("Unpin Score"))}" onclick='unpinScore("${id}", ${rx})'><i class='pin icon'></i></button>`;
 }
 
 function downloadStar(id) {
@@ -1182,8 +1192,7 @@ function disableLoadMoreButton(type, mode, enable) {
       type +
       "] .show-button"
   );
-  if (enable) button.removeClass("disabled");
-  else button.addClass("disabled");
+  button.toggleClass("disabled", !enable).prop("disabled", !enable);
 }
 function hideLoadMoreButton(type, mode) {
   var extraBlock = $(
@@ -1269,7 +1278,7 @@ function viewScoreInfo() {
 
   $("#score-data-table tr").remove();
   $("#score-data-table").append(els);
-  $("#profile-score-modal").modal("show");
+  showModal($("#profile-score-modal"));
 }
 
 var hitNames = [

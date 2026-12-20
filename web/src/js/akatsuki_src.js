@@ -215,7 +215,9 @@ var singlePageSnippets = {
                     v.country.toLowerCase() +
                     "'><img src='/static/images/flags/" +
                     codepoints +
-                    ".svg' class='new-flag nopad'></img></a><a href='/u/" +
+                    ".svg' class='new-flag nopad' alt='" +
+                    escapeHTML(countryName(v.country)) +
+                    "'></a><a href='/u/" +
                     v.id +
                     "?mode=" +
                     favouriteMode +
@@ -267,7 +269,7 @@ var singlePageSnippets = {
 
     // country stuff
     $("#country-chooser-modal").on("click", function () {
-      $(".ui.modal").modal("show");
+      showModal($(".ui.modal"));
     });
 
     $(".lb-country").on("click", function () {
@@ -368,7 +370,7 @@ var singlePageSnippets = {
 
   "/team": function () {
     $("#everyone").on("click", function () {
-      $(".ui.modal").modal("show");
+      showModal($(".ui.modal"));
     });
   },
 
@@ -646,9 +648,8 @@ var singlePageSnippets = {
 
 $(document).ready(function () {
   // semantic stuff
-  $(".message .close").on("click", closeClosestMessage);
   $(".ui.checkbox").checkbox();
-  $(".ui.dropdown").dropdown();
+  setUpMenus($("#navbar .ui.dropdown, #diff-menu"));
   $(".ui.progress").progress();
   $(".ui.form").submit(function (e) {
     var t = $(this);
@@ -697,7 +698,7 @@ $(document).ready(function () {
 
   $(document).keydown(function (e) {
     var activeElement = $(document.activeElement);
-    var isInput = activeElement.is(":input,[contenteditable]");
+    var isInput = activeElement.is(":input:not(button),[contenteditable]");
     if ((e.which === 83 || e.which === 115) && !isInput) {
       $("[id=user-search-input]").focus();
       e.preventDefault();
@@ -711,30 +712,23 @@ $(document).ready(function () {
   $.timeago.settings.allowFuture = true;
   $("time.timeago").timeago();
 
-  // Language selector
-  $(".language-select").on("click", function (event) {
-    event.stopPropagation();
-    event.stopImmediatePropagation();
-    var lang = $(this).data("lang");
-    document.cookie = "language=" + lang + ";path=/;max-age=31536000";
-    window.location.reload();
-  });
+  setUpLanguageList($("#language-selector select"));
 
   // Mobile navbar dropdowns
   $("[data-menu]").on("click", function () {
     var dropdownType = $(this).data("menu");
-    var isInvoked = $(this).data("invoked") == "true";
+    var isOpen = $(this).attr("aria-expanded") == "true";
     var $dropdown = $('[data-dropdown-menu="' + dropdownType + '"]');
     var $dropdownIcon = $('[data-dropdown-icon="' + dropdownType + '"]');
 
-    if (!isInvoked) {
-      $(this).data("invoked", "true");
+    if (!isOpen) {
+      $(this).attr("aria-expanded", "true");
       $dropdown.slideDown(300, function () {
         $dropdown.css("display", "");
         $dropdownIcon.removeClass("fa-caret-down").addClass("fa-caret-up");
       });
     } else {
-      $(this).data("invoked", "false");
+      $(this).attr("aria-expanded", "false");
       $dropdown.slideUp(300, function () {
         $dropdown.css("display", "none");
         $dropdownIcon.removeClass("fa-caret-up").addClass("fa-caret-down");
@@ -766,23 +760,89 @@ $(document).ready(function () {
   });
 });
 
-function closeClosestMessage() {
+function messageCloseButton() {
+  return `<button type="button" class="plain message-close" aria-label="${escapeHTML(T("Close"))}"><i class="fa-solid fa-xmark"></i></button>`;
+}
+
+// Each menu is a button and a .menu of links. Semantic's own dropdown closes as soon as the focus moves
+// from its title to a link in it, so the links can't be reached with the keyboard.
+function setUpMenus($menus) {
+  function open($menu) {
+    $menus.not($menu).each(function () { close($(this)); });
+    $menu.addClass("active visible").children("button").attr("aria-expanded", "true");
+  }
+
+  function close($menu) {
+    $menu.removeClass("active visible").children("button").attr("aria-expanded", "false");
+  }
+
+  $menus.on("click", function (e) {
+    if ($(e.target).closest(".menu", this).length) return;
+    if ($(this).hasClass("active")) close($(this));
+    else open($(this));
+  });
+  $menus.on("keydown", function (e) {
+    if (e.key !== "Escape" || !$(this).hasClass("active")) return;
+    close($(this));
+    $(this).children("button").trigger("focus");
+  });
+  $menus.on("focusout", function (e) {
+    if (e.relatedTarget && !this.contains(e.relatedTarget)) close($(this));
+  });
+  $(document).on("click", function (e) {
+    $menus.not($(e.target).closest($menus)).each(function () { close($(this)); });
+  });
+}
+
+// Typing in the closed list changes it with every letter and arrow key, so "sv" for Svenska would stop at
+// Suomi. After such a key, the page waits for Enter, or until the focus moves on.
+function setUpLanguageList($list) {
+  var typing = false;
+
+  function show() {
+    var $chosen = $list.find(":selected");
+    $list.siblings("span").text($chosen.text());
+    $list.siblings("img").attr("src", "/static/images/flags/" + $chosen.data("flag") + ".svg");
+  }
+  function use() {
+    if ($list.val() == hanayoConf.language) return;
+    document.cookie = "language=" + $list.val() + ";path=/;max-age=31536000";
+    window.location.reload();
+  }
+
+  $list.on("pointerdown", () => { typing = false; });
+  $list.on("keydown", function (e) {
+    typing = e.key != "Enter";
+    if (e.key == "Enter") use();
+    if (e.key == "Escape") {
+      $list.val(hanayoConf.language);
+      show();
+    }
+  });
+  $list.on("change", function () {
+    show();
+    if (!typing) use();
+  });
+  $list.on("blur", use);
+}
+
+$(document).on("click", ".message-close", function () {
   $(this)
     .closest(".message")
     .fadeOut(300, function () {
       $(this).remove();
     });
-}
+});
 
 function showMessage(type, message) {
   var newEl = $(
     '<div class="ui ' +
       type +
-      ' message hidden"><i class="close icon"></i>' +
+      ' message hidden">' +
+      messageCloseButton() +
       message +
       "</div>"
   );
-  newEl.find(".close.icon").click(closeClosestMessage);
   $("#messages-container").append(newEl);
   newEl.slideDown(300);
 }
@@ -793,11 +853,11 @@ function showIdMessage(type, message, id) {
       id +
       '" class="ui ' +
       type +
-      ' message hidden"><i class="close icon"></i>' +
+      ' message hidden">' +
+      messageCloseButton() +
       message +
       "</div>"
   );
-  newEl.find(".close.icon").click(closeClosestMessage);
   $("#messages-container").append(newEl);
   newEl.slideDown(300);
 }
@@ -887,27 +947,19 @@ function escapeHTML(str) {
 }
 
 function setupSimplepag(callback) {
-  var el = $(".simplepag");
-  el.find(".left.floated .item").on("click", function () {
-    if ($(this).hasClass("disabled")) return false;
+  $(".simplepag .left.floated .item").on("click", function () {
     page--;
     callback();
   });
-  el.find(".right.floated .item").on("click", function () {
-    if ($(this).hasClass("disabled")) return false;
+  $(".simplepag .right.floated .item").on("click", function () {
     page++;
     callback();
   });
 }
 
 function disableSimplepagButtons(right) {
-  var el = $(".simplepag");
-
-  if (page <= 1) el.find(".left.floated .item").addClass("disabled");
-  else el.find(".left.floated .item").removeClass("disabled");
-
-  if (right) el.find(".right.floated .item").addClass("disabled");
-  else el.find(".right.floated .item").removeClass("disabled");
+  $(".simplepag .left.floated .item").prop("disabled", page <= 1);
+  $(".simplepag .right.floated .item").prop("disabled", right);
 }
 
 window.URL = window.URL || window.webkitURL;
@@ -997,7 +1049,7 @@ function modBadges(number, mode) {
     var multiplier = total && scoreMultiplier([mod], mode);
     if (total && mods.length > 1)
       multiplier = T("{{- multiplier }}, all mods together {{- total }}", { multiplier, total });
-    return `<span class="mod mod-${mod[2]}" data-name="${mod[1]}" data-multiplier="${escapeHTML(multiplier)}">${mod[0]}</span>`;
+    return `<span class="mod mod-${mod[2]}" role="img" aria-label="${mod[1]}" data-name="${mod[1]}" data-multiplier="${escapeHTML(multiplier)}">${mod[0]}</span>`;
   });
   return `<span class="mods">${badges.join("")}</span>`;
 }
@@ -1104,6 +1156,53 @@ function T(text, values) {
   return translated.replace(/{{(-?) (\w+) }}/g, function (_, raw, name) {
     return raw ? values[name] : escapeHTML(values[name]);
   });
+}
+
+// showModal opens a popup. While it's open, the page behind it can't be used, and the keyboard goes back to
+// where it was when it closes.
+function showModal($modal) {
+  var before = document.activeElement;
+  var $page = $("#app, .footer, .skip-link");
+  $modal
+    .attr({ role: "dialog", "aria-modal": "true", tabindex: -1 })
+    .modal({
+      autofocus: false,
+      onShow: () => $page.prop("inert", true),
+      onHide: () => $page.prop("inert", false),
+      onHidden: () => before && before.focus(),
+    })
+    // Not onVisible: Semantic takes the focus away right after that.
+    .modal("show", () => $modal.trigger("focus"));
+}
+
+$(document).on("click", ".modal-close", function () {
+  $(this).closest(".ui.modal").modal("hide");
+});
+
+// Menus mark the chosen item, and those that are off, with a class. Screen readers need attributes.
+var menus = "#mode-menu, #rx-menu, #cmode-menu, #sort-menu, #country-menu, #chart-menu";
+function describeMenuItems() {
+  $(menus).children("a, button").each(function () {
+    var $item = $(this);
+    var off = $item.hasClass("disabled");
+    $item.attr({ "aria-current": $item.hasClass("active") || null, "aria-disabled": off, tabindex: off ? -1 : 0 });
+  });
+}
+$(document).ready(function () {
+  describeMenuItems();
+  var observer = new MutationObserver(describeMenuItems);
+  $(menus).each(function () {
+    observer.observe(this, { subtree: true, childList: true, attributeFilter: ["class"] });
+  });
+});
+
+// countryName returns what a country is called in the page's language.
+function countryName(code) {
+  try {
+    return new Intl.DisplayNames([hanayoConf.language], { type: "region" }).of(code.toUpperCase());
+  } catch {
+    return code;
+  }
 }
 
 // daysAgo returns how long ago something was, in the page's language.

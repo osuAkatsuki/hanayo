@@ -18,7 +18,7 @@ MinPrivileges=2
 
           {{ if or $q.discord_linked.Bool $q.twitch_linked.Bool $q.osu_linked.Bool }}
             <div class="connections-section">
-              <h3>{{ .T "Linked accounts" }}</h3>
+              <h2>{{ .T "Linked accounts" }}</h2>
               <div class="connections-card-grid">
                 {{ if $q.discord_linked.Bool }}
                   <div class="connection-card connection-discord">
@@ -48,7 +48,7 @@ MinPrivileges=2
                         target="_blank">
                         {{ .T "View profile" }}
                       </a>
-                      <button id="unlink-discord" tabindex="1" class="ui button">
+                      <button id="unlink-discord" class="ui button">
                         {{ .T "Unlink" }}
                       </button>
                     </div>
@@ -83,7 +83,7 @@ MinPrivileges=2
                         target="_blank">
                         {{ .T "View profile" }}
                       </a>
-                      <button id="unlink-twitch" tabindex="1" class="ui button">
+                      <button id="unlink-twitch" class="ui button">
                         {{ .T "Unlink" }}
                       </button>
                     </div>
@@ -118,7 +118,7 @@ MinPrivileges=2
                         target="_blank">
                         {{ .T "View profile" }}
                       </a>
-                      <button id="unlink-osu" tabindex="1" class="ui button">
+                      <button id="unlink-osu" class="ui button">
                         {{ .T "Unlink" }}
                       </button>
                     </div>
@@ -130,7 +130,7 @@ MinPrivileges=2
 
           {{ if not (and $q.discord_linked.Bool $q.twitch_linked.Bool $q.osu_linked.Bool) }}
             <div class="connections-section">
-              <h3>{{ .T "Add a connection" }}</h3>
+              <h2>{{ .T "Add a connection" }}</h2>
               <div class="connections-add-list">
                 {{ if not $q.discord_linked.Bool }}
                   <div class="connection-add-row connection-discord">
@@ -143,7 +143,7 @@ MinPrivileges=2
                         <span>{{ .T "Sync Discord roles and perks." }}</span>
                       </div>
                     </div>
-                    <a tabindex="1" class="ui blue button" href="/link-discord">
+                    <a class="ui blue button" href="/link-discord">
                       {{ .T "Link Discord" }}
                     </a>
                   </div>
@@ -160,7 +160,7 @@ MinPrivileges=2
                         <span>{{ .T "Forward Twitch chat map links in-game." }}</span>
                       </div>
                     </div>
-                    <a tabindex="1" class="ui purple button" href="/link-twitch">
+                    <a class="ui purple button" href="/link-twitch">
                       {{ .T "Link Twitch" }}
                     </a>
                   </div>
@@ -177,7 +177,7 @@ MinPrivileges=2
                         <span>{{ .T "Verify your official osu! identity." }}</span>
                       </div>
                     </div>
-                    <a tabindex="1" class="ui osu button" href="/link-osu">
+                    <a class="ui osu button" href="/link-osu">
                       {{ .T "Link osu!" }}
                     </a>
                   </div>

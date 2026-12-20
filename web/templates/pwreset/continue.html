@@ -17,10 +17,11 @@ TitleBar=Reset password
             method="post"
             action="/pwreset/continue">
             <div class="field">
-              <label>{{ .T "Password" }}</label>
-              <input
+              <label for="field-password">{{ .T "Password" }}</label>
+              <input id="field-password"
                 type="password"
                 name="password"
+                autocomplete="new-password"
                 placeholder="{{ .T "Password" }}"
                 value="{{ .FormData.password }}"
                 required />

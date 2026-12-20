@@ -15,9 +15,7 @@ Include=menu.html
         <div class="ui segment">
           {{ $clan := (qb "SELECT * FROM clans WHERE owner = ? LIMIT 1;" .Context.User.ID) }}
           {{ if $clan }}
-            <font size="6">{{ .T "Clan Settings" }}</font>
-            <br />
-            <br />
+            <h2 class="clan-heading">{{ .T "Clan Settings" }}</h2>
             <div class="ui center aligned segment">
               {{ $name := $clan.name.String }}
               {{ $tag := or $clan.tag.String "" }}
@@ -27,50 +25,45 @@ Include=menu.html
               {{ $status := or $clan.status.Int 0 }}
               <form id="register-form" class="ui form">
                 <div class="field">
-                  <label class="left aligned">
+                  <label for="field-name" class="left aligned">
                     {{ $.T "Clan Name (2 to 15 characters)" }}
                   </label>
-                  <input
-                    tabindex="1"
+                  <input id="field-name"
                     type="text"
                     name="name"
                     value="{{ $name }}" />
                 </div>
                 <div class="field">
-                  <label class="left aligned">
+                  <label for="field-tag" class="left aligned">
                     {{ $.T "Clan Tag (2 to 6 characters)" }}
                   </label>
-                  <input
-                    tabindex="2"
+                  <input id="field-tag"
                     type="text"
                     name="tag"
                     value="{{ $tag }}" />
                 </div>
                 <div class="field">
-                  <label class="left aligned">{{ .T "Description" }}</label>
-                  <input
-                    tabindex="3"
+                  <label for="field-desc" class="left aligned">{{ .T "Description" }}</label>
+                  <input id="field-desc"
                     type="text"
                     name="desc"
                     placeholder="{{ .T "Description" }}"
                     value="{{ $desc }}" />
                 </div>
                 <div class="field">
-                  <label class="left aligned">
+                  <label for="field-icon" class="left aligned">
                     {{ .T "Icon URL" }}
                   </label>
-                  <input
-                    tabindex="4"
+                  <input id="field-icon"
                     type="url"
                     name="icon"
                     placeholder="{{ .T "Icon URL" }}"
                     value="{{ $icon }}" />
                 </div>
                 <div class="field">
-                  <label class="left aligned">{{ .T "Invite Policy" }}</label>
+                  <label for="field-status" class="left aligned">{{ .T "Invite Policy" }}</label>
                   <select
-                    class="ui dropdown"
-                    tabindex="5"
+                    id="field-status"
                     name="status"
                     data-cast="int">
                     <option value="0" {{ if eq $status 0 }}selected{{ end }}>
@@ -86,11 +79,10 @@ Include=menu.html
                 </div>
                 {{ if has .Context.User.Privileges 8388612 }}
                   <div class="field">
-                    <label class="left aligned">
+                    <label for="field-bg" class="left aligned">
                       {{ .T "Background URL" }}
                     </label>
-                    <input
-                      tabindex="6"
+                    <input id="field-bg"
                       type="url"
                       name="bg"
                       placeholder="{{ .T "Background URL" }}"
@@ -101,7 +93,6 @@ Include=menu.html
               </form>
               <br />
               <button
-                tabindex="7"
                 class="ui primary button"
                 type="submit"
                 form="register-form">
@@ -109,14 +100,13 @@ Include=menu.html
               </button>
             </div>
             <br />
-            <font size="6">{{ .T "Invite" }}</font>
-            <br />
-            <br />
+            <h2 class="clan-heading">{{ .T "Invite" }}</h2>
             <center>
               <div class="ui one item menu">
                 {{ $inv := or $clan.invite.String (.T "No Invite") }}
                 <input
                   id="invin"
+                  aria-label="{{ .T "Invite" }}"
                   class="item"
                   type="text"
                   value="{{ $inv }}"
@@ -131,8 +121,7 @@ Include=menu.html
               <br />
               {{ $members := (qb "SELECT COUNT(id)-1 AS c FROM users WHERE clan_id = ? LIMIT 1" $clan.id.Int) }}
               {{ if ne $members.c.Int 0 }}
-                <font size="6">{{ .T "Members: %s" $members.c }}</font>
-                <br />
+                <h2 class="clan-heading members">{{ .T "Members: %s" $members.c }}</h2>
                 {{ $ := . }}
                 {{ range (.Get "clans/members?id=%d" $clan.id.Int).clan.members }}
                   {{ if ne (int .id) (int $.Context.User.ID) }}
@@ -140,27 +129,25 @@ Include=menu.html
                       <div class="column">
                         <div class="ui left aligned fluid card">
                           <div class="content">
-                            <a href="/u/{{ .id }}">
-                              <a class="header" href="/u/{{ .id }}">
-                                {{ country .country false }}{{ .username }}
-                              </a>
-                              <div
-                                style="margin-right: 0px; float: right; display: flex; flex-direction: column;">
-                                <button
-                                  name="transfer-ownership"
-                                  value="{{ .id }}"
-                                  class="ui right green button">
-                                  {{ $.T "Transfer Ownership" }}
-                                </button>
-                                <button
-                                  name="kick-member"
-                                  value="{{ .id }}"
-                                  class="ui right green button"
-                                  style="margin-top: 5px;">
-                                  {{ $.T "Kick" }}
-                                </button>
-                              </div>
+                            <a class="header" href="/u/{{ .id }}">
+                              {{ $.Flag .country "" }}{{ .username }}
                             </a>
+                            <div
+                              style="margin-right: 0px; float: right; display: flex; flex-direction: column;">
+                              <button
+                                name="transfer-ownership"
+                                value="{{ .id }}"
+                                class="ui right green button">
+                                {{ $.T "Transfer Ownership" }}
+                              </button>
+                              <button
+                                name="kick-member"
+                                value="{{ .id }}"
+                                class="ui right green button"
+                                style="margin-top: 5px;">
+                                {{ $.T "Kick" }}
+                              </button>
+                            </div>
                           </div>
                         </div>
                       </div>

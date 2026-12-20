@@ -19,24 +19,24 @@ BannerType=1
           <div class="ui segment">
             <form id="login-form" class="ui form" method="post" action="/login">
               <div class="field">
-                <label>{{ .T "Username (or email)" }}</label>
-                <input
-                  tabindex="1"
+                <label for="field-username">{{ .T "Username (or email)" }}</label>
+                <input id="field-username"
                   type="text"
                   name="username"
+                  autocomplete="username"
                   placeholder="{{ .T "eg. Aika" }}"
                   value="{{ .FormData.username }}"
                   required />
               </div>
               <div class="field">
-                <label>
+                <label for="field-password">
                   {{ .T "Password" }}
                   <a href="/pwreset">{{ .T "(reset password)" }}</a>
                 </label>
-                <input
-                  tabindex="2"
+                <input id="field-password"
                   type="password"
                   name="password"
+                  autocomplete="current-password"
                   placeholder="********"
                   value="{{ .FormData.password }}"
                   required />
@@ -61,7 +61,6 @@ BannerType=1
           </div>
           <div class="ui right aligned segment">
             <button
-              tabindex="3"
               class="ui primary button"
               type="submit"
               form="login-form">
