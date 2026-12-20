@@ -5,13 +5,16 @@ import (
 	"fmt"
 	"io/ioutil"
 	"net/http"
+	"strings"
 
 	"github.com/gin-contrib/sessions"
 	"github.com/gin-gonic/gin"
 	msg "github.com/osuAkatsuki/hanayo/app/models/messages"
 	settingsState "github.com/osuAkatsuki/hanayo/app/states/settings"
 	beatmaps "github.com/osuAkatsuki/hanayo/app/usecases/beatmaps"
+	"github.com/osuAkatsuki/hanayo/app/usecases/geoloc"
 	lu "github.com/osuAkatsuki/hanayo/app/usecases/localisation"
+	"github.com/osuAkatsuki/hanayo/internal/locale"
 )
 
 type BaseTemplateData struct {
@@ -95,6 +98,42 @@ func (b BaseTemplateData) Conf() interface{} {
 
 func (b *BaseTemplateData) T(s string, args ...interface{}) string {
 	return lu.T(b.Gin, s, args...)
+}
+
+// Playstyles returns what people can play with, in the page's language. The bits of a user's play style
+// stand for them, so their order can't change.
+func (b *BaseTemplateData) Playstyles() []string {
+	return []string{
+		b.T("Mouse"),
+		b.T("Tablet"),
+		b.T("Keyboard"),
+		b.T("Touchscreen"),
+		b.T("Spoon"),
+		b.T("Leap motion"),
+		b.T("Oculus rift"),
+		b.T("Dick"),
+		b.T("Eggplant"),
+	}
+}
+
+// ScriptTranslations returns the texts of the JavaScript in the page's language.
+func (b *BaseTemplateData) ScriptTranslations() map[string]string {
+	return locale.Scripts(b.Context.Language)
+}
+
+// CountryName returns what the country with the given ISO code is called in the page's language.
+func (b *BaseTemplateData) CountryName(country string) string {
+	if b.Context.Language == locale.Default {
+		return geoloc.CountryReadable(country)
+	}
+	switch strings.ToUpper(country) {
+	// Their standard names are long, such as "Hong Kong SAR China".
+	case "HK":
+		return b.T("Hong Kong")
+	case "MO":
+		return b.T("Macao")
+	}
+	return locale.Country(b.Context.Language, country)
 }
 
 type BeatmapPageData struct {

@@ -39,7 +39,7 @@
                   <div style="width: auto" class="avatar-column column">
                     <img
                       src="https://a.akatsuki.gg/{{ .id }}"
-                      alt="avatar"
+                      alt=""
                       class="profile-avatar"
                       width="140"
                       height="140" />
@@ -67,7 +67,7 @@
                           src="/static/images/flags/{{ countryCodepoints .country }}.svg"
                           class="pflag" />
                         <div class="profile-country-name">
-                          {{ countryReadable .country }}
+                          {{ $global.CountryName .country }}
                         </div>
                       </div>
                       <div class="profile-online-status">
@@ -115,16 +115,10 @@
                       </div>
                       <div class="profile-dates">
                         <div class="bottom-side psmaller-text">
-                          Player Since:
-                          <b>
-                            {{ $global.T "%s" (time $user.registered_on) | html }}
-                          </b>
+                          {{ $global.T "Player since: <b>%s</b>" (time $user.registered_on) | html }}
                         </div>
                         <div class="bottom-side psmaller-text">
-                          Last Seen:
-                          <b>
-                            {{ $global.T "%s" (time $user.latest_activity) | html }}
-                          </b>
+                          {{ $global.T "Last seen: <b>%s</b>" (time $user.latest_activity) | html }}
                         </div>
                       </div>
                       <div class="profile-actions">
@@ -137,7 +131,7 @@
                           <a
                             href="/settings"
                             class="ui teal button action-button"
-                            title="Go to settings">
+                            title="{{ $global.T "Go to settings" }}">
                             <i class="fa-solid fa-pen-to-square"></i>
                           </a>
                         {{ end }}
@@ -146,14 +140,14 @@
                           <a
                             href="http://old.akatsuki.gg/index.php?p=103&id={{ $global.UserID }}"
                             target="_blank"
-                            title="Edit user"
+                            title="{{ $global.T "Edit user" }}"
                             class="ui purple button action-button">
                             <i class="fa-solid fa-folder-open"></i>
                           </a>
                           <a
                             href="http://old.akatsuki.gg/index.php?p=104&id={{ $global.UserID }}"
                             target="_blank"
-                            title="Edit username"
+                            title="{{ $global.T "Edit username" }}"
                             class="ui red button action-button">
                             <i class="fa-solid fa-book"></i>
                           </a>
@@ -261,20 +255,20 @@
           {{ if and $disab $restr }}
             {{ if $pend }}
               <div class="ui warning centered message">
-                {{ $global.T "User is <b>%s</b>" "pending verification" | html }}.
+                {{ $global.T "User is <b>pending verification</b>." | html }}
               </div>
             {{ else }}
               <div class="ui error centered message">
-                {{ $global.T "User is <b>%s</b>" "banned" | html }}.
+                {{ $global.T "User is <b>banned</b>." | html }}
               </div>
             {{ end }}
           {{ else if $restr }}
             <div class="ui error centered message">
-              {{ $global.T "User is <b>%s</b>" "restricted" | html }}.
+              {{ $global.T "User is <b>restricted</b>." | html }}
             </div>
           {{ else if $disab }}
             <div class="ui error centered message">
-              {{ $global.T "User is <b>%s</b>" "locked" | html }}.
+              {{ $global.T "User is <b>locked</b>." | html }}
             </div>
           {{ end }}
         {{ end }}
@@ -480,7 +474,7 @@
 
             <div class="ui segment sui">
               <div class="header-top">
-                <h2 class="ui header">Achievements</h2>
+                <h2 class="ui header">{{ $global.T "Achievements" }}</h2>
               </div>
               <div id="achievements" class="ui grid achivement-data"></div>
               <div class="right aligned">

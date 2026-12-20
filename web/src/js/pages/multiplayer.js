@@ -25,17 +25,17 @@ const teamString = {
 };
 
 const scoringName = {
-  0: "Score",
-  1: "Accuracy",
-  2: "Combo",
-  3: "Score V2",
+  0: T("Score"),
+  1: T("Accuracy"),
+  2: T("Combo"),
+  3: T("Score V2"),
 };
 
 const matchTeamName = {
-  0: "Head-to-Head",
-  1: "Tag Co-op",
-  2: "Team VS",
-  3: "Tag Team VS",
+  0: T("Head-to-Head"),
+  1: T("Tag Co-op"),
+  2: T("Team VS"),
+  3: T("Tag Team VS"),
 };
 
 const osuModeName = {
@@ -65,39 +65,42 @@ function getScoringOrder(game, score) {
   switch (game.scoring_type) {
     case 1:
       return [
-        ["Combo", score.max_combo.toLocaleString()],
-        ["Score", score.score.toLocaleString()],
-        ["Accuracy", `${score.accuracy.toFixed(2)}%`],
+        [T("Combo"), score.max_combo.toLocaleString()],
+        [T("Score"), score.score.toLocaleString()],
+        [T("Accuracy"), `${score.accuracy.toFixed(2)}%`],
       ];
     case 2:
       return [
-        ["Score", score.score.toLocaleString()],
-        ["Accuracy", `${score.accuracy.toFixed(2)}%`],
-        ["Combo", score.max_combo.toLocaleString()],
+        [T("Score"), score.score.toLocaleString()],
+        [T("Accuracy"), `${score.accuracy.toFixed(2)}%`],
+        [T("Combo"), score.max_combo.toLocaleString()],
       ];
     default:
       return [
-        ["Combo", score.max_combo.toLocaleString()],
-        ["Accuracy", `${score.accuracy.toFixed(2)}%`],
-        ["Score", score.score.toLocaleString()],
+        [T("Combo"), score.max_combo.toLocaleString()],
+        [T("Accuracy"), `${score.accuracy.toFixed(2)}%`],
+        [T("Score"), score.score.toLocaleString()],
       ];
   }
 }
 
 function getEventText(event) {
+  const link = event.user && {
+    player: `<a href="/u/${event.user.id}">${escapeHTML(event.user.username)}</a>`,
+  };
   switch (event.type) {
     case "MATCH_CREATION":
-      return `<a href="/u/${event.user.id}">${escapeHTML(event.user.username)}</a> created the match`;
+      return T("{{- player }} created the match", link);
     case "MATCH_USER_JOIN":
-      return `<a href="/u/${event.user.id}">${escapeHTML(event.user.username)}</a> joined the match`;
+      return T("{{- player }} joined the match", link);
     case "MATCH_HOST_ASSIGNMENT":
-      return `<a href="/u/${event.user.id}">${escapeHTML(event.user.username)}</a> became the host`;
+      return T("{{- player }} became the host", link);
     case "MATCH_USER_LEFT":
-      return `<a href="/u/${event.user.id}">${escapeHTML(event.user.username)}</a> left the match`;
+      return T("{{- player }} left the match", link);
     case "MATCH_DISBAND":
-      return "the match was disbanded";
+      return T("the match was disbanded");
     default:
-      return "unknown event"; // should be unreachable
+      return T("unknown event"); // should be unreachable
   }
 }
 
@@ -116,7 +119,7 @@ function generateFullDateFormat(date) {
     day: "numeric",
   };
 
-  return `${date.toLocaleDateString("en-GB", options)} ${generateTimeFormat(
+  return `${date.toLocaleDateString(hanayoConf.language, options)} ${generateTimeFormat(
     date
   )}`;
 }
@@ -154,10 +157,6 @@ function buildScoringOrder(scoring, idx) {
       <div class="score-box-attribute-value ${scoringValue}">${scoring[1]}</div>
     </div>
   `;
-}
-
-function capitalise(string) {
-  return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
 }
 
 function calculateTeamScoring(game) {
@@ -219,14 +218,14 @@ function buildScores(game) {
   htmlTemplate += `
     <div class="team-score-displayer">
       <div class="team-score-container">
-        <span class="team-name">Blue Team</span>
+        <span class="team-name">${T("Blue Team")}</span>
         <span class="team-score">${formatToScoring(
           game.scoring_type,
           scoring.blue
         )}</span>
       </div>
       <div class="team-score-container">
-        <span class="team-name">Red Team</span>
+        <span class="team-name">${T("Red Team")}</span>
         <span class="team-score">${formatToScoring(
           game.scoring_type,
           scoring.red
@@ -236,13 +235,15 @@ function buildScores(game) {
     <div class="team-difference-win">`;
 
   if (draw) {
-    htmlTemplate += `The game ended in a draw.`;
+    htmlTemplate += T("The game ended in a draw.");
   } else {
-    htmlTemplate += `
-      <b>${capitalise(winner)} Team</b> wins by ${formatToScoring(
-      game.scoring_type,
-      scoreDifference
-    )}`;
+    const difference = {
+      difference: formatToScoring(game.scoring_type, scoreDifference),
+    };
+    htmlTemplate +=
+      winner == "blue"
+        ? T("<b>Blue Team</b> wins by {{ difference }}", difference)
+        : T("<b>Red Team</b> wins by {{ difference }}", difference);
   }
 
   htmlTemplate += `</div>`;
@@ -269,7 +270,7 @@ function buildScore(game, score) {
                 <div class="score-box-right-top">
                     ${
                       !score.passed
-                        ? "<div class='score-box-failed'>FAILED</div>"
+                        ? `<div class='score-box-failed'>${T("FAILED")}</div>`
                         : ""
                     }
                     <div class="score-box-right-mods">${getScoreMods(
@@ -294,15 +295,15 @@ function buildScore(game, score) {
                         <div class="score-box-attribute-value">${score.count_50.toLocaleString()}</div>
                     </div>
                     <div class="score-box-attribute">
-                        <div class="score-box-attribute-name">Miss</div>
+                        <div class="score-box-attribute-name">${T("Miss")}</div>
                         <div class="score-box-attribute-value">${score.count_miss.toLocaleString()}</div>
                     </div>
                     <div class="score-box-attribute">
-                        <div class="score-box-attribute-name">Geki</div>
+                        <div class="score-box-attribute-name">${T("Geki")}</div>
                         <div class="score-box-attribute-value">${score.count_geki.toLocaleString()}</div>
                     </div>
                     <div class="score-box-attribute attribute-last">
-                        <div class="score-box-attribute-name">Katu</div>
+                        <div class="score-box-attribute-name">${T("Katu")}</div>
                         <div class="score-box-attribute-value">${score.count_katu.toLocaleString()}</div>
                     </div>
                 </div>
@@ -333,12 +334,12 @@ function buildGame(game) {
                     <span data-tooltip="${generateFullDateFormat(gameEndTime)}">
                       ${generateTimeFormat(gameEndTime)}
                     </span>`
-                    : "Game in progress"
+                    : T("Game in progress")
                 }</div>
                 <div class="shadow-text">${osuModeName[game.mode]}</div>
-                <div class="shadow-text">Highest ${
-                  scoringName[game.scoring_type]
-                }</div>
+                <div class="shadow-text">${T("Highest {{ scoring }}", {
+                  scoring: scoringName[game.scoring_type],
+                })}</div>
             </div>
             <div class="game-header-map-text">
               <div class="game-header-map-title">
@@ -368,11 +369,11 @@ function buildGame(game) {
               !gameEndTime
                 ? `
                 <div class="ui active centered inline loader"></div>
-                <div class="loading-circle-text">Game still in progress</div>
+                <div class="loading-circle-text">${T("Game still in progress")}</div>
             `
                 : !game.scores
                 ? `
-                    <div class="loading-circle-text">No scores for this game!</div>
+                    <div class="loading-circle-text">${T("No scores for this game!")}</div>
                 `
                 : buildScores(game)
             }
@@ -466,7 +467,7 @@ async function loadMatchData(loadOld = false, loadNew = false) {
       `<div class="ui segment load-old-button-segment">
       <button class="ui labeled icon button" onclick="loadMatchData(true, false)">
         <i class="up arrow icon"></i>
-        Show more
+        ${T("Show more")}
       </button>
     </div>`
     );
@@ -482,7 +483,7 @@ async function loadMatchData(loadOld = false, loadNew = false) {
     matchContainerJQ.append(
       `<div class="ui segment game-segment">
         <div class="ui active centered inline loader"></div>
-        <div class="loading-circle-text">Match in progress</div>
+        <div class="loading-circle-text">${T("Match in progress")}</div>
       </div>`
     );
   }

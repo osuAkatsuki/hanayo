@@ -98,7 +98,7 @@ $(document).ready(function () {
         } else {
           location.replace("/c/" + clanID);
         }
-        showMessage("success", "Successfully left.");
+        showMessage("success", T("Successfully left."));
       },
       !0
     );
@@ -109,7 +109,7 @@ $(document).ready(function () {
     e.preventDefault();
     if (!currentUserID) return;
 
-    var inv = prompt("Enter the Clan's Invite");
+    var inv = prompt(T("Enter the Clan's Invite"));
     if (inv == null || inv == "") return;
 
     var btn = $(this);
@@ -123,21 +123,21 @@ function joinClan(obj, btn) {
     obj,
     function (t) {
       if (t.code == 403) {
-        showMessage("error", "You are not authorized to do this.");
+        showMessage("error", T("You are not authorized to do this."));
         return;
       } else if (t.code == 400) {
-        showMessage("error", "Invalid Invite Format.");
+        showMessage("error", T("Invalid Invite Format."));
         return;
       } else if (t.code == 404) {
-        showMessage("error", "Invite was not found.");
+        showMessage("error", T("Invite was not found."));
         return;
       }
 
-      btn.text("Leave");
+      btn.text(T("Leave"));
       btn.attr("id", "leave-btn");
       btn.css("background-color", "rgba(255,0,0,.3)");
       btn.unbind();
-      showMessage("success", "Successfully joined " + t.clan.name);
+      showMessage("success", T("Successfully joined {{ clan }}", { clan: t.clan.name }));
       api("users", { id: "self" }, function (r) {
         document.getElementById(
           "members"
@@ -145,7 +145,7 @@ function joinClan(obj, btn) {
           hanayoConf.avatars
         }/${
           r.id
-        }" alt="Avatar"> </div> <div class="content"> <a class="header" href="/u/"><i class="${r.country.toLowerCase()} flag"></i>${
+        }" alt=""> </div> <div class="content"> <a class="header" href="/u/"><i class="${r.country.toLowerCase()} flag"></i>${
           r.username
         }</a> </div> </div> </div>`;
       });
@@ -163,13 +163,13 @@ function setMode(mode, rx) {
     var data = e.clan.chosen_mode;
     eldx.innerHTML =
       `` +
-      tableRow("Global Rank", addCommas(data.global_leaderboard_rank)) +
-      tableRow("Performance", addCommas(data.pp) + "pp") +
-      tableRow("Ranked Score", addCommas(data.ranked_score)) +
-      tableRow("Total Score", addCommas(data.total_score)) +
-      tableRow("Total Playcount", addCommas(data.playcount)) +
-      tableRow("Total Replays Watched", addCommas(data.replays_watched)) +
-      tableRow("Total Hits", addCommas(data.total_hits));
+      tableRow(T("Global Rank"), addCommas(data.global_leaderboard_rank)) +
+      tableRow(T("Performance"), addCommas(data.pp) + "pp") +
+      tableRow(T("Ranked Score"), addCommas(data.ranked_score)) +
+      tableRow(T("Total Score"), addCommas(data.total_score)) +
+      tableRow(T("Total Playcount"), addCommas(data.playcount)) +
+      tableRow(T("Total Replays Watched"), addCommas(data.replays_watched)) +
+      tableRow(T("Total Hits"), addCommas(data.total_hits));
   });
 }
 

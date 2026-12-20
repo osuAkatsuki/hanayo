@@ -11,23 +11,23 @@
         {{ with bget "onlineUsers" }}
           {{ with .result }}
             <span class="pulse-dot"></span>
-            <span class="online-count">{{ humanize . }} online</span>
+            <span class="online-count">{{ $.T "%s online" (humanize .) }}</span>
           {{ end }}
         {{ end }}
       </div>
-      <p class="hero-tagline">The home of relaxed osu! gameplay</p>
+      <p class="hero-tagline">{{ .T "The home of relaxed osu! gameplay" }}</p>
       <div class="hero-buttons">
         <a
           href="{{ if not .Context.User.ID }}/register{{ else }}/u/{{ .Context.User.ID }}{{ end }}"
           class="btn-primary"
         >
-          {{ if not .Context.User.ID }}Get Started{{ else }}Profile{{ end }}
+          {{ if not .Context.User.ID }}{{ .T "Get Started" }}{{ else }}{{ .T "Profile" }}{{ end }}
         </a>
         <a
           href="{{ if not .Context.User.ID }}/doc/connection_guide{{ else }}/leaderboard{{ end }}"
           class="btn-secondary"
         >
-          {{ if not .Context.User.ID }}How to Connect{{ else }}Leaderboards{{ end }}
+          {{ if not .Context.User.ID }}{{ .T "How to Connect" }}{{ else }}{{ .T "Leaderboards" }}{{ end }}
         </a>
       </div>
     </div>
@@ -38,22 +38,22 @@
     <div class="stat-item">
       {{ $users := rediget "akatsuki:registered_users" }}
       <span class="stat-value">{{ with atoi $users }}{{ humanize . }}{{ else }}100K+{{ end }}</span>
-      <span class="stat-label">players</span>
+      <span class="stat-label">{{ .T "players" }}</span>
     </div>
     <div class="stat-item">
       {{ $scores := rediget "akatsuki:submitted_scores" }}
       <span class="stat-value">{{ with atoi $scores }}{{ humanize . }}{{ else }}162M+{{ end }}</span>
-      <span class="stat-label">scores</span>
+      <span class="stat-label">{{ .T "scores" }}</span>
     </div>
     <div class="stat-item">
       {{ $maps := rediget "akatsuki:ranked_beatmaps" }}
       <span class="stat-value">{{ with atoi $maps }}{{ humanize . }}{{ else }}280K+{{ end }}</span>
-      <span class="stat-label">beatmaps</span>
+      <span class="stat-label">{{ .T "beatmaps" }}</span>
     </div>
     <div class="stat-item">
       {{ $hours := rediget "akatsuki:total_playtime_hours" }}
       <span class="stat-value">{{ with atoi $hours }}{{ humanize . }}{{ else }}8M+{{ end }}</span>
-      <span class="stat-label">hours played</span>
+      <span class="stat-label">{{ .T "hours played" }}</span>
     </div>
   </div>
 
@@ -88,8 +88,8 @@
       <div class="activity-column">
         <div class="activity-card">
           <div class="activity-tabs">
-            <button class="activity-tab active" data-tab="first-places">First Places</button>
-            <button class="activity-tab" data-tab="high-pp">High PP</button>
+            <button class="activity-tab active" data-tab="first-places">{{ .T "First Places" }}</button>
+            <button class="activity-tab" data-tab="high-pp">{{ .T "High PP" }}</button>
           </div>
 
           <div class="activity-content active" id="first-places">
@@ -99,9 +99,9 @@
                 <div class="activity-details">
                   <div class="activity-row">
                     <div class="activity-main">
-                      <a href="/u/{{ ftoi .userid }}" class="activity-player">{{ .username }}</a>
-                      <span class="activity-action">claimed #1 on</span>
-                      <a href="/b/{{ ftoi .beatmap_id }}" class="activity-map">{{ .song_name }}</a>
+                      {{ $player := printf "<a href='/u/%v' class='activity-player'>%s</a>" (ftoi .userid) (.username | htmlescaper) }}
+                      {{ $map := printf "<a href='/b/%v' class='activity-map'>%s</a>" (ftoi .beatmap_id) (.song_name | htmlescaper) }}
+                      <span class="activity-action">{{ $.T "%s claimed #1 on %s" $player $map | html }}</span>
                     </div>
                     <span class="activity-pp">{{ ftoi .pp }}pp</span>
                   </div>
@@ -115,7 +115,7 @@
                 </div>
               </div>
             {{ else }}
-              <p class="no-activity">No recent first places</p>
+              <p class="no-activity">{{ .T "No recent first places" }}</p>
             {{ end }}
           </div>
 
@@ -126,9 +126,9 @@
                 <div class="activity-details">
                   <div class="activity-row">
                     <div class="activity-main">
-                      <a href="/u/{{ ftoi .userid }}" class="activity-player">{{ .username }}</a>
-                      <span class="activity-action">set</span>
-                      <a href="/b/{{ ftoi .beatmap_id }}" class="activity-map">{{ .song_name }}</a>
+                      {{ $player := printf "<a href='/u/%v' class='activity-player'>%s</a>" (ftoi .userid) (.username | htmlescaper) }}
+                      {{ $map := printf "<a href='/b/%v' class='activity-map'>%s</a>" (ftoi .beatmap_id) (.song_name | htmlescaper) }}
+                      <span class="activity-action">{{ $.T "%s set %s" $player $map | html }}</span>
                     </div>
                     <span class="activity-pp">{{ ftoi .pp }}pp</span>
                   </div>
@@ -142,7 +142,7 @@
                 </div>
               </div>
             {{ else }}
-              <p class="no-activity">No high PP plays in the last 24h</p>
+              <p class="no-activity">{{ .T "No high PP plays in the last 24h" }}</p>
             {{ end }}
           </div>
         </div>
@@ -151,7 +151,7 @@
       {{/* Right Column: Trending Maps */}}
       <div class="trending-column">
         <div class="trending-card">
-          <h3 class="trending-title">Trending This Week</h3>
+          <h3 class="trending-title">{{ .T "Trending This Week" }}</h3>
           <div class="trending-grid">
             {{ range redigetJSON "akatsuki:trending_beatmaps" }}
               <a href="/b/{{ ftoi .beatmap_id }}" class="trending-map">
@@ -163,11 +163,11 @@
                 >
                 <div class="trending-overlay">
                   <span class="trending-name">{{ .song_name }}</span>
-                  <span class="trending-plays">{{ ftoi .play_count }} plays</span>
+                  <span class="trending-plays">{{ $.T "%v plays" (ftoi .play_count) }}</span>
                 </div>
               </a>
             {{ else }}
-              <p class="no-activity">No trending maps</p>
+              <p class="no-activity">{{ .T "No trending maps" }}</p>
             {{ end }}
           </div>
         </div>

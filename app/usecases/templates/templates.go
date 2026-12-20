@@ -170,7 +170,7 @@ func Resp(c *gin.Context, statusCode int, tpl string, data interface{}) {
 	if err != nil {
 		c.String(
 			200,
-			"An error occurred while trying to render the page, and we have now been notified about it.",
+			loc.T(c, "An error occurred while trying to render the page, and we have now been notified about it."),
 		)
 		c.Error(err)
 		slog.ErrorContext(c, err.Error())
@@ -199,7 +199,7 @@ func Resp403(c *gin.Context) {
 		c.Redirect(302, "/login?redir="+url.QueryEscape(ru.Path+"?"+ru.RawQuery))
 		return
 	}
-	RespEmpty(c, "Forbidden", msg.WarningMessage{loc.T(c, "You should not be 'round here.")})
+	RespEmpty(c, loc.T(c, "Forbidden"), msg.WarningMessage{loc.T(c, "You should not be 'round here.")})
 }
 
 func SimpleReply(c *gin.Context, errs ...msg.Message) error {
@@ -213,7 +213,7 @@ func SimpleReply(c *gin.Context, errs ...msg.Message) error {
 
 func Simple(c *gin.Context, p mt.TemplateConfig, errs []msg.Message, requestInfo map[string]interface{}) {
 	Resp(c, 200, p.Template, &models.BaseTemplateData{
-		TitleBar:       p.TitleBar,
+		TitleBar:       loc.T(c, p.TitleBar),
 		BannerContent:  p.BannerContent,
 		BannerType:     p.BannerType,
 		Scripts:        p.GetAdditionalJS(),

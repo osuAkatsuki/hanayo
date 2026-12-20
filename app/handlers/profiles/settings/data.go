@@ -41,18 +41,18 @@ func DataExportSubmitHandler(c *gin.Context) {
 	}
 
 	refuse := func(reason string) {
-		sessions.AddMessage(c, msg.ErrorMessage{C: lu.T(c, reason)})
+		sessions.AddMessage(c, msg.ErrorMessage{C: reason})
 		sessions.GetSession(c).Save()
 		c.Redirect(http.StatusSeeOther, "/settings/data")
 	}
 	fail := func(err error) {
 		c.Error(err)
 		slog.ErrorContext(c, "Failed to export a user's data", "user_id", ctx.User.ID, "error", err.Error())
-		refuse("Something went wrong. Please try again later.")
+		refuse(lu.T(c, "Something went wrong. Please try again later."))
 	}
 
 	if ok, _ := services.CSRF.Validate(ctx.User.ID, c.PostForm("csrf")); !ok {
-		refuse("Your session has expired. Please try redoing what you were trying to do.")
+		refuse(lu.T(c, "Your session has expired. Please try redoing what you were trying to do."))
 		return
 	}
 
@@ -69,18 +69,18 @@ func DataExportSubmitHandler(c *gin.Context) {
 		fail(err)
 		return
 	} else if !allowed {
-		refuse("You've tried this too often. Please try again in an hour.")
+		refuse(lu.T(c, "You've tried this too often. Please try again in an hour."))
 		return
 	}
 	if err := au.CompareHashPasswords(user.Password, c.PostForm("currentpassword")); err != nil {
-		refuse("Wrong password.")
+		refuse(lu.T(c, "Wrong password."))
 		return
 	}
 
 	select {
 	case dataExportSlot <- struct{}{}:
 	default:
-		refuse("We're busy preparing somebody else's data. Please try again in a minute.")
+		refuse(lu.T(c, "We're busy preparing somebody else's data. Please try again in a minute."))
 		return
 	}
 	archive, err := func() (*os.File, error) {
@@ -108,14 +108,14 @@ func DataExportSubmitHandler(c *gin.Context) {
 		return
 	}
 	if archive == nil {
-		refuse("You can only download your data a few times a day. Please try again tomorrow.")
+		refuse(lu.T(c, "You can only download your data a few times a day. Please try again tomorrow."))
 		return
 	}
 	defer archive.Close()
 
 	notice, err := mail.Reserve(mail.DataExported, ctx.User.ID)
 	if err == mail.ErrTooMany {
-		refuse("You can only download your data a few times a day. Please try again tomorrow.")
+		refuse(lu.T(c, "You can only download your data a few times a day. Please try again tomorrow."))
 		return
 	}
 	if err != nil {

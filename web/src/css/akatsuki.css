@@ -1314,6 +1314,10 @@ body::-webkit-scrollbar-thumb {
   white-space: nowrap;
 }
 
+.connection-add-copy span {
+  white-space: normal;
+}
+
 .connection-actions {
   flex-wrap: wrap;
   margin-top: 16px;

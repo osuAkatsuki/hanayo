@@ -40,7 +40,7 @@ BannerType=1
                     <img
                       class="user-avatar"
                       src="{{ config "PUBLIC_AVATARS_SERVICE_BASE_URL" }}/{{ .id }}"
-                      alt="Avatar"
+                      alt=""
                       {{ if not (has .privileges 1) }}
                         style="opacity: 0.5"
                       {{ end }} />
@@ -63,14 +63,14 @@ BannerType=1
                   </div>
                   <div
                     class="sub-header"
-                    title="Mutual">
+                    title="{{ $.T "Mutual" }}">
                     <div
                       class="ui compact labeled button small-text-btn"
                       data-userid="{{ .id }}"
                       data-deleted="1">
                       <i
                         class="green plus icon"></i>
-                      <span>Mutual</span>
+                      <span>{{ $.T "Mutual" }}</span>
                     </div>
                   </div>
                 </div>

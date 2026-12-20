@@ -142,7 +142,7 @@ MinPrivileges=2
             <h3 class="ui header">{{ .T "Playstyle" }}</h3>
             <div class="ui three column grid" id="checkbox-grid">
               {{ $ := . }}
-              {{ range $k, $v := styles }}
+              {{ range $k, $v := .Playstyles }}
                 <div class="column">
                   {{ $checked := band (int $d.play_style) (shift 1 $k) }}
                   <div class="ui checkbox">
@@ -150,7 +150,7 @@ MinPrivileges=2
                       type="checkbox"
                       data-sv="{{ shift 1 $k }}"
                       {{ if $checked }}checked{{ end }} />
-                    <label>{{ $.T $v }}</label>
+                    <label>{{ $v }}</label>
                   </div>
                 </div>
               {{ end }}

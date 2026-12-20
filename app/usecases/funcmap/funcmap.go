@@ -29,9 +29,9 @@ import (
 	"github.com/osuAkatsuki/hanayo/internal/bbcode"
 	"github.com/osuAkatsuki/hanayo/internal/doc"
 	fasuimappings "github.com/osuAkatsuki/hanayo/internal/fa-semantic-mappings"
+	"github.com/osuAkatsuki/hanayo/internal/locale"
 	"github.com/russross/blackfriday/v2"
 	"github.com/thehowl/qsql"
-	"zxq.co/ripple/playstyle"
 )
 
 const PREMIUM_PRICE_PER_MONTH = 5.0
@@ -202,8 +202,6 @@ var FuncMap = template.FuncMap{
 		}
 		return i1
 	},
-	// countryReadable converts a country's ISO name to its full name.
-	"countryReadable":   geoloc.CountryReadable,
 	"countryCodepoints": geoloc.CountryToCodepoints,
 	"country": func(s string, name bool) template.HTML {
 		var c string
@@ -346,9 +344,9 @@ var FuncMap = template.FuncMap{
 		var parts []string
 
 		p := int(i)
-		for k, v := range playstyle.Styles {
+		for k, v := range f.Playstyles() {
 			if p&(1<<uint(k)) > 0 {
-				parts = append(parts, f.T(v))
+				parts = append(parts, v)
 			}
 		}
 
@@ -388,16 +386,6 @@ var FuncMap = template.FuncMap{
 		}
 		return x
 	},
-	// teamJSON returns the data of team.json
-	"teamJSON": func() map[string]interface{} {
-		f, err := ioutil.ReadFile("team.json")
-		if err != nil {
-			return nil
-		}
-		var m map[string]interface{}
-		json.Unmarshal(f, &m)
-		return m
-	},
 	// in returns whether the first argument is in one of the following
 	"in": func(a1 interface{}, as ...interface{}) bool {
 		for _, a := range as {
@@ -407,9 +395,6 @@ var FuncMap = template.FuncMap{
 		}
 		return false
 	},
-	"capitalise": strings.Title,
-	// servicePrefix gets the prefix of a service, like github.
-	"servicePrefix": func(s string) string { return servicePrefixes[s] },
 	// randomLogoColour picks a "random" colour for ripple's logo.
 	"randomLogoColour": func() string {
 		if rand.Int()%4 == 0 {
@@ -462,10 +447,6 @@ var FuncMap = template.FuncMap{
 		data, _ := ioutil.ReadAll(d.Body)
 		json.Unmarshal(data, &x)
 		return x
-	},
-	// styles returns playstyle.Styles
-	"styles": func() []string {
-		return playstyle.Styles[:]
 	},
 	// shift shifts n1 by n2
 	"shift": func(n1, n2 int) int {
@@ -549,17 +530,8 @@ var FuncMap = template.FuncMap{
 			return 0
 		}
 	},
-	"languageInformation": func() []langInfo {
-		return languageInformation
-	},
-	"languageInformationByNameShort": func(s string) langInfo {
-		for _, lang := range languageInformation {
-			if lang.NameShort == s {
-				return lang
-			}
-		}
-		return langInfo{}
-	},
+	"languages":      func() []locale.Language { return locale.Languages },
+	"languageByCode": locale.ByCode,
 	"countryList": func(n int64) []string {
 		return services.RD.ZRevRange("hanayo:country_list", 0, n-1).Val()
 	},
@@ -628,12 +600,6 @@ var FuncMap = template.FuncMap{
 }
 
 var hanayoStarted = time.Now().UnixNano()
-
-var servicePrefixes = map[string]string{
-	"github":  "https://github.com/",
-	"twitter": "https://twitter.com/",
-	"mail":    "mailto:",
-}
 
 var logoColours = [...]string{
 	"blue",
@@ -711,24 +677,4 @@ func systemSettings(names ...string) map[string]systemSetting {
 
 func init() {
 	rand.Seed(time.Now().UnixNano())
-}
-
-type langInfo struct {
-	Name, CountryShort, NameShort string
-}
-
-var languageInformation = []langInfo{
-	{"Deutsch", "de", "de"},
-	{"English (UK)", "gb", "en"},
-	{"Español", "es", "es"},
-	{"Français", "fr", "fr"},
-	{"Italiano", "it", "it"},
-	{"Nederlands", "nl", "nl"},
-	{"Polski", "pl", "pl"},
-	{"Русский", "ru", "ru"},
-	{"Română", "ro", "ro"},
-	{"Suomi", "fi", "fi"},
-	{"Svenska", "se", "sv"},
-	{"Tiếng Việt Nam", "vn", "vi"},
-	{"한국어", "kr", "ko"},
 }

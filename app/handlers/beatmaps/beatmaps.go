@@ -75,7 +75,7 @@ func BeatmapPageHandler(c *gin.Context) {
 		data.SetJSON = "[]"
 	}
 
-	data.TitleBar = lu.T(c, "%s - %s", data.Beatmapset.Artist, data.Beatmapset.Title)
+	data.TitleBar = fmt.Sprintf("%s - %s", data.Beatmapset.Artist, data.Beatmapset.Title)
 	data.Scripts = append(data.Scripts, "/static/js/pages/beatmap.tablesort.min.js", "/static/js/pages/beatmap.min.js")
 
 	// OpenGraph meta tags for social sharing

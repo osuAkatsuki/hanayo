@@ -66,7 +66,9 @@
               $("<td />").html(
                 "<a href='/u/" +
                   user.id +
-                  "' title='View profile'><img src='/static/images/flags/" +
+                  "' title='" +
+                  escapeHTML(T("View profile")) +
+                  "'><img src='/static/images/flags/" +
                   countryToCodepoints(user.country.toUpperCase()) +
                   ".svg' class='new-flag fixed--flag--margin'></img>" +
                   " " +
@@ -105,7 +107,11 @@
               $("<td class='center aligned' />").html(
                 "<a href='/web/replays/" +
                   score.id +
-                  "' title='Download Replay' class='new downloadstar'><i class='fa-solid fa-download icon'></i>Get</a>"
+                  "' title='" +
+                  escapeHTML(T("Download Replay")) +
+                  "' class='new downloadstar'><i class='fa-solid fa-download icon'></i>" +
+                  T("Get") +
+                  "</a>"
               )
             )
           );
@@ -289,27 +295,17 @@ function getRank(gameMode, mods, acc, c300, c100, c50, cmiss) {
 
 function timeSince(date) {
   var seconds = Math.floor((new Date() - date) / 1000);
-
-  var interval = seconds / 31536000;
-
-  if (interval > 1) {
-    return Math.floor(interval) + "y";
+  var units = [
+    ["year", 31536000],
+    ["month", 2592000],
+    ["day", 86400],
+    ["hour", 3600],
+    ["minute", 60],
+  ];
+  for (var [unit, length] of units) {
+    if (seconds / length > 1) {
+      return formatUnit(Math.floor(seconds / length), unit);
+    }
   }
-  interval = seconds / 2592000;
-  if (interval > 1) {
-    return Math.floor(interval) + "m";
-  }
-  interval = seconds / 86400;
-  if (interval > 1) {
-    return Math.floor(interval) + "d";
-  }
-  interval = seconds / 3600;
-  if (interval > 1) {
-    return Math.floor(interval) + "h";
-  }
-  interval = seconds / 60;
-  if (interval > 1) {
-    return Math.floor(interval) + "min";
-  }
-  return "now";
+  return T("now");
 }

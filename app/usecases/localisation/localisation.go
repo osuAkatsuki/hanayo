@@ -2,31 +2,29 @@ package localisation
 
 import (
 	"github.com/gin-gonic/gin"
-	localeEngine "github.com/osuAkatsuki/hanayo/internal/locale"
+	"github.com/osuAkatsuki/hanayo/internal/locale"
 )
 
-var localeLanguages = []string{"de", "pl", "it", "es", "ru", "fr", "nl", "ro", "fi", "sv", "vi", "ko"}
-
-// T translates a string into the language specified by the request.
+// T translates a string into the language of the request. scripts/translations finds the strings by
+// these calls, so write them out there.
 func T(c *gin.Context, s string, args ...interface{}) string {
-	return localeEngine.Get(GetLang(c), s, args...)
+	return locale.Get(Language(c), s, args...)
 }
 
-func GetLang(c *gin.Context) []string {
-	s, _ := c.Cookie("language")
-	if s != "" {
-		return []string{s}
-	}
-	return localeEngine.ParseHeader(c.Request.Header.Get("Accept-Language"))
-}
+// Mark returns s as it is, and has scripts/translations find it. It is for strings that are written out
+// in one place and translated in another.
+func Mark(s string) string { return s }
 
-func GetLanguageFromGin(c *gin.Context) string {
-	for _, l := range GetLang(c) {
-		for _, loc := range localeLanguages {
-			if l == loc {
-				return l
-			}
-		}
+// Language returns the code of the language to answer a request in: the one that was chosen on the
+// website, or the one that the browser prefers.
+func Language(c *gin.Context) string {
+	if known := c.GetString("language"); known != "" {
+		return known
 	}
-	return ""
+	code, _ := c.Cookie("language")
+	if locale.ByCode(code).Code != code {
+		code = locale.Match(c.Request.Header.Get("Accept-Language"))
+	}
+	c.Set("language", code)
+	return code
 }

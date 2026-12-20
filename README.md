@@ -24,6 +24,28 @@ go build -o hanayo .
 ./hanayo
 ```
 
+## Translations
+
+The website is in all languages of `locale.Languages` ([internal/locale/languages.go](internal/locale/languages.go)), and English is the language of the source code. Mark every text that people see, written out in full:
+
+| Where | How |
+| --- | --- |
+| Templates | `{{ .T "%s online" $count }}`, and `TitleBar=` at the top of the file |
+| Go | `lu.T(c, "That user could not be found.")` |
+| JavaScript | `T("Peak rank: #{{ rank }}", { rank: 5 })` |
+
+Then run this. It has Claude translate what's new and removes what nothing uses anymore, and needs [Claude Code](https://claude.com/claude-code), logged in:
+
+```bash
+go run ./scripts/translations
+```
+
+The translations are in [internal/locale/translations](internal/locale/translations). Correct them there by hand: the script doesn't touch texts that already have a translation. To have one translated again, delete it there first.
+
+To add a language, add it to `locale.Languages`, put its `jquery.timeago.*.js` into `web/static/timeago-locale`, and run the script.
+
+`go test ./...` fails if a text isn't marked or has no translation.
+
 ## Docker
 
 ```bash

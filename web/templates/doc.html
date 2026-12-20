@@ -27,34 +27,34 @@ TitleBar=Documentation
           {{ $about := "" }}
           {{ if eq .Slug "aika" }}
             {{ $icon = "fa-robot" }}
-            {{ $about = "The commands that our chat bot understands." }}
+            {{ $about = $.T "The commands that our chat bot understands." }}
           {{ else if eq .Slug "connection_guide" }}
             {{ $icon = "fa-plug" }}
-            {{ $about = "How to play here on Windows, Linux and macOS, and how to go back to Bancho." }}
+            {{ $about = $.T "How to play here on Windows, Linux and macOS, and how to go back to Bancho." }}
           {{ else if eq .Slug "faq" }}
             {{ $icon = "fa-circle-question" }}
-            {{ $about = "Short answers to what players ask most." }}
+            {{ $about = $.T "Short answers to what players ask most." }}
           {{ else if eq .Slug "nomination_criteria" }}
             {{ $icon = "fa-award" }}
-            {{ $about = "How maps get ranked or loved on Akatsuki, and what they need for it." }}
+            {{ $about = $.T "How maps get ranked or loved on Akatsuki, and what they need for it." }}
           {{ else if eq .Slug "patcher_troubleshooting" }}
             {{ $icon = "fa-screwdriver-wrench" }}
-            {{ $about = "What to do when the patcher doesn't start or work." }}
+            {{ $about = $.T "What to do when the patcher doesn't start or work." }}
           {{ else if eq .Slug "privacy" }}
             {{ $icon = "fa-user-shield" }}
-            {{ $about = "What information we collect, what we use it for, and your choices." }}
+            {{ $about = $.T "What information we collect, what we use it for, and your choices." }}
           {{ else if eq .Slug "restrictions_appeals" }}
             {{ $icon = "fa-scale-balanced" }}
-            {{ $about = "What a restriction means, and how to appeal it." }}
+            {{ $about = $.T "What a restriction means, and how to appeal it." }}
           {{ else if eq .Slug "tos" }}
             {{ $icon = "fa-file-contract" }}
-            {{ $about = "The rules you agree to by playing on Akatsuki." }}
+            {{ $about = $.T "The rules you agree to by playing on Akatsuki." }}
           {{ end }}
           <a class="info-card" href="/doc/{{ .Slug }}">
             <i class="card-icon fa-solid {{ $icon }}"></i>
             <i class="docs-arrow fa-solid fa-arrow-right"></i>
             <h3>{{ .Title }}</h3>
-            {{ with $about }}<p>{{ $.T . }}</p>{{ end }}
+            {{ with $about }}<p>{{ . }}</p>{{ end }}
           </a>
         {{ end }}
       </div>

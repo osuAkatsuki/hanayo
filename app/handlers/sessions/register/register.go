@@ -204,7 +204,7 @@ func RegisterSubmitHandler(c *gin.Context) {
 
 func registerResp(c *gin.Context, messages ...msg.Message) {
 	tu.Resp(c, 200, "register/register.html", &models.BaseTemplateData{
-		TitleBar:      "Register",
+		TitleBar:      lu.T(c, "Register"),
 		BannerContent: "register.jpg",
 		BannerType:    1,
 		Scripts:       []string{"https://www.google.com/recaptcha/api.js"},
@@ -258,7 +258,7 @@ func VerifyAccountPageHandler(c *gin.Context) {
 	sessions.AddMessage(c, msg.SuccessMessage{lu.T(c, "You have been successfully registered on Akatsuki!")})
 
 	tu.Resp(c, 200, "register/verify.html", &models.BaseTemplateData{
-		TitleBar:       "Welcome to Akatsuki!",
+		TitleBar:       lu.T(c, "Welcome to Akatsuki!"),
 		HeadingOnRight: true,
 		BannerContent:  "welcome.jpg",
 		BannerType:     1,
