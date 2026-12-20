@@ -51,9 +51,9 @@
       <span class="stat-label">beatmaps</span>
     </div>
     <div class="stat-item">
-      {{ $years := rediget "akatsuki:total_playtime_years" }}
-      <span class="stat-value">{{ with atoi $years }}{{ humanize . }}{{ else }}1,200+{{ end }}</span>
-      <span class="stat-label">years played</span>
+      {{ $hours := rediget "akatsuki:total_playtime_hours" }}
+      <span class="stat-value">{{ with atoi $hours }}{{ humanize . }}{{ else }}8M+{{ end }}</span>
+      <span class="stat-label">hours played</span>
     </div>
   </div>
 
