@@ -7,14 +7,15 @@ TitleBar=Akatsuki Patcher
 {{ define "tpl" }}
   {{ $downEnabled := qb "SELECT value_int FROM system_settings WHERE name = 'patcher_download'" }}
   <link rel="stylesheet" href="{{ asset "/static/css/pages/home.min.css" }}" />
+  <link rel="stylesheet" href="{{ asset "/static/css/pages/cards.min.css" }}" />
   <link
     rel="stylesheet"
     href="{{ asset "/static/css/pages/patcher.min.css" }}" />
 
   <div class="hero-section">
     <div class="hero-content">
-      <h1 class="patcher-title">{{ .T "Akatsuki Patcher" }}</h1>
-      <p class="patcher-tagline">
+      <h1 class="page-title">{{ .T "Akatsuki Patcher" }}</h1>
+      <p class="page-tagline">
         {{ .T "Adds what osu! leaves out on Relax and Autopilot, and more ways to make the game yours." }}
       </p>
       <div class="hero-buttons patcher-buttons">
@@ -38,45 +39,45 @@ TitleBar=Akatsuki Patcher
   </div>
 
   <div class="homepage-main">
-    <h2 class="patcher-heading">{{ .T "What it adds" }}</h2>
-    <div class="patcher-features">
-      <div class="patcher-card">
-        <i class="patcher-icon fa-solid fa-circle-xmark"></i>
+    <h2 class="page-heading">{{ .T "What it adds" }}</h2>
+    <div class="card-grid patcher-features">
+      <div class="info-card">
+        <i class="card-icon fa-solid fa-circle-xmark"></i>
         <h3>{{ .T "Misses and failing" }}</h3>
         <p>
           {{ .T "See your misses on Relax and Autopilot, and turn on failing if you want the challenge." }}
         </p>
       </div>
-      <div class="patcher-card">
-        <i class="patcher-icon fa-solid fa-ranking-star"></i>
+      <div class="info-card">
+        <i class="card-icon fa-solid fa-ranking-star"></i>
         <h3>{{ .T "Ranking panel" }}</h3>
         <p>
           {{ .T "After a play, see how it changed your rank, accuracy and pp." }}
         </p>
       </div>
-      <div class="patcher-card">
-        <i class="patcher-icon fa-solid fa-chart-line"></i>
+      <div class="info-card">
+        <i class="card-icon fa-solid fa-chart-line"></i>
         <h3>{{ .T "Live pp" }}</h3>
         <p>
           {{ .T "Watch your pp while you play. The in-game leaderboard can rank your play by pp too." }}
         </p>
       </div>
-      <div class="patcher-card">
-        <i class="patcher-icon fa-solid fa-bullseye"></i>
+      <div class="info-card">
+        <i class="card-icon fa-solid fa-bullseye"></i>
         <h3>{{ .T "Hit errors" }}</h3>
         <p>
           {{ .T "Show your unstable rate, and mark misaimed and mistimed taps on the hit error bar." }}
         </p>
       </div>
-      <div class="patcher-card">
-        <i class="patcher-icon fa-solid fa-arrow-pointer"></i>
+      <div class="info-card">
+        <i class="card-icon fa-solid fa-arrow-pointer"></i>
         <h3>{{ .T "Cursor and sliders" }}</h3>
         <p>
           {{ .T "Change the size and color of your cursor trail, use shaders, and adjust how sliders look." }}
         </p>
       </div>
-      <div class="patcher-card">
-        <i class="patcher-icon fa-solid fa-music"></i>
+      <div class="info-card">
+        <i class="card-icon fa-solid fa-music"></i>
         <h3>{{ .T "Song select" }}</h3>
         <p>
           {{ .T "Switch leaderboards by turning Relax or Autopilot on, and copy the mods of any score." }}
@@ -84,24 +85,24 @@ TitleBar=Akatsuki Patcher
       </div>
     </div>
 
-    <h2 class="patcher-heading">{{ .T "How to start" }}</h2>
-    <ol class="patcher-steps">
-      <li class="patcher-card">
-        <span class="patcher-icon">1</span>
+    <h2 class="page-heading">{{ .T "How to start" }}</h2>
+    <ol class="card-grid patcher-steps">
+      <li class="info-card">
+        <span class="card-icon">1</span>
         <h3>{{ .T "Download" }}</h3>
         <p>
           {{ .T "Download the patcher and open it. There's nothing to install." }}
         </p>
       </li>
-      <li class="patcher-card">
-        <span class="patcher-icon">2</span>
+      <li class="info-card">
+        <span class="card-icon">2</span>
         <h3>{{ .T "Launch" }}</h3>
         <p>
           {{ .T "Press Launch. It starts osu! and connects you to Akatsuki." }}
         </p>
       </li>
-      <li class="patcher-card">
-        <span class="patcher-icon">3</span>
+      <li class="info-card">
+        <span class="card-icon">3</span>
         <h3>{{ .T "Choose" }}</h3>
         <p>
           {{ .T "In osu!'s options, go to Akatsuki and pick what you want to use." }}

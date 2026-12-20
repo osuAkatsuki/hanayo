@@ -2,40 +2,45 @@
 {{/*###
 Handler=/doc/:id
 TitleBar=View document
-BannerContent=documentation.jpg
-BannerType=1
-HugeHeadingRight=true
 */}}
 {{/* prettier-ignore-end */}}
 {{ define "tpl" }}
-  <div class="ui container">
-    <div class="ui segments">
-      {{ $ := . }}
-      {{ with documentationData (.Gin.Param "id") (or (.Gin.Query "lang") .Context.Language) }}
-        {{ if .Title }}
-          <div class="ui segment">
-            <h1 class="ui header">{{ .Title }}</h1>
-          </div>
-          {{ if not .IsUpdated }}
-            <div class="ui yellow segment">
-              {{ $.T "It seems like the original version of this file has been updated, so this file is out of date and may contain inaccurate information. If you want to make sure to be up-to-date, please refer to the <a href=\"%s%s\">English version</a>." $.Gin.Request.URL.Path "?lang=en" | html }}
-            </div>
-          {{ end }}
-          <div class="ui segment">
-            {{ blackfriday .Data }}
-          </div>
-        {{ else }}
-          <div class="ui segment">
-            {{ $.T "Documentation file not found!" }}
+  {{ $ := . }}
+  <link rel="stylesheet" href="{{ asset "/static/css/pages/home.min.css" }}" />
+  <link rel="stylesheet" href="{{ asset "/static/css/pages/cards.min.css" }}" />
+  <link rel="stylesheet" href="{{ asset "/static/css/pages/docs.min.css" }}" />
+
+  {{ $slug := .Gin.Param "id" }}
+  {{ $doc := documentationData $slug (or (.Gin.Query "lang") .Context.Language) }}
+  <div class="hero-section docs-hero">
+    <div class="hero-content">
+      <h1 class="page-title">
+        {{ or $doc.Title (.T "Documentation file not found!") }}
+      </h1>
+    </div>
+  </div>
+
+  <div class="homepage-main docs-main">
+    <nav class="docs-nav">
+      <a href="/doc">
+        <i class="fa-solid fa-arrow-left"></i>
+        {{ .T "View all docs" }}
+      </a>
+      {{ range documentationFiles .Context.Language }}
+        <a href="/doc/{{ .Slug }}" {{ if eq .Slug $slug }}aria-current="page"{{ end }}>
+          {{ .Title }}
+        </a>
+      {{ end }}
+    </nav>
+    {{ if $doc.Title }}
+      <div>
+        {{ if not $doc.IsUpdated }}
+          <div class="info-card docs-notice">
+            {{ .T "It seems like the original version of this file has been updated, so this file is out of date and may contain inaccurate information. If you want to make sure to be up-to-date, please refer to the <a href=\"%s%s\">English version</a>." .Gin.Request.URL.Path "?lang=en" | html }}
           </div>
         {{ end }}
-      {{ end }}
-      <div class="ui right aligned segment">
-        <a class="ui labeled icon button" href="/doc">
-          <i class="left arrow icon"></i>
-          {{ .T "View all docs" }}
-        </a>
+        <div class="info-card docs-text">{{ blackfriday $doc.Data }}</div>
       </div>
-    </div>
+    {{ end }}
   </div>
 {{ end }}
