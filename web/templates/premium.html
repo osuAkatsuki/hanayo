@@ -23,14 +23,14 @@ AdditionalJS=https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/9.0.0/nouislider.
       {{ with .Get "users/self/donor_info" }}
         {{ if .has_premium }}
           <div class="ui segment">
-            <h1
+            <h2
               class="ui center aligned header no bottom margin"
               style="margin: 0 auto; display: table;">
               <i class="red heart icon" style="font-size: 90%;"></i>
               <div class="content">
                 {{ $.T "You are an Akatsuki<sup>+</sup> member!" | html }}
               </div>
-            </h1>
+            </h2>
             <div class="ui centered subtitle" style="font-size:1.2rem;">
               {{ $.T "Your Akatsuki<sup>+</sup> expires <b>%s</b>. No need to feel guilty for not having donated!" (time .expiration) | html }}
               &lt;3
@@ -46,9 +46,9 @@ AdditionalJS=https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/9.0.0/nouislider.
           {{ $.T "Our platform is free-to-win, and relies on donations from users, in the form of subscriptions." | html }}
         </div>
       </h2>
-      <h4 class="ui horizontal divider header">
+      <h3 class="ui small horizontal divider header">
         {{ $.T "Here's what we have to offer" }}
-      </h4>
+      </h3>
       <div class="ui internally celled stackable grid">
         <div class="row">
           <div class="four wide column">
@@ -98,9 +98,9 @@ AdditionalJS=https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/9.0.0/nouislider.
         </div>
       </div>
       {{ if $global.User.ID }}
-        <h4 class="ui horizontal divider header">
+        <h3 class="ui small horizontal divider header">
           {{ $.T "Here's what we ask for in return" }}
-        </h4>
+        </h3>
         <center>
           <p>
             {{ $.T "<b>The cost of Akatsuki<sup>+</sup> is a fixed USD $5 / month.</b>" | html }}
@@ -141,16 +141,17 @@ AdditionalJS=https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/9.0.0/nouislider.
                   {{ $.T "User:" }}
                 </div>
                 <input
+                  aria-label="{{ $.T "User:" }}"
                   id="username-input"
                   name="os1"
                   type="text"
                   placeholder="{{ $.T "Example Username" }}"
                   value="{{ $global.User.Username }}" />
                 <button type="submit" class="ui blue button">
-                  <h4 class="ui header">
+                  <span class="ui small header">
                     <i class="fa-brands fa-paypal"></i>
                     {{ $.T "PayPal" }}
-                  </h4>
+                  </span>
                 </button>
               </div>
               {{ $ief }}
@@ -173,9 +174,9 @@ AdditionalJS=https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/9.0.0/nouislider.
             {{ $.T "(If the cost of Akatsuki<sup>+</sup> is outside of your price range, please feel free to apply for a personalized quote at our email <code>support@akatsuki.gg</code>)" | html }}
           </div>
         </div>
-        <h4 class="ui horizontal divider header">
+        <h3 class="ui small horizontal divider header">
           {{ $.T "I've donated, now what?" }}
-        </h4>
+        </h3>
         <center>
           <p>
             {{ $.T "Payments are processed automatically and generally apply within 5 minutes of purchase." }}
@@ -188,11 +189,11 @@ AdditionalJS=https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/9.0.0/nouislider.
         <div class="ui divider"></div>
         <h2 class="ui center aligned header">
           <em>{{ $.T "Please sign into your account to purchase Akatsuki<sup>+</sup>" | html }}</em>
-        </h1>
+        </h2>
       {{ end }}
-      <h4 class="ui horizontal divider header">
+      <h3 class="ui small horizontal divider header">
         {{ $.T "Disclaimer of Terms & Liability" }}
-      </h4>
+      </h3>
       <center>
         <p>
           {{ $.T "All money received from donations go towards server, development, maintenance and other costs associated with running Akatsuki." }}

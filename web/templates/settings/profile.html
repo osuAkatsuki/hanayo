@@ -16,21 +16,23 @@ MinPrivileges=2
         <div class="ui segment">
           <form class="ui form" method="post">
             {{ $d := .Get "users/self/settings" }}
-            <h3 class="ui header">{{ .T "General" }}</h3>
+            <h2 class="ui medium header">{{ .T "General" }}</h2>
             <div class="field">
-              <label>
+              <label for="username">
                 <a href="/settings/username">{{ .T "Username" }}</a>
               </label>
               <input
+                id="username"
                 type="text"
                 value="{{ .Context.User.Username }}"
                 disabled />
             </div>
             <div class="field">
-              <label>
+              <label for="email">
                 <a href="/settings/password">{{ .T "Email address" }}</a>
               </label>
               <input
+                id="email"
                 type="email"
                 value="{{ $d.email }}"
                 placeholder="{{ .T "Email address" }}"
@@ -39,7 +41,7 @@ MinPrivileges=2
             </div>
             {{ if has .Context.User.Privileges 8388608 }}
               <div class="field">
-                <label>
+                <label for="lbSizeInput">
                   {{ .T "Leaderboard size (In-Game)" }}
                 </label>
                 <input
@@ -51,8 +53,8 @@ MinPrivileges=2
               </div>
             {{ end }}
             <div class="field">
-              <label>{{ .T "Favourite mode" }}</label>
-              <select class="ui dropdown" name="favourite_mode" data-cast="int">
+              <label for="field-favourite_mode">{{ .T "Favourite mode" }}</label>
+              <select id="field-favourite_mode" name="favourite_mode" data-cast="int">
                 {{ range $k, $v := modes }}
                   <option
                     value="{{ $k }}"
@@ -63,8 +65,8 @@ MinPrivileges=2
               </select>
             </div>
             <div class="field">
-              <label>{{ .T "User Title" }}</label>
-              <select class="ui dropdown" name="user_title">
+              <label for="field-user_title">{{ .T "User Title" }}</label>
+              <select id="field-user_title" name="user_title">
                 <option value="">{{ .T "No title" }}</option>
                 {{ range $d.eligible_titles }}
                   <option
@@ -79,25 +81,28 @@ MinPrivileges=2
               <div class="ui toggle checkbox">
                 <input
                   type="checkbox"
+                  id="vanilla-pp-leaderboards"
                   name="vanilla_pp_leaderboards"
                   {{ if $d.vanilla_pp_leaderboards }}checked{{ end }} />
                 <label
+                  for="vanilla-pp-leaderboards"
                   title="{{ .T "Enabling this will display PP leaderboards for vanilla game modes." }}">
                   {{ .T "Vanilla PP Leaderboards" }}
                 </label>
               </div>
             </div>
             {{ if has .Context.User.Privileges 4 }}
-              <h3 class="ui header">{{ .T "Custom badge" }}</h3>
+              <h2 class="ui medium header">{{ .T "Custom badge" }}</h2>
               <div class="ui warning message badge">
                 {{ .T "<b>Do not use offensive badges and do not pretend to be someone else with your badge.</b> If you abuse the badges system, you'll be silenced and you won't be able to edit your custom badge anymore." | html }}
               </div>
               <div class="ui toggle checkbox">
                 <input
                   type="checkbox"
+                  id="custom-badge-show"
                   name="custom_badge.show"
                   {{ if $d.custom_badge.show }}checked{{ end }} />
-                <label>{{ .T "Enable" }}</label>
+                <label for="custom-badge-show">{{ .T "Enable" }}</label>
               </div>
               <div
                 id="custom-badge-fields"
@@ -122,6 +127,7 @@ MinPrivileges=2
                   <div class="column">
                     <p>
                       <input
+                        aria-label="{{ .T "Icon" }}"
                         type="text"
                         name="custom_badge.icon"
                         placeholder="plane, left chevron, hand spock..."
@@ -129,6 +135,7 @@ MinPrivileges=2
                     </p>
                     <p>
                       <input
+                        aria-label="{{ .T "Name" }}"
                         type="text"
                         name="custom_badge.name"
                         placeholder="{{ .T "Dinosaur, oompa-loompa, cool guy..." }}"
@@ -138,7 +145,7 @@ MinPrivileges=2
                 </div>
               </div>
             {{ end }}
-            <h3 class="ui header">{{ .T "Playstyle" }}</h3>
+            <h2 class="ui medium header">{{ .T "Playstyle" }}</h2>
             <div class="ui three column doubling grid" id="checkbox-grid">
               {{ $ := . }}
               {{ range $k, $v := .Playstyles }}
@@ -147,26 +154,14 @@ MinPrivileges=2
                   <div class="ui checkbox">
                     <input
                       type="checkbox"
+                      id="playstyle-{{ $k }}"
                       data-sv="{{ shift 1 $k }}"
                       {{ if $checked }}checked{{ end }} />
-                    <label>{{ $v }}</label>
+                    <label for="playstyle-{{ $k }}">{{ $v }}</label>
                   </div>
                 </div>
               {{ end }}
             </div>
-            <!--h3 class="ui header">{{ .T "Preferences" }}</h3><br>
-					<div class="ui three column grid" id="checkbox-grid">
-					<div class="ui checkbox">
-						{{ $checked := band (int $d.prefer_relax) }}
-						<input type="checkbox" data-sv="{{ if $checked }}
-              1
-            {{ else }}
-              0
-            {{ end }}" {{ if $checked }}checked{{ end }}>
-							<label>b</label>
-						</div>
-
-					</div-->
             <br />
             <div class="ui divider"></div>
             <div style="text-align: right">

@@ -3,6 +3,7 @@ package models
 import (
 	"encoding/json"
 	"fmt"
+	"html/template"
 	"io/ioutil"
 	"net/http"
 	"strings"
@@ -130,6 +131,12 @@ func (b *BaseTemplateData) ScriptTranslations() map[string]string {
 // MedalTranslations returns the names and descriptions of medals in the page's language.
 func (b *BaseTemplateData) MedalTranslations() map[string]string {
 	return locale.Medals(b.Context.Language)
+}
+
+// Flag returns the flag of a country, with its name for people who can't see it.
+func (b *BaseTemplateData) Flag(country, class string) template.HTML {
+	return template.HTML(fmt.Sprintf(`<img src="/static/images/flags/%s.svg" class="new-flag %s" alt="%s" loading="lazy">`,
+		geoloc.CountryToCodepoints(country), class, template.HTMLEscapeString(b.CountryName(country))))
 }
 
 // CountryName returns what the country with the given ISO code is called in the page's language.

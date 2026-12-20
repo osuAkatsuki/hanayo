@@ -22,6 +22,10 @@
   gap: 10px;
 }
 
+.event-container a {
+  text-decoration: underline;
+}
+
 .event-icon-green {
   color: #33cc40;
   align-items: center;
@@ -322,7 +326,7 @@
 .score-box-failed {
   display: flex;
   padding-right: 20px;
-  color: #ff6666 !important;
+  color: #ff8f8f !important;
 }
 
 @media only screen and (max-width: 990px) {

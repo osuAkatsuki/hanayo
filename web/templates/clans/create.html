@@ -24,24 +24,23 @@
               method="post"
               action="/clans/create">
               <div class="field">
-                <label>
+                <label for="field-username">
                   {{ .T "Name (2 to 15 characters, alphanumeric, spaces, <code>_[]-</code>)" | html }}
                 </label>
-                <input
-                  tabindex="1"
+                <input id="field-username"
                   type="text"
                   name="username"
+                  autocomplete="off"
                   placeholder="{{ .T "Name" }}"
                   value="{{ .FormData.username }}"
                   required
                   pattern="{2,15}$" />
               </div>
               <div class="field">
-                <label class="left aligned">
+                <label for="field-tag" class="left aligned">
                   {{ .T "Clan Tag (2 to 6 characters)" }}
                 </label>
-                <input
-                  tabindex="2"
+                <input id="field-tag"
                   type="text"
                   name="tag"
                   placeholder="{{ .T "Clan Tag" }}"
@@ -49,20 +48,20 @@
                   pattern="{2,6}$" />
               </div>
               <div class="field">
-                <label>{{ .T "Description (optional)" }}</label>
-                <input
-                  tabindex="3"
+                <label for="field-description">{{ .T "Description (optional)" }}</label>
+                <input id="field-description"
                   type="text"
                   name="password"
+                  autocomplete="off"
                   placeholder="{{ .T "Description" }}"
                   value="{{ .FormData.password }}" />
               </div>
               <div class="field">
-                <label>{{ .T "Icon [URL] (optional)" }}</label>
-                <input
-                  tabindex="4"
+                <label for="field-icon">{{ .T "Icon [URL] (optional)" }}</label>
+                <input id="field-icon"
                   type="url"
                   name="email"
+                  autocomplete="off"
                   placeholder="{{ .T "Icon URL" }}"
                   value="{{ .FormData.email }}" />
               </div>
@@ -71,7 +70,6 @@
           </div>
           <div class="ui right aligned segment">
             <button
-              tabindex="5"
               class="ui primary button"
               type="submit"
               form="register-form">

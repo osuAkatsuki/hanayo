@@ -263,7 +263,7 @@ function buildScore(game, score) {
                     <a href="/u/${score.user.id}">${escapeHTML(score.user.username)}</a>
                 </div>
                 <a class="score-flag-link" href="/leaderboard?mode=0&rx=0&country=${score.user.country.toLowerCase()}">
-                    <img class="score-box-user-flag" src="/static/images/flags/${countryCodepoints}.svg" />
+                    <img class="score-box-user-flag" src="/static/images/flags/${countryCodepoints}.svg" alt="${escapeHTML(countryName(score.user.country))}" />
                 </a>
             </div>
             <div class="score-box-details-right">

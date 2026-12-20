@@ -75,6 +75,7 @@
       </style>
     </head>
     <body>
+      <a class="skip-link" href="#content">{{ .T "Skip to content" }}</a>
       <div
         class="ui full height main wrapper"
         id="app"
@@ -91,7 +92,8 @@
         {{ template "navbar" . }}
 
 
-        <div id="messages-container">
+        <main id="content" tabindex="-1">
+        <div id="messages-container" role="status">
           <noscript>
             {{ .T "Research has proven this website works 727% better if you have JavaScript enabled." }}
           </noscript>
@@ -103,7 +105,9 @@
           {{ if .Messages }}
             {{ range $i, $v := .Messages }}
               <div class="ui {{ $v.Type }} message">
-                <i class="fa-solid fa-xmark"></i>
+                <button type="button" class="plain message-close" aria-label="{{ $.T "Close" }}">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
                 {{ html $v.Content }}
               </div>
             {{ end }}
@@ -151,10 +155,12 @@
         <div class="h-container">
           {{ template "tpl" . }}
         </div>
+        </main>
       </div>
-      <center class="footer">
+      <footer class="footer">
         <div class="ui container center">
-          &copy; {{ curryear }} Akatsuki
+          <span>&copy; {{ curryear }} Akatsuki</span>
+          <div class="footer-links">
           <a href="/team" title="{{ .T "Who is working on this thing?" }}">
             <i class="fa-solid fa-users"></i>
             {{ .T "Team" }}
@@ -167,32 +173,22 @@
             <i class="fa-solid fa-user-shield"></i>
             {{ .T "Privacy" }}
           </a>
-          <div
-            class="ui scrolling dropdown"
-            style="margin-left: 5px;"
-            id="language-selector">
-            <span class="text">
-              <img
-                class="new-flag fixed--flag--margin"
-                style="margin-bottom: 0.2em !important;"
-                src="/static/images/flags/{{ countryCodepoints $language.Country }}.svg" />
-              {{ $language.Name }}
-            </span>
+          </div>
+          <div id="language-selector">
+            <img
+              class="new-flag fixed--flag--margin"
+              alt=""
+              src="/static/images/flags/{{ countryCodepoints $language.Country }}.svg" />
+            <span>{{ $language.Name }}</span>
             <i class="fa-solid fa-caret-down"></i>
-            <div class="menu">
+            <select aria-label="{{ .T "Language" }}">
               {{ range languages }}
-                <div
-                  class="language-select {{ if eq .Code $language.Code }}
-                    selected
-                  {{ end }}item"
-                  data-lang="{{ .Code }}">
-                  {{ country .Country false }}{{ .Name }}
-                </div>
+                <option value="{{ .Code }}" lang="{{ .Code }}" data-flag="{{ countryCodepoints .Country }}" {{ if eq .Code $language.Code }}selected{{ end }}>{{ .Name }}</option>
               {{ end }}
-            </div>
+            </select>
           </div>
         </div>
-      </center>
+      </footer>
 
       {{ if .Scripts }}
         {{ range .Scripts }}
