@@ -1,22 +1,12 @@
-{{/* prettier-ignore-start */}}
-{{/*###
-Handler=/doc/:id
-TitleBar=View document
-*/}}
-{{/* prettier-ignore-end */}}
 {{ define "tpl" }}
   {{ $ := . }}
   <link rel="stylesheet" href="{{ asset "/static/css/pages/home.min.css" }}" />
   <link rel="stylesheet" href="{{ asset "/static/css/pages/cards.min.css" }}" />
   <link rel="stylesheet" href="{{ asset "/static/css/pages/docs.min.css" }}" />
 
-  {{ $slug := .Gin.Param "id" }}
-  {{ $doc := documentationData $slug (or (.Gin.Query "lang") .Context.Language) }}
   <div class="hero-section docs-hero">
     <div class="hero-content">
-      <h1 class="page-title">
-        {{ or $doc.Title (.T "Documentation file not found!") }}
-      </h1>
+      <h1 class="page-title">{{ .T .TitleBar }}</h1>
     </div>
   </div>
 
@@ -27,19 +17,19 @@ TitleBar=View document
         {{ .T "View all docs" }}
       </a>
       {{ range documentationFiles .Context.Language }}
-        <a href="/doc/{{ .Slug }}" {{ if eq .Slug $slug }}aria-current="page"{{ end }}>
+        <a href="/doc/{{ .Slug }}" {{ if eq .Slug $.Slug }}aria-current="page"{{ end }}>
           {{ .Title }}
         </a>
       {{ end }}
     </nav>
-    {{ if $doc.Title }}
+    {{ if .Doc.Title }}
       <div>
-        {{ if not $doc.IsUpdated }}
+        {{ if not .Doc.IsUpdated }}
           <div class="info-card docs-notice">
             {{ .T "It seems like the original version of this file has been updated, so this file is out of date and may contain inaccurate information. If you want to make sure to be up-to-date, please refer to the <a href=\"%s%s\">English version</a>." .Gin.Request.URL.Path "?lang=en" | html }}
           </div>
         {{ end }}
-        <div class="info-card docs-text">{{ blackfriday $doc.Data }}</div>
+        <div class="info-card docs-text">{{ blackfriday .Doc.Data }}</div>
       </div>
     {{ end }}
   </div>

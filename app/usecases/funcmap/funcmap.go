@@ -564,12 +564,6 @@ var FuncMap = template.FuncMap{
 		return services.RD.ZRevRange("hanayo:country_list", 0, n-1).Val()
 	},
 	"documentationFiles": doc.GetDocs,
-	"documentationData": func(slug string, language string) doc.File {
-		if i, err := strconv.Atoi(slug); err == nil {
-			slug = doc.SlugFromOldID(i)
-		}
-		return doc.GetFile(slug, language)
-	},
 	"privilegesToString": func(privs float64) string {
 		return common.Privileges(privs).String()
 	},
