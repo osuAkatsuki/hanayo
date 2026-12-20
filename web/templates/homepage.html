@@ -107,7 +107,7 @@
                   </div>
                   <div class="activity-row">
                     <div class="activity-meta">
-                      {{ if .mods }}{{ if modsToString .mods }}<span class="activity-mods">+{{ modsToString .mods }}</span>{{ end }}{{ end }}
+                      {{ with mods .mods }}<span class="mods">{{ range . }}<span class="mod">{{ . }}</span>{{ end }}</span>{{ end }}
                       {{ if .score_time }}<time class="new timeago" datetime="{{ .score_time }}" title="{{ formatISO .score_time }}"></time>{{ end }}
                     </div>
                     <span class="activity-accuracy">{{ printf "%.2f" .accuracy }}%</span>
@@ -134,7 +134,7 @@
                   </div>
                   <div class="activity-row">
                     <div class="activity-meta">
-                      {{ if .mods }}{{ if modsToString .mods }}<span class="activity-mods">+{{ modsToString .mods }}</span>{{ end }}{{ end }}
+                      {{ with mods .mods }}<span class="mods">{{ range . }}<span class="mod">{{ . }}</span>{{ end }}</span>{{ end }}
                       {{ if .time }}<time class="new timeago" datetime="{{ .time }}" title="{{ formatISO .time }}"></time>{{ end }}
                     </div>
                     <span class="activity-accuracy">{{ printf "%.2f" .accuracy }}%</span>

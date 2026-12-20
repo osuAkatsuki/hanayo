@@ -534,48 +534,24 @@ var FuncMap = template.FuncMap{
 
 		return t.Format("January 2, 2006 at 3:04:05 PM MST")
 	},
-	// modsToString converts mod flags to their string representation
-	"modsToString": func(mods interface{}) string {
-		var m int
-		switch v := mods.(type) {
-		case float64:
-			m = int(v)
-		case int:
-			m = v
-		default:
-			return ""
+	// mods returns the names of a score's mods. modBadges in akatsuki_src.js does the same.
+	"mods": func(value interface{}) []string {
+		number, _ := value.(float64)
+		mods := int(number)
+		// Nightcore scores also have DT, and perfect ones SD.
+		if mods&512 != 0 {
+			mods &^= 64
 		}
-
-		if m == 0 {
-			return ""
+		if mods&16384 != 0 {
+			mods &^= 32
 		}
-
-		var parts []string
-		modMap := map[int]string{
-			1:        "NF",
-			2:        "EZ",
-			8:        "HD",
-			16:       "HR",
-			32:       "SD",
-			64:       "DT",
-			128:      "RX",
-			256:      "HT",
-			512:      "NC",
-			1024:     "FL",
-			2048:     "AT",
-			4096:     "SO",
-			8192:     "AP",
-			16384:    "PF",
-			536870912: "V2",
-		}
-
-		for flag, name := range modMap {
-			if m&flag != 0 {
-				parts = append(parts, name)
+		var names []string
+		for i, name := range []string{"NF", "EZ", "TD", "HD", "HR", "SD", "DT", "RX", "HT", "NC", "FL", "AU", "SO", "AP", "PF"} {
+			if mods&(1<<i) != 0 {
+				names = append(names, name)
 			}
 		}
-
-		return strings.Join(parts, "")
+		return names
 	},
 }
 

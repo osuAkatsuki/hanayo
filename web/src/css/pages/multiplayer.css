@@ -196,7 +196,13 @@
 
 .score-box-right-mods {
   display: flex;
+  flex-shrink: 0;
   padding-right: 20px;
+}
+
+.score-box-right-mods .mods {
+  flex-wrap: nowrap;
+  align-items: center;
 }
 
 .score-box-attribute {

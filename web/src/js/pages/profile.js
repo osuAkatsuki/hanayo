@@ -929,7 +929,7 @@ function loadScoresPage(type, mode) {
               <div class="play-stats">
                 ${addCommas(
                   v.score
-                )} / ${addCommas(v.max_combo)}x / <b>${getScoreMods(v.mods, true)}</b>
+                )} / ${addCommas(v.max_combo)}x ${modBadges(v.mods)}
               </div>
               <div class="map-date">
                 <time class="new timeago" datetime="${v.time}" title="${formatDateTime(v.time)}">
@@ -1032,10 +1032,7 @@ function do_pin(table, score, mode) {
 						</a>
 					</div>
 					<div class="play-stats">
-						${addCommas(score.score)} / ${addCommas(score.max_combo)}x / <b>${getScoreMods(
-    score.mods,
-    true
-  )}</b>
+						${addCommas(score.score)} / ${addCommas(score.max_combo)}x ${modBadges(score.mods)}
 					</div>
 					<div class="map-date">
 						<time class="new timeago" datetime="${score.time}">
@@ -1237,7 +1234,7 @@ function viewScoreInfo() {
         (s.full_combo ? " " + T("(full combo)") : ""),
     ],
     [T("Difficulty"), T("{{ stars }} stars", { stars: difficulty })],
-    [T("Mods"), getScoreMods(s.mods, true)],
+    ...(s.mods ? [[T("Mods"), modBadges(s.mods)]] : []),
     ...hitNames[s.play_mode].map((name, i) => [name, hits[i]]),
     [T("Ranked?"), s.completed == 3 ? T("Yes") : T("No")],
     [T("Achieved"), s.time],

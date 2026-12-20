@@ -925,22 +925,15 @@ function addCommas(nStr) {
   return x1 + x2;
 }
 
-// helper functions copied from user.js in old-frontend
-function getScoreMods(m, noplus) {
-  var r = [];
-  // has nc => remove dt
-  if ((m & 512) == 512) m = m & ~64;
-  // has pf => remove sd
-  if ((m & 16384) == 16384) m = m & ~32;
-  modsString.forEach(function (v, idx) {
-    var val = 1 << idx;
-    if ((m & val) > 0) r.push(v);
-  });
-  if (r.length > 0) {
-    return (noplus ? "" : "+") + r.join("");
-  } else {
-    return noplus ? T("None") : "";
-  }
+// modBadges returns the HTML of a score's mods, which is empty if it has none.
+function modBadges(mods) {
+  // Nightcore scores also have DT, and perfect ones SD.
+  if (mods & 512) mods &= ~64;
+  if (mods & 16384) mods &= ~32;
+  var badges = modsString
+    .filter((_, i) => mods & (1 << i))
+    .map((name) => `<span class="mod">${name}</span>`);
+  return badges.length ? `<span class="mods">${badges.join("")}</span>` : "";
 }
 
 var modsString = [

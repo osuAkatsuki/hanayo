@@ -97,7 +97,7 @@
                   " />"
               ).html(score.pp.toFixed(0) + "pp"),
               $("<td class='center aligned' />").html(
-                getScoreMods(score.mods, true)
+                modBadges(score.mods)
               ),
               $(
                 "<td class='center aligned' data-sort-value=" +
