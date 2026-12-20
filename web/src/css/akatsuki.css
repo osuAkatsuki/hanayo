@@ -1655,6 +1655,7 @@ button.plain:disabled {
 }
 
 .ui.segment p a:not(.button),
+.ui.message a:not(.button),
 .ui.list > li a,
 .underlined-links a {
   text-decoration: underline;
