@@ -41,7 +41,8 @@
       <span class="stat-label">players</span>
     </div>
     <div class="stat-item">
-      <span class="stat-value">78M+</span>
+      {{ $scores := rediget "akatsuki:submitted_scores" }}
+      <span class="stat-value">{{ with atoi $scores }}{{ humanize . }}{{ else }}162M+{{ end }}</span>
       <span class="stat-label">scores</span>
     </div>
     <div class="stat-item">
