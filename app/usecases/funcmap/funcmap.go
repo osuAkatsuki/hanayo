@@ -534,25 +534,6 @@ var FuncMap = template.FuncMap{
 
 		return t.Format("January 2, 2006 at 3:04:05 PM MST")
 	},
-	// mods returns the names of a score's mods. modBadges in akatsuki_src.js does the same.
-	"mods": func(value interface{}) []string {
-		number, _ := value.(float64)
-		mods := int(number)
-		// Nightcore scores also have DT, and perfect ones SD.
-		if mods&512 != 0 {
-			mods &^= 64
-		}
-		if mods&16384 != 0 {
-			mods &^= 32
-		}
-		var names []string
-		for i, name := range []string{"NF", "EZ", "TD", "HD", "HR", "SD", "DT", "RX", "HT", "NC", "FL", "AU", "SO", "AP", "PF"} {
-			if mods&(1<<i) != 0 {
-				names = append(names, name)
-			}
-		}
-		return names
-	},
 }
 
 var hanayoStarted = time.Now().UnixNano()

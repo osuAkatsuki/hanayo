@@ -636,17 +636,34 @@ code {
   vertical-align: middle;
 }
 
-/* Looks like a key */
+/* Looks like a key, in the colour that osu! has for mods of this type */
 .mod {
+  --type: 102, 204, 255;
   padding: 0 5px;
   font-size: 10px;
   font-weight: 600;
   line-height: 14px;
-  color: rgba(255, 255, 255, 0.9);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgb(var(--type));
+  background: rgba(var(--type), 0.16);
+  border: 1px solid rgba(var(--type), 0.4);
   border-bottom-width: 2px;
   border-radius: 4px;
+}
+
+.mod-easier {
+  --type: 178, 255, 102;
+}
+
+.mod-harder {
+  --type: 255, 102, 102;
+}
+
+.mod-conversion {
+  --type: 140, 102, 255;
+}
+
+.mod-system {
+  --type: 255, 204, 34;
 }
 
 .g-recaptcha > div {

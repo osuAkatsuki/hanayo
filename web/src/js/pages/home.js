@@ -97,7 +97,7 @@ function createActivityItem(item, type) {
   const metaDiv = document.createElement('div');
   metaDiv.className = 'activity-meta';
 
-  metaDiv.innerHTML = modBadges(item.mods);
+  metaDiv.innerHTML = modBadges(item.mods, currentMode);
 
   // Add time ago (using jQuery timeago plugin)
   const isoString = type === 'first-places' ? item.score_time : item.time;
@@ -192,6 +192,10 @@ document.querySelectorAll('#mode-selector .mode-btn').forEach(btn => {
 
 // Initialize mode availability on page load
 updateModeAvailability();
+
+document.querySelectorAll('[data-mods]').forEach(el => {
+  el.outerHTML = modBadges(Number(el.dataset.mods), currentMode);
+});
 
 // Initialize jQuery timeago for server-rendered content
 $(".new.timeago").timeago().removeClass("new");

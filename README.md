@@ -44,6 +44,8 @@ The translations are in [internal/locale/translations](internal/locale/translati
 
 To add a language, add it to `locale.Languages`, put its `jquery.timeago.*.js` into `web/static/timeago-locale`, and run the script.
 
+Medals come from the database, and [scripts/translations/medals.json](scripts/translations/medals.json) lists their texts. Add new ones there too.
+
 The documents at `/doc` are in [website-docs](https://github.com/osuAkatsuki/website-docs), which has a script of its own.
 
 `go test ./...` fails if a marked text has no translation, or if the HTML of a template has a text that isn't marked. It doesn't notice unmarked texts in Go and JavaScript.

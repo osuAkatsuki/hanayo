@@ -17,6 +17,7 @@
         window.userID = parseInt("{{ .id }}");
         window.actualID = parseInt("{{ $realid }}");
         window.graphType = "rank";
+        window.medalTranslations = {{ $global.MedalTranslations }} || {};
       </script>
 
       <link rel="stylesheet" href="{{ asset "/static/css/pages/profile.min.css" }}" />

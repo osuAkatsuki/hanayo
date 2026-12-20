@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"go/ast"
 	goparser "go/parser"
@@ -43,6 +44,8 @@ func (t texts) has(text string) bool {
 // found is what the source code has to translate. A text that both use is only in scripts.
 type found struct {
 	pages, scripts texts
+	// medals are in the database, and medals.json is a copy of their texts.
+	medals texts
 	// problems are places with a text that can't be translated as it is.
 	problems []string
 }
@@ -72,6 +75,9 @@ func find() (*found, error) {
 			return nil, err
 		}
 	}
+	if err := f.readMedals(); err != nil {
+		return nil, err
+	}
 	var onlyPages texts
 	for _, text := range f.pages {
 		if !f.scripts.has(text.Text) {
@@ -80,6 +86,22 @@ func find() (*found, error) {
 	}
 	f.pages = onlyPages
 	return f, nil
+}
+
+func (f *found) readMedals() error {
+	data, err := os.ReadFile("scripts/translations/medals.json")
+	if err != nil {
+		return err
+	}
+	var medals []struct{ Name, Description string }
+	if err := json.Unmarshal(data, &medals); err != nil {
+		return err
+	}
+	for _, medal := range medals {
+		f.medals.add(medal.Name, "the name of a medal")
+		f.medals.add(medal.Description, "the description of the medal above")
+	}
+	return nil
 }
 
 func (f *found) problem(file string, line int, format string, args ...interface{}) {

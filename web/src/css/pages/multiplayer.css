@@ -391,6 +391,14 @@
 }
 
 @media only screen and (max-width: 768px) {
+  .score-box-right-mods {
+    flex-shrink: 1;
+  }
+
+  .score-box-right-mods .mods {
+    flex-wrap: wrap;
+  }
+
   .events-segment {
     width: 100% !important;
   }
