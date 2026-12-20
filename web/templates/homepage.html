@@ -41,10 +41,8 @@
       <span class="stat-label">players</span>
     </div>
     <div class="stat-item">
-      {{ $vanilla := atoi (rediget "ripple:submitted_scores") }}
-      {{ $relax := atoi (rediget "ripple:submitted_scores_relax") }}
-      {{ $autopilot := atoi (rediget "ripple:submitted_scores_ap") }}
-      <span class="stat-value">{{ if and $vanilla $relax $autopilot }}{{ humanize (plus $vanilla $relax $autopilot) }}{{ else }}162M+{{ end }}</span>
+      {{ $scores := rediget "akatsuki:submitted_scores" }}
+      <span class="stat-value">{{ with atoi $scores }}{{ humanize . }}{{ else }}162M+{{ end }}</span>
       <span class="stat-label">scores</span>
     </div>
     <div class="stat-item">
