@@ -644,7 +644,8 @@ var singlePageSnippets = {
   },
 };
 
-$(document).ready(function () {
+// Not $(document).ready: that can run before the scripts after this one, which some pages need.
+document.addEventListener("DOMContentLoaded", function () {
   // semantic stuff
   $(".message .close").on("click", closeClosestMessage);
   $(".ui.checkbox").checkbox();

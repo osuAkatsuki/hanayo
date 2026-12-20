@@ -181,31 +181,31 @@ MinPrivileges=2
       </div>
     </div>
   </div>
-  <script>
-    function checkInputFromAPI() {
-      const leaderboardInputEl = document.getElementById("lbSizeInput");
-      if (isNaN(leaderboardInputEl.valueAsNumber)) {
-        leaderboardInputEl.value = "{{ .Conf.APP_DEFAULT_LEADERBOARD_SIZE_SETTING }}";
-      }
-    }
-
-    function validateLeaderboardSizeInput() {
-      const leaderboardInputEl = document.getElementById("lbSizeInput");
-      if (isNaN(leaderboardInputEl.valueAsNumber)) {
-        leaderboardInputEl.value = "";
+  {{ if has .Context.User.Privileges 8388608 }}
+    <script>
+      function checkInputFromAPI() {
+        const leaderboardInputEl = document.getElementById("lbSizeInput");
+        if (isNaN(leaderboardInputEl.valueAsNumber)) {
+          leaderboardInputEl.value = "{{ .Conf.APP_DEFAULT_LEADERBOARD_SIZE_SETTING }}";
+        }
       }
 
-      if (leaderboardInputEl.valueAsNumber > 1000) {
-        leaderboardInputEl.value = "1000";
+      function validateLeaderboardSizeInput() {
+        const leaderboardInputEl = document.getElementById("lbSizeInput");
+        if (isNaN(leaderboardInputEl.valueAsNumber)) {
+          leaderboardInputEl.value = "";
+        }
+
+        if (leaderboardInputEl.valueAsNumber > 1000) {
+          leaderboardInputEl.value = "1000";
+        }
+
+        if (leaderboardInputEl.valueAsNumber < 1) {
+          leaderboardInputEl.value = "1";
+        }
       }
 
-      if (leaderboardInputEl.valueAsNumber < 1) {
-        leaderboardInputEl.value = "1";
-      }
-    }
-
-    $(document).ready(function () {
-      checkInputFromAPI();
-    })
-  </script>
+      document.addEventListener("DOMContentLoaded", checkInputFromAPI);
+    </script>
+  {{ end }}
 {{ end }}
