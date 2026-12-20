@@ -149,12 +149,13 @@ func PasswordResetPageHandler(c *gin.Context) {
 		eh.Resp500(c)
 		return
 	}
-	content := lu.T(c,
+	content := lu.TAfterEnglish(c,
 		"Hey <b>%s</b>!<br/><br/>Someone (<i>which we really hope was you</i>), requested a password reset for your account. In case it was you, please <a href='%s'>click here</a> to reset your password on Akatsuki.<br/>Otherwise, silently ignore this email.",
+		"<hr/>",
 		username,
 		settings.APP_BASE_URL+"/pwreset/continue?k="+key,
 	)
-	err = resetEmail.Send(email, lu.T(c, "Akatsuki password recovery instructions"), content)
+	err = resetEmail.Send(email, lu.TAfterEnglish(c, "Akatsuki password recovery instructions", " / "), content)
 	if err != nil {
 		c.Error(err)
 		slog.ErrorContext(c, err.Error())

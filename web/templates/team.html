@@ -22,7 +22,7 @@ BannerType=1
           {{ .T "Responsible for envisioning Akatsuki's future, and creating ideas to shape the server." }}
           <br />
         </p>
-        {{ template "users" (.Get "badges/members?id=%d" 30) }}
+        {{ template "users" (slice . (.Get "badges/members?id=%d" 30)) }}
       </div>
       <div class="ui center aligned segment">
         <h1 class="ui heading">{{ .T "Product Development Team" }}</h1>
@@ -30,7 +30,7 @@ BannerType=1
           {{ .T "Responsible for implementing and maintaining Akatsuki's infrastructure - they keep the server running, and take care of its maintenance." }}
           <br />
         </p>
-        {{ template "users" (.Get "badges/members?id=%d" 2) }}
+        {{ template "users" (slice . (.Get "badges/members?id=%d" 2)) }}
       </div>
       <div class="ui center aligned segment">
         <h1 class="ui heading">{{ .T "Community Management Team" }}</h1>
@@ -38,35 +38,35 @@ BannerType=1
           {{ .T "Responsible for not only the community but also the management team itself." }}
           <br />
         </p>
-        {{ template "users" (.Get "badges/members?id=%d" 97) }}
+        {{ template "users" (slice . (.Get "badges/members?id=%d" 97)) }}
       </div>
       <div class="ui center aligned segment">
         <h1 class="ui heading">{{ .T "Community Support Team" }}</h1>
         <p>
           {{ .T "Responsible for assisting players with their inquiries and overseeing the community's well-being." }}
         </p>
-        {{ template "users" (.Get "badges/members?id=%d" 99) }}
+        {{ template "users" (slice . (.Get "badges/members?id=%d" 99)) }}
       </div>
       <div class="ui center aligned segment">
         <h1 class="ui heading">{{ .T "Nomination Quality Assurance Team" }}</h1>
         <p>
           {{ .T "They ensure that the Beatmap Nomination team is running at its best performance and promote changes to the Ranking Criteria when deemed necessary." }}
         </p>
-        {{ template "users" (.Get "badges/members?id=%d" 100) }}
+        {{ template "users" (slice . (.Get "badges/members?id=%d" 100)) }}
       </div>
       <div class="ui center aligned segment">
         <h1 class="ui heading">{{ .T "Beatmap Nomination Team" }}</h1>
         <p>
           {{ .T "Responsible for handling all beatmap related inquiries; such as beatmaps status requests." }}
         </p>
-        {{ template "users" (.Get "badges/members?id=%d" 53) }}
+        {{ template "users" (slice . (.Get "badges/members?id=%d" 53)) }}
       </div>
       <div class="ui center aligned segment">
         <h1 class="ui heading">{{ .T "Social Media Management Team" }}</h1>
         <p>
           {{ .T "Responsible for managing Akatsuki's social media, such as our <a href='https://youtube.com/@akatsuki_osu'>YouTube</a> and <a href='https://twitter.com/@akatsuki_osu'>Twitter</a> accounts." | html }}
         </p>
-        {{ template "users" (.Get "badges/members?id=%d" 86) }}
+        {{ template "users" (slice . (.Get "badges/members?id=%d" 86)) }}
       </div>
     </div>
     <div class="ui segments">
@@ -75,30 +75,19 @@ BannerType=1
         <p>
           {{ .T "Here's an additional list of some people who helped us out along the way." }}
         </p>
-        {{ template "users" (.Get "badges/members?id=%d" 42) }}
+        {{ template "users" (slice . (.Get "badges/members?id=%d" 42)) }}
       </div>
       <div class="ui segment">
         <ul class="ui list">
           <li>
             {{ .T "<b>Franc[e]sco/lolisamurai</b>, for <a href='https://github.com/Francesco149/oppai-ng'>oppai-ng</a>, used as our osu & taiko pp calculator." | html }}
             <br />
-            oppai is licensed under GPL v3. Our implementation can be found
-            <a
-              href="https://github.com/osuAkatsuki/lets/src/master/pp/rippoppai.py">
-              here
-            </a>
-            .
+            {{ .T "oppai is licensed under GPL v3. Our implementation can be found <a href='https://github.com/osuAkatsuki/lets/src/master/pp/rippoppai.py'>here</a>." | html }}
           </li>
           <li>
             {{ .T "<b>Tom94</b>, for <a href='https://github.com/ppy/osu-performance'>osu-performance</a>, used as a reference for our mania pp calculator." | html }}
             <br />
-            osu-performance is licensed under AGPL v3. Our implementation can be
-            found
-            <a
-              href="https://github.com/osuAkatsuki/lets/src/master/pp/wifipiano2.py">
-              here
-            </a>
-            .
+            {{ .T "osu-performance is licensed under AGPL v3. Our implementation can be found <a href='https://github.com/osuAkatsuki/lets/src/master/pp/wifipiano2.py'>here</a>." | html }}
           </li>
           <li>
             {{ .T "<b><a href='https://ripple.moe'>Ripple</a></b>, for a stable base to build off of - we would not exist without your work." | html }}
@@ -124,7 +113,7 @@ BannerType=1
         </h2>
       </div>
       <div class="content">
-        {{ template "users" (.Get "badges/members?id=%d" 59) }}
+        {{ template "users" (slice . (.Get "badges/members?id=%d" 59)) }}
         <!-- Probably most shit coded part of Hanayo -->
         <br />
         <div class="centered">

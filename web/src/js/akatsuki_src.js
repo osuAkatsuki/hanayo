@@ -36,7 +36,9 @@ var singlePageSnippets = {
             favouriteMode +
             "&rx=" +
             rx +
-            "' title='View clan'>" +
+            "' title='" +
+            escapeHTML(T("View clan")) +
+            "'>" +
             // TODO: uncomment it once we have the tag in the API response
             // escapeHTML(`[${v.tag}] ${v.name}`) +
             escapeHTML(v.name) +
@@ -64,7 +66,9 @@ var singlePageSnippets = {
             favouriteMode +
             "&rx=" +
             rx +
-            "' title='View clan'>" +
+            "' title='" +
+            escapeHTML(T("View clan")) +
+            "'>" +
             escapeHTML(`[${v.tag}] ${v.name}`) +
             "</a>"
         ),
@@ -233,8 +237,8 @@ var singlePageSnippets = {
                 ),
                 $("<td class='center aligned' />").html(
                   addCommas(v.chosen_mode.playcount) +
-                    " <i>(lv. " +
-                    v.chosen_mode.level.toFixed(0) +
+                    " <i>(" +
+                    T("lv. {{ level }}", { level: v.chosen_mode.level.toFixed(0) }) +
                     ")</i>"
                 )
               )
@@ -431,7 +435,7 @@ var singlePageSnippets = {
             window.location.reload();
             return;
           }
-          showMessage("success", "Your new settings have been saved.");
+          showMessage("success", T("Your new settings have been saved."));
           f.removeClass("loading");
         },
         true
@@ -467,7 +471,7 @@ var singlePageSnippets = {
         "users/self/userpage",
         obj,
         function (data) {
-          showMessage("success", "Your userpage has been saved.");
+          showMessage("success", T("Your userpage has been saved."));
           f.removeClass("loading");
         },
         function (data) {
@@ -487,7 +491,7 @@ var singlePageSnippets = {
         "users/self/connections/unlink-discord",
         {},
         function () {
-          showMessage("success", "Your discord account has been unlinked.");
+          showMessage("success", T("Your discord account has been unlinked."));
           setTimeout(() => { window.location.reload(); }, 1000);
         },
         true
@@ -499,7 +503,7 @@ var singlePageSnippets = {
         "users/self/connections/unlink-twitch",
         {},
         function () {
-          showMessage("success", "Your Twitch account has been unlinked.");
+          showMessage("success", T("Your Twitch account has been unlinked."));
           setTimeout(() => { window.location.reload(); }, 1000);
         },
         true
@@ -511,7 +515,7 @@ var singlePageSnippets = {
         "users/self/connections/unlink-osu",
         {},
         function () {
-          showMessage("success", "Your official osu! account has been unlinked.");
+          showMessage("success", T("Your official osu! account has been unlinked."));
           setTimeout(() => { window.location.reload(); }, 1000);
         },
         true
@@ -547,12 +551,12 @@ var singlePageSnippets = {
         obj,
         function (data) {
           if (data.message === "tag already exists") {
-            showMessage("error", "A clan with that tag already exists!");
+            showMessage("error", T("A clan with that tag already exists!"));
             f.removeClass("loading");
             return;
           }
 
-          showMessage("success", "Clan Settings have been saved.");
+          showMessage("success", T("Clan Settings have been saved."));
           f.removeClass("loading");
         },
         true
@@ -575,12 +579,11 @@ var singlePageSnippets = {
     us.on("update", function () {
       var months = us.get();
       var priceUSD = months * PREMIUM_PRICE_PER_MONTH;
+      var cost = { months: (+months).toFixed(0), amount: priceUSD.toFixed(2) };
       $("#cost").html(
-        T("The cost of <b>{{ months }}</b> {{ monthSpelling }} of Akatsuki<sup>+</sup> is <b>${{ amount }} USD</b>", {
-          monthSpelling: months == 1 ? T("month") : T("months"),
-          months: (+months).toFixed(0),
-          amount: priceUSD.toFixed(2),
-        })
+        months == 1
+          ? T("The cost of <b>{{ months }}</b> month of Akatsuki<sup>+</sup> is <b>${{ amount }} USD</b>", cost)
+          : T("The cost of <b>{{ months }}</b> months of Akatsuki<sup>+</sup> is <b>${{ amount }} USD</b>", cost)
       );
       $("input[name='os0']").attr(
         "value",
@@ -755,8 +758,7 @@ $(document).ready(function () {
       function (data) {
         showMessage(
           "error",
-          "The username you input does not seem to exist in our systems. " +
-            "Please check their username and ensure that it is correct."
+          T("The username you input does not seem to exist in our systems. Please check their username and ensure that it is correct.")
         );
       },
       false
@@ -777,7 +779,7 @@ function showMessage(type, message) {
     '<div class="ui ' +
       type +
       ' message hidden"><i class="close icon"></i>' +
-      T(message) +
+      message +
       "</div>"
   );
   newEl.find(".close.icon").click(closeClosestMessage);
@@ -792,7 +794,7 @@ function showIdMessage(type, message, id) {
       '" class="ui ' +
       type +
       ' message hidden"><i class="close icon"></i>' +
-      T(message) +
+      message +
       "</div>"
   );
   newEl.find(".close.icon").click(closeClosestMessage);
@@ -818,7 +820,7 @@ function api(endpoint, data, success, failure, post) {
   }
 
   var errorMessage =
-    "An error occurred while contacting the Akatsuki API. Please report this to an Akatsuki developer.";
+    T("An error occurred while contacting the Akatsuki API. Please report this to an Akatsuki developer.");
 
   $.ajax({
     method: post ? "POST" : "GET",
@@ -1052,45 +1054,45 @@ function modifyObjectDynamically(obj, inds, set) {
   return obj;
 }
 
-var langWhitelist = [
-  "de",
-  "it",
-  "ko",
-  "es",
-  "ru",
-  "pl",
-  "fr",
-  "nl",
-  "sv",
-  "fi",
-  "ro",
-  "ko",
-  "vi",
-];
-i18next.use(i18nextXHRBackend).init({
-  nsSeparator: false,
-  keySeparator: false,
-  fallbackLng: false,
-  lng: hanayoConf.language,
-  whitelist: langWhitelist,
-  load: "currentOnly",
-  backend: { loadPath: "/static/locale/{{lng}}.json" },
-});
+// T translates a text into the page's language, and fills in the values: {{ name }} is escaped, as texts
+// can have HTML, and {{- name }} isn't. scripts/translations finds the texts by these calls, so write
+// them out there.
+function T(text, values) {
+  var translated = (hanayoConf.translations || {})[text] || text;
+  return translated.replace(/{{(-?) (\w+) }}/g, function (_, raw, name) {
+    return raw ? values[name] : escapeHTML(values[name]);
+  });
+}
 
-var i18nLoaded = $.inArray(hanayoConf.language, langWhitelist) === -1;
-i18next.on("loaded", function () {
-  i18nLoaded = true;
-});
+// daysAgo returns how long ago something was, in the page's language.
+function daysAgo(days) {
+  return new Intl.RelativeTimeFormat(hanayoConf.language).format(-days, "day");
+}
 
-function T(s, settings) {
-  if (
-    typeof settings !== "undefined" &&
-    typeof settings.count !== "undefined" &&
-    $.inArray(hanayoConf.language, langWhitelist) === -1 &&
-    settings.count !== 1
-  )
-    s = keyPlurals[s];
-  return i18next.t(s, settings);
+// formatUnit returns an amount of time as short as possible, such as "3d". Minutes are longer, because
+// "3m" is three months.
+function formatUnit(amount, unit) {
+  return new Intl.NumberFormat(hanayoConf.language, {
+    style: "unit",
+    unit: unit,
+    unitDisplay: unit == "minute" ? "short" : "narrow",
+  }).format(amount);
+}
+
+// dateLocale is for dates without a time. English ones start with the day, as in "9 March 2022".
+var dateLocale = hanayoConf.language == "en" ? "en-gb" : hanayoConf.language;
+
+// formatDateTime is for the text that shows up when the mouse is on a date.
+function formatDateTime(isoString) {
+  return new Date(isoString).toLocaleString(hanayoConf.language, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    timeZoneName: "short",
+  });
 }
 
 var apiPrivileges = [

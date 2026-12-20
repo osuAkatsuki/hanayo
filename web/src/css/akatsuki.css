@@ -1314,6 +1314,10 @@ body::-webkit-scrollbar-thumb {
   white-space: nowrap;
 }
 
+.connection-add-copy span {
+  white-space: normal;
+}
+
 .connection-actions {
   flex-wrap: wrap;
   margin-top: 16px;
@@ -1356,6 +1360,14 @@ body::-webkit-scrollbar-thumb {
   .connection-add-row {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+/* Some languages have headings with words that are longer than a phone's screen */
+@media only screen and (max-width: 500px) {
+  html:not([lang="en"]) :is(h1, h2, h3) {
+    hyphens: auto;
+    overflow-wrap: break-word;
   }
 }
 

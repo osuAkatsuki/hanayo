@@ -3,15 +3,17 @@
 NoCompile=true
 */}}
 {{/* prettier-ignore-end */}}
+{{/* Both templates get the page, and what the API returned. */}}
 {{ define "clanMember" }}
-  {{ if . }}
+  {{ $page := index . 0 }}
+  {{ with index . 1 }}
     <div class="column">
       <a class="player" href="/u/{{ .id }}">
         <div class="front">
           <img
             class="user-avatar"
             src="{{ config "PUBLIC_AVATARS_SERVICE_BASE_URL" }}/{{ .id }}"
-            alt="Avatar" />
+            alt="" />
           <h1
             class="header"
             {{ if not (has .privileges 1) }}
@@ -26,7 +28,7 @@ NoCompile=true
           </h1>
         </div>
         {{ if .registered_on }}
-          <div class="sub-header" title="Registered">
+          <div class="sub-header" title="{{ $page.T "Registered" }}">
             <i class="sign in icon notlock-icon"></i>
             {{ time .registered_on }}
           </div>
@@ -37,17 +39,18 @@ NoCompile=true
 {{ end }}
 
 {{ define "clanMembers" }}
-  {{ with .clan }}
+  {{ $page := index . 0 }}
+  {{ with (index . 1).clan }}
     {{ if eq (len .members) 1 }}
       <div>
-        <p>No members in this clan. maybe invite someone?</p>
+        <p>{{ $page.T "No members in this clan. Maybe invite someone?" }}</p>
       </div>
     {{ else }}
       <div class="ui two column center aligned stackable grid" id="members">
         {{ $c := . }}
         {{ range .members }}
           {{ if ne .id $c.owner }}
-            {{ template "clanMember" . }}
+            {{ template "clanMember" (slice $page .) }}
           {{ end }}
         {{ end }}
       </div>

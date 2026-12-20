@@ -96,7 +96,7 @@ func SessionInitializer() func(c *gin.Context) {
 			addBannedMessage = true
 		}
 
-		ctx.Language = lu.GetLanguageFromGin(c)
+		ctx.Language = lu.Language(c)
 
 		c.Set("context", ctx)
 		c.Set("session", sess)

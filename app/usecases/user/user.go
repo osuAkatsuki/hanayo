@@ -17,6 +17,7 @@ import (
 	"github.com/go-email-validator/go-email-validator/pkg/ev/role"
 	"github.com/osuAkatsuki/hanayo/app/states/services"
 	settingsState "github.com/osuAkatsuki/hanayo/app/states/settings"
+	lu "github.com/osuAkatsuki/hanayo/app/usecases/localisation"
 	su "github.com/osuAkatsuki/hanayo/app/usecases/sessions"
 )
 
@@ -30,18 +31,18 @@ var EmailValidator = ev.NewDepBuilder(
 	},
 ).Build()
 
-func ValidateUsername(s string) string {
+func ValidateUsername(s string) lu.Text {
 
 	// check if violates regex
 	if !usernameRegex.MatchString(s) {
-		return "Your username must contain alphanumerical characters, spaces, or any of <code>_[]-</code>."
+		return lu.Text("Your username must contain alphanumerical characters, spaces, or any of <code>_[]-</code>.")
 	}
 
 	// check if username in banned names list
 	lower := SafeUsername(s)
 	for _, name := range forbiddenUsernames {
 		if lower == SafeUsername(name) {
-			return "You are not allowed to pick that username."
+			return lu.Text("You are not allowed to pick that username.")
 		}
 	}
 

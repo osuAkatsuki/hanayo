@@ -7,6 +7,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/osuAkatsuki/hanayo/app/models"
 	"github.com/osuAkatsuki/hanayo/app/sessions"
+	lu "github.com/osuAkatsuki/hanayo/app/usecases/localisation"
 	tu "github.com/osuAkatsuki/hanayo/app/usecases/templates"
 	"github.com/osuAkatsuki/hanayo/internal/doc"
 )
@@ -33,7 +34,7 @@ func DocPageHandler(c *gin.Context) {
 
 	status := http.StatusOK
 	if data.Doc.Title == "" {
-		data.TitleBar = "Documentation file not found!"
+		data.TitleBar = lu.T(c, "Documentation file not found!")
 		status = http.StatusNotFound
 	}
 	tu.Resp(c, status, "doc_content.html", data)

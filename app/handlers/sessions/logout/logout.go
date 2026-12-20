@@ -11,14 +11,14 @@ import (
 func LogoutSubmitHandler(c *gin.Context) {
 	ctx := sessions.GetContext(c)
 	if ctx.User.ID == 0 {
-		tu.RespEmpty(c, "Log out", msg.WarningMessage{lu.T(c, "You're already logged out!")})
+		tu.RespEmpty(c, lu.T(c, "Log out"), msg.WarningMessage{lu.T(c, "You're already logged out!")})
 		return
 	}
 	sess := sessions.GetSession(c)
 	s, _ := sess.Get("logout").(string)
 	if s != c.Query("k") {
 		// todo: return "are you sure you want to log out?" page
-		tu.RespEmpty(c, "Log out", msg.WarningMessage{lu.T(c, "Your session has expired. Please try redoing what you were trying to do.")})
+		tu.RespEmpty(c, lu.T(c, "Log out"), msg.WarningMessage{lu.T(c, "Your session has expired. Please try redoing what you were trying to do.")})
 		return
 	}
 	sess.Clear()

@@ -1,7 +1,6 @@
 node_modules
 hanayo
 hanayo.conf
-team.json
 .env
 web/static/css
 web/static/js

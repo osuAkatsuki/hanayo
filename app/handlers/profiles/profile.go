@@ -59,7 +59,7 @@ func UserProfilePageHandler(c *gin.Context) {
 	defer tu.Resp(c, 200, "profile.html", data)
 
 	if data.UserID == 0 {
-		data.TitleBar = "User not found"
+		data.TitleBar = lu.T(c, "User not found")
 		data.Messages = append(data.Messages, msg.WarningMessage{lu.T(c, "That user could not be found.")})
 		return
 	}
