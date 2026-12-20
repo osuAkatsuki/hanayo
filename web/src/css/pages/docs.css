@@ -10,13 +10,28 @@
 }
 
 a.info-card {
+  position: relative;
+  border-color: rgba(44, 151, 251, 0.25);
   transition: all 0.2s ease;
 }
 
 a.info-card:hover {
   background: var(--bg-card-hover);
-  border-color: var(--border-accent);
+  border-color: var(--color-blue);
   transform: translateY(-3px);
+}
+
+.docs-arrow {
+  position: absolute;
+  top: calc(1.5rem + 11px);
+  right: 1.75rem;
+  font-size: 18px;
+  color: var(--color-blue);
+  transition: transform 0.2s ease;
+}
+
+a.info-card:hover .docs-arrow {
+  transform: translateX(5px);
 }
 
 .docs-main > * {

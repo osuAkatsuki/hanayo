@@ -55,6 +55,7 @@ TitleBar=Documentation
           {{ end }}
           <a class="info-card" href="/doc/{{ .Slug }}">
             <i class="card-icon fa-solid {{ $icon }}"></i>
+            <i class="docs-arrow fa-solid fa-arrow-right"></i>
             <h3>{{ .Title }}</h3>
             {{ with $about }}<p>{{ $.T . }}</p>{{ end }}
           </a>
