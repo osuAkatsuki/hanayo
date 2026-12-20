@@ -648,10 +648,8 @@ var singlePageSnippets = {
 
 $(document).ready(function () {
   // semantic stuff
-  $(".message-close").on("click", closeClosestMessage);
   $(".ui.checkbox").checkbox();
-  $(".ui.dropdown").not("#navbar .ui.dropdown").dropdown();
-  setUpNavbarMenus();
+  setUpMenus($("#navbar .ui.dropdown, #diff-menu"));
   $(".ui.progress").progress();
   $(".ui.form").submit(function (e) {
     var t = $(this);
@@ -722,18 +720,18 @@ $(document).ready(function () {
   // Mobile navbar dropdowns
   $("[data-menu]").on("click", function () {
     var dropdownType = $(this).data("menu");
-    var isInvoked = $(this).data("invoked") == "true";
+    var isOpen = $(this).attr("aria-expanded") == "true";
     var $dropdown = $('[data-dropdown-menu="' + dropdownType + '"]');
     var $dropdownIcon = $('[data-dropdown-icon="' + dropdownType + '"]');
 
-    if (!isInvoked) {
-      $(this).data("invoked", "true").attr("aria-expanded", "true");
+    if (!isOpen) {
+      $(this).attr("aria-expanded", "true");
       $dropdown.slideDown(300, function () {
         $dropdown.css("display", "");
         $dropdownIcon.removeClass("fa-caret-down").addClass("fa-caret-up");
       });
     } else {
-      $(this).data("invoked", "false").attr("aria-expanded", "false");
+      $(this).attr("aria-expanded", "false");
       $dropdown.slideUp(300, function () {
         $dropdown.css("display", "none");
         $dropdownIcon.removeClass("fa-caret-up").addClass("fa-caret-down");
@@ -765,14 +763,13 @@ $(document).ready(function () {
   });
 });
 
-function closeButton(className) {
-  return `<button type="button" class="plain ${className}" aria-label="${escapeHTML(T("Close"))}"><i class="fa-solid fa-xmark"></i></button>`;
+function messageCloseButton() {
+  return `<button type="button" class="plain message-close" aria-label="${escapeHTML(T("Close"))}"><i class="fa-solid fa-xmark"></i></button>`;
 }
 
-// Semantic's dropdown closes as soon as the focus moves from its title to a link in it.
-function setUpNavbarMenus() {
-  var $menus = $("#navbar .ui.dropdown");
-
+// Each menu is a button and a .menu of links. Semantic's own dropdown closes as soon as the focus moves
+// from its title to a link in it, so the links can't be reached with the keyboard.
+function setUpMenus($menus) {
   function open($menu) {
     $menus.not($menu).each(function () { close($(this)); });
     $menu.addClass("active visible").children("button").attr("aria-expanded", "true");
@@ -796,28 +793,27 @@ function setUpNavbarMenus() {
     if (e.relatedTarget && !this.contains(e.relatedTarget)) close($(this));
   });
   $(document).on("click", function (e) {
-    $menus.not($(e.target).closest("#navbar .ui.dropdown")).each(function () { close($(this)); });
+    $menus.not($(e.target).closest($menus)).each(function () { close($(this)); });
   });
 }
 
-function closeClosestMessage() {
+$(document).on("click", ".message-close", function () {
   $(this)
     .closest(".message")
     .fadeOut(300, function () {
       $(this).remove();
     });
-}
+});
 
 function showMessage(type, message) {
   var newEl = $(
     '<div class="ui ' +
       type +
       ' message hidden">' +
-      closeButton("message-close") +
+      messageCloseButton() +
       message +
       "</div>"
   );
-  newEl.find(".message-close").click(closeClosestMessage);
   $("#messages-container").append(newEl);
   newEl.slideDown(300);
 }
@@ -829,11 +825,10 @@ function showIdMessage(type, message, id) {
       '" class="ui ' +
       type +
       ' message hidden">' +
-      closeButton("message-close") +
+      messageCloseButton() +
       message +
       "</div>"
   );
-  newEl.find(".message-close").click(closeClosestMessage);
   $("#messages-container").append(newEl);
   newEl.slideDown(300);
 }
@@ -1155,20 +1150,22 @@ $(document).on("click", ".modal-close", function () {
   $(this).closest(".ui.modal").modal("hide");
 });
 
-// Menus mark the chosen item with a class, which screen readers don't see.
-var chosenItems =
-  "#mode-menu > a, #rx-menu > a, #cmode-menu > a, #sort-menu > a, #country-menu > button";
-function markChosenItems() {
-  $(chosenItems).each(function () {
+// Menus mark the chosen item, and those that are off, with a class. Screen readers need attributes.
+var menus = "#mode-menu, #rx-menu, #cmode-menu, #sort-menu, #country-menu, #chart-menu";
+function describeMenuItems() {
+  $(menus).children("a, button").each(function () {
     var $item = $(this);
-    if ($item.hasClass("active")) $item.attr("aria-current", "true");
-    else $item.removeAttr("aria-current");
-    var disabled = $item.hasClass("disabled");
-    $item.attr({ "aria-disabled": disabled, tabindex: disabled ? -1 : 0 });
+    var off = $item.hasClass("disabled");
+    $item.attr({ "aria-current": $item.hasClass("active") || null, "aria-disabled": off, tabindex: off ? -1 : 0 });
   });
 }
-$(document).on("click", chosenItems, () => setTimeout(markChosenItems));
-$(window).on("load", markChosenItems);
+$(document).ready(function () {
+  describeMenuItems();
+  var observer = new MutationObserver(describeMenuItems);
+  $(menus).each(function () {
+    observer.observe(this, { subtree: true, childList: true, attributeFilter: ["class"] });
+  });
+});
 
 // countryName returns what a country is called in the page's language.
 function countryName(code) {

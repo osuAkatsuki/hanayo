@@ -22,6 +22,10 @@
   gap: 10px;
 }
 
+.event-container a {
+  text-decoration: underline;
+}
+
 .event-icon-green {
   color: #33cc40;
   align-items: center;

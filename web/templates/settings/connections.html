@@ -18,7 +18,7 @@ MinPrivileges=2
 
           {{ if or $q.discord_linked.Bool $q.twitch_linked.Bool $q.osu_linked.Bool }}
             <div class="connections-section">
-              <h2 class="connections-heading">{{ .T "Linked accounts" }}</h2>
+              <h2>{{ .T "Linked accounts" }}</h2>
               <div class="connections-card-grid">
                 {{ if $q.discord_linked.Bool }}
                   <div class="connection-card connection-discord">
@@ -130,7 +130,7 @@ MinPrivileges=2
 
           {{ if not (and $q.discord_linked.Bool $q.twitch_linked.Bool $q.osu_linked.Bool) }}
             <div class="connections-section">
-              <h2 class="connections-heading">{{ .T "Add a connection" }}</h2>
+              <h2>{{ .T "Add a connection" }}</h2>
               <div class="connections-add-list">
                 {{ if not $q.discord_linked.Bool }}
                   <div class="connection-add-row connection-discord">

@@ -55,7 +55,7 @@ MinPrivileges=2
             {{ end }}
             <div class="field">
               <label for="field-favourite_mode">{{ .T "Favourite mode" }}</label>
-              <select id="field-favourite_mode" class="ui dropdown" name="favourite_mode" data-cast="int">
+              <select id="field-favourite_mode" name="favourite_mode" data-cast="int">
                 {{ range $k, $v := modes }}
                   <option
                     value="{{ $k }}"
@@ -67,7 +67,7 @@ MinPrivileges=2
             </div>
             <div class="field">
               <label for="field-user_title">{{ .T "User Title" }}</label>
-              <select id="field-user_title" class="ui dropdown" name="user_title">
+              <select id="field-user_title" name="user_title">
                 <option value="">{{ .T "No title" }}</option>
                 {{ range $d.eligible_titles }}
                   <option

@@ -62,8 +62,8 @@ Include=menu.html
                 </div>
                 <div class="field">
                   <label for="field-status" class="left aligned">{{ .T "Invite Policy" }}</label>
-                  <select id="field-status"
-                    class="ui dropdown"
+                  <select
+                    id="field-status"
                     name="status"
                     data-cast="int">
                     <option value="0" {{ if eq $status 0 }}selected{{ end }}>

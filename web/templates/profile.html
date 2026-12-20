@@ -327,10 +327,7 @@
                                   {{ $global.T "Country rank" }} &nbsp;
                                   <a
                                     href="/leaderboard?mode={{ $k }}&rx=0&country={{ $user.country }}">
-                                    <img
-                                      src="/static/images/flags/{{ countryCodepoints $user.country }}.svg"
-                                      class="new-flag new-flag-margin"
-                                      alt="{{ $global.CountryName $user.country }}" />
+                                    {{ $global.Flag $user.country "new-flag-margin" }}
                                   </a>
                                 </b>
                               </td>
@@ -437,7 +434,7 @@
           </div>
           <div class="vark-list-grid wide column load-data" id="user-scores">
             <div class="ui segment" id="profile-history-content">
-              <div class="ui small buttons">
+              <div class="ui small buttons" id="chart-menu">
                 <button
                   class="ui button active"
                   id="chart-btn-rank"

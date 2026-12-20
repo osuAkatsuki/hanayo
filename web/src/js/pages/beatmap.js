@@ -186,7 +186,9 @@
   // loadLeaderboard(beatmapID, currentMode);
   $("#diff-menu .item").on("click", function (e) {
     e.preventDefault();
+    $("#diff-menu .active.item").removeClass("active");
     $(this).addClass("active");
+    $("#diff-menu > button").html($(this).html()).trigger("click").trigger("focus");
     beatmapID = $(this).data("bid");
     changeDifficulty(beatmapID);
   });
@@ -209,7 +211,7 @@
     currentCmodeChanged = true;
   });
   // Buttons, so that columns can be sorted with the keyboard too
-  $("table.sortable th:not(.no-sort)").each(function () {
+  $("table.sortable th:not(.no-sort, .disabled)").each(function () {
     if ($(this).text().trim()) $(this).wrapInner('<button type="button" class="plain"></button>');
   });
   $("table.sortable")
