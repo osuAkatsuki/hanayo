@@ -1,7 +1,10 @@
 {{ define "base" }}
   {{ $ := . }}
   <!doctype html>
-  <html lang="{{ .Context.Language }}">
+  {{ $language := languageByCode .Context.Language }}
+  <html
+    lang="{{ $language.Code }}"
+    {{ with $language.Font }}class="tall-letters" style="--letters: '{{ . }}'"{{ end }}>
     <head>
       <meta charset="utf-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,6 +31,9 @@
       <link rel="preconnect" href="https://fonts.googleapis.com">
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=block">
+      {{ with $language.Font }}
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ . }}:wght@400;500;600&display=swap">
+      {{ end }}
 
       <link
         rel="stylesheet"
@@ -165,7 +171,6 @@
             class="ui scrolling dropdown"
             style="margin-left: 5px;"
             id="language-selector">
-            {{ $language := languageByCode .Context.Language }}
             <span class="text">
               <img
                 class="new-flag fixed--flag--margin"

@@ -20,6 +20,10 @@
   justify-content: flex-end;
 }
 
+.small-text-btn {
+  white-space: nowrap;
+}
+
 .player {
   background: #2f2f2f;
   border-radius: 0.5rem;

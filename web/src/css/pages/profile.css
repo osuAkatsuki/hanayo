@@ -570,6 +570,22 @@
   white-space: normal;
 }
 
+/* The values take what they need, and the names get the rest */
+.vark-info-grid .ui.two.column.table td {
+  width: auto;
+}
+
+.vark-info-grid .ui.two.column.table td.right.aligned {
+  width: 1%;
+  white-space: nowrap;
+}
+
+[id^="global-row-rank"] small {
+  display: block;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
 .map-title-block {
   display: flex;
   flex-direction: column;
@@ -596,6 +612,21 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+}
+
+.tall-letters .map-title-block {
+  line-height: 1.35;
+}
+
+@media only screen and (min-width: 701px) {
+  .tall-letters .map-title-block {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+}
+
+.tall-letters .map-date {
+  font-size: 12px;
 }
 
 .map-date > time {
@@ -625,7 +656,8 @@
 
 .map-image {
   width: 93px;
-  height: 75px;
+  min-height: 75px;
+  align-self: stretch;
   background-size: cover;
   display: flex;
   justify-content: center;

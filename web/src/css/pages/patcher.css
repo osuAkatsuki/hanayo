@@ -2,8 +2,9 @@
 
 .patcher-buttons {
   align-items: stretch;
-  width: 250px;
-  max-width: none;
+  width: max-content;
+  min-width: min(250px, 100%);
+  max-width: 100%;
   margin: 1.75rem auto 0;
 }
 

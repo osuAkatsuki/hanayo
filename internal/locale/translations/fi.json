@@ -1,6 +1,5 @@
 {
   "scripts": {
-    "#{{- rank }} on {{- date }}": "#{{- rank }}, {{- date }}",
     "(full combo)": "(täysi kombo)",
     "<b>Blue Team</b> wins by {{ difference }}": "<b>Sininen joukkue</b> voitti, ero {{ difference }}",
     "<b>Red Team</b> wins by {{ difference }}": "<b>Punainen joukkue</b> voitti, ero {{ difference }}",
@@ -135,6 +134,7 @@
     " Username": " Käyttäjänimi",
     "#1 Count": "Ykkössijat",
     "#1 Rankings": "Sijoitukset ykkössijojen mukaan",
+    "%dd %dh %dm": "%d pv %d t %d min",
     "%s claimed #1 on %s": "%s nappasi ykkössijan rytmikartassa %s",
     "%s drain": "%s peliaikaa",
     "%s online": "%s paikalla",
@@ -618,6 +618,7 @@
     "eg. Aika": "esim. Aika",
     "eg. aika@akatsuki.gg": "esim. aika@akatsuki.gg",
     "hours played": "pelattua tuntia",
+    "me!": "minä!",
     "oppai is licensed under GPL v3. Our implementation can be found <a href='https://github.com/osuAkatsuki/lets/src/master/pp/rippoppai.py'>here</a>.": "oppai on lisensoitu GPL v3 -lisenssillä. Toteutuksemme löytyy <a href='https://github.com/osuAkatsuki/lets/src/master/pp/rippoppai.py'>täältä</a>.",
     "osu!": "osu!",
     "osu! ID %s": "osu!-ID %s",

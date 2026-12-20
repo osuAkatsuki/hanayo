@@ -1,6 +1,5 @@
 {
   "scripts": {
-    "#{{- rank }} on {{- date }}": "#{{- rank }} ({{- date }})",
     "(full combo)": "(tam kombo)",
     "<b>Blue Team</b> wins by {{ difference }}": "<b>Mavi Takım</b> {{ difference }} farkla kazandı",
     "<b>Red Team</b> wins by {{ difference }}": "<b>Kırmızı Takım</b> {{ difference }} farkla kazandı",
@@ -135,6 +134,7 @@
     " Username": " Kullanıcı Adı",
     "#1 Count": "#1 Sayısı",
     "#1 Rankings": "#1 Sıralaması",
+    "%dd %dh %dm": "%dg %dsa %ddk",
     "%s claimed #1 on %s": "%s, %s mapinde #1 oldu",
     "%s drain": "%s drain",
     "%s online": "%s çevrimiçi",
@@ -618,6 +618,7 @@
     "eg. Aika": "örn. Aika",
     "eg. aika@akatsuki.gg": "örn. aika@akatsuki.gg",
     "hours played": "saat oynandı",
+    "me!": "ben!",
     "oppai is licensed under GPL v3. Our implementation can be found <a href='https://github.com/osuAkatsuki/lets/src/master/pp/rippoppai.py'>here</a>.": "oppai, GPL v3 ile lisanslanmıştır. Bizim uygulamamızı <a href='https://github.com/osuAkatsuki/lets/src/master/pp/rippoppai.py'>burada</a> bulabilirsin.",
     "osu!": "osu!",
     "osu! ID %s": "osu! ID: %s",
