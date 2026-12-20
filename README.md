@@ -42,7 +42,9 @@ go run ./scripts/translations
 
 The translations are in [internal/locale/translations](internal/locale/translations). Correct them there by hand: the script doesn't touch texts that already have a translation, and when an English text changes, Claude gets the old translation to work from. To have one translated again, delete it there first.
 
-To add a language, add it to `locale.Languages`, put its `jquery.timeago.*.js` into `web/static/timeago-locale`, and run the script.
+To see where texts don't fit in other languages, start the website and run `uv run scripts/layout.py http://127.0.0.1:46221` ([uv](https://docs.astral.sh/uv/) and Chrome needed). Do it after changing the design, or with many new texts.
+
+To add a language, add it to `locale.Languages`, with a font if Rubik doesn't have its letters, put its `jquery.timeago.*.js` into `web/static/timeago-locale`, and run the script.
 
 Medals come from the database, and [scripts/translations/medals.json](scripts/translations/medals.json) lists their texts. Add new ones there too.
 

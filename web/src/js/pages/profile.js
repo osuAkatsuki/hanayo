@@ -203,7 +203,7 @@ function applyPeakRankLabel() {
       var peak = { rank: rank, date: formattedDate };
       rankLabel.attr("data-tooltip", T("Peak rank: #{{- rank }} on {{- date }}", peak));
       rankRow.removeAttr("hidden");
-      rankRowText.text(T("#{{- rank }} on {{- date }}", peak));
+      rankRowText.html(`#${rank}<small>${escapeHTML(formattedDate)}</small>`);
     },
   });
 }
@@ -234,10 +234,10 @@ function getGraphTooltip({ series, seriesIndex, dataPointIndex, w }) {
   return `
       <div
       class="apexcharts-tooltip-title"
-      style="font-family: &quot;Rubik&quot;, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, &quot;Noto Sans&quot;, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;, &quot;Noto Color Emoji&quot;; font-size: 12px; padding: 4px 10px;"
+      style="font-family: var(--font); font-size: 12px; padding: 4px 10px;"
       >${window.graphLabels[dataPointIndex]}</div>
       <div class="apexcharts-tooltip-series-group apexcharts-active" style="order: 1; display: flex; padding: 0 10px 4px 10px;">
-        <div class="apexcharts-tooltip-text" style="font-family: Rubik, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, &quot;Noto Sans&quot;, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;, &quot;Noto Color Emoji&quot;; font-size: 12px;">
+        <div class="apexcharts-tooltip-text" style="font-family: var(--font); font-size: 12px;">
           <div class="apexcharts-tooltip-y-group" style="padding: 2px 0;">
             <span class="apexcharts-tooltip-text-y-label">${graphName}: </span>
             <span class="apexcharts-tooltip-text-y-value">${prefix}${addCommas(
@@ -356,8 +356,7 @@ function initialiseChartGraph(graphType, udpate) {
         chart: {
           height: 220,
           type: "area",
-          fontFamily:
-            '"Rubik", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
+          fontFamily: rootStyles.getPropertyValue("--font"),
           zoom: {
             enabled: false,
           },

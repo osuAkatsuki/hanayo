@@ -218,7 +218,7 @@ func (f *found) readCommand(file, content string, command *parse.CommandNode) {
 var (
 	words = regexp.MustCompile(`\pL{2}`)
 	// names are the same in every language. The last one is how icons are called.
-	names = regexp.MustCompile(`Akatsuki|osu!|YouTube|Vanilla|Relax|Autopilot|\bSS\b|\bpp\b|me!|&\w+;|plane, left chevron, hand spock`)
+	names = regexp.MustCompile(`Akatsuki|osu!|YouTube|Vanilla|Relax|Autopilot|\bSS\b|\bpp\b|&\w+;|plane, left chevron, hand spock`)
 )
 
 // findUnmarked reports the texts that page shows without a .T call.

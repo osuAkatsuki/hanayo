@@ -1,6 +1,5 @@
 {
   "scripts": {
-    "#{{- rank }} on {{- date }}": "#{{- rank }} pe {{- date }}",
     "(full combo)": "(full combo)",
     "<b>Blue Team</b> wins by {{ difference }}": "<b>Echipa albastră</b> câștigă la o diferență de {{ difference }}",
     "<b>Red Team</b> wins by {{ difference }}": "<b>Echipa roșie</b> câștigă la o diferență de {{ difference }}",
@@ -135,6 +134,7 @@
     " Username": " Nume de utilizator",
     "#1 Count": "Număr de #1",
     "#1 Rankings": "Clasament după #1",
+    "%dd %dh %dm": "%dz %dh %dm",
     "%s claimed #1 on %s": "%s a luat #1 pe %s",
     "%s drain": "%s fără pauze",
     "%s online": "%s online",
@@ -618,6 +618,7 @@
     "eg. Aika": "ex. Aika",
     "eg. aika@akatsuki.gg": "ex. aika@akatsuki.gg",
     "hours played": "ore jucate",
+    "me!": "eu!",
     "oppai is licensed under GPL v3. Our implementation can be found <a href='https://github.com/osuAkatsuki/lets/src/master/pp/rippoppai.py'>here</a>.": "oppai este licențiat sub GPL v3. Implementarea noastră o găsești <a href='https://github.com/osuAkatsuki/lets/src/master/pp/rippoppai.py'>aici</a>.",
     "osu!": "osu!",
     "osu! ID %s": "ID osu! %s",

@@ -1,6 +1,5 @@
 {
   "scripts": {
-    "#{{- rank }} on {{- date }}": "#{{- rank }}, dátum: {{- date }}",
     "(full combo)": "(teljes kombó)",
     "<b>Blue Team</b> wins by {{ difference }}": "A <b>kék csapat</b> nyert, a különbség: {{ difference }}",
     "<b>Red Team</b> wins by {{ difference }}": "A <b>piros csapat</b> nyert, a különbség: {{ difference }}",
@@ -135,6 +134,7 @@
     " Username": " Felhasználónév",
     "#1 Count": "#1 helyek száma",
     "#1 Rankings": "#1 ranglista",
+    "%dd %dh %dm": "%dn %dó %dp",
     "%s claimed #1 on %s": "%s megszerezte az #1 helyet itt: %s",
     "%s drain": "%s szünetek nélkül",
     "%s online": "%s elérhető",
@@ -618,6 +618,7 @@
     "eg. Aika": "pl. Aika",
     "eg. aika@akatsuki.gg": "pl. aika@akatsuki.gg",
     "hours played": "játszott óra",
+    "me!": "rólam!",
     "oppai is licensed under GPL v3. Our implementation can be found <a href='https://github.com/osuAkatsuki/lets/src/master/pp/rippoppai.py'>here</a>.": "Az oppai licence GPL v3. A mi implementációnkat <a href='https://github.com/osuAkatsuki/lets/src/master/pp/rippoppai.py'>itt</a> találod.",
     "osu!": "osu!",
     "osu! ID %s": "osu!-azonosító: %s",

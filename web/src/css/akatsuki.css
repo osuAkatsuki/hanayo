@@ -1402,11 +1402,38 @@ body::-webkit-scrollbar-thumb {
   }
 }
 
+/* Languages whose letters are taller than Latin ones, such as Japanese, Thai and Vietnamese */
+.tall-letters .ui.list > li,
+.tall-letters .ui.checkbox label,
+.tall-letters font {
+  line-height: 1.35;
+}
+
+/* Between phrases and not inside of them */
+html:lang(ja) {
+  word-break: auto-phrase;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
+/* Rubik has most Vietnamese letters, but not all, so words would have letters of two fonts */
+html:lang(vi) {
+  --font: var(--letters), "Rubik", sans-serif;
+}
+
+html:not([lang="en"]) :is(h1, h2, h3, .page-tagline) {
+  text-wrap: balance;
+}
+
+.footer a {
+  white-space: nowrap;
+}
+
 /* Some languages have headings with words that are longer than a phone's screen */
 @media only screen and (max-width: 500px) {
   html:not([lang="en"]) :is(h1, h2, h3) {
     hyphens: auto;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
   }
 }
 

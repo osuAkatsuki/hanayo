@@ -140,7 +140,7 @@ MinPrivileges=2
               </div>
             {{ end }}
             <h3 class="ui header">{{ .T "Playstyle" }}</h3>
-            <div class="ui three column grid" id="checkbox-grid">
+            <div class="ui three column doubling grid" id="checkbox-grid">
               {{ $ := . }}
               {{ range $k, $v := .Playstyles }}
                 <div class="column">

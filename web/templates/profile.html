@@ -355,7 +355,7 @@
                           <tr>
                             <td><b>{{ $global.T "Playtime" }}</b></td>
                             <td class="right aligned">
-                              {{ playtimeConv .playtime }}
+                              {{ $global.Playtime .playtime }}
                             </td>
                           </tr>
                           <tr>
@@ -453,7 +453,7 @@
 
             <div class="ui raised segment sui">
               <div class="header-top">
-                <h2 class="ui header">me!</h2>
+                <h2 class="ui header">{{ $global.T "me!" }}</h2>
               </div>
               <div id="userpage-content" style="display: none;"></div>
             </div>

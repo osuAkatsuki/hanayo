@@ -1,6 +1,5 @@
 {
   "scripts": {
-    "#{{- rank }} on {{- date }}": "#{{- rank }} vào {{- date }}",
     "(full combo)": "(full combo)",
     "<b>Blue Team</b> wins by {{ difference }}": "<b>Đội xanh</b> thắng với cách biệt {{ difference }}",
     "<b>Red Team</b> wins by {{ difference }}": "<b>Đội đỏ</b> thắng với cách biệt {{ difference }}",
@@ -135,6 +134,7 @@
     " Username": " Tên người dùng",
     "#1 Count": "Số lượng hạng #1",
     "#1 Rankings": "Xếp hạng #1",
+    "%dd %dh %dm": "%dn %dg %dp",
     "%s claimed #1 on %s": "%s giành #1 trên %s",
     "%s drain": "%s giảm máu",
     "%s online": "%s trực tuyến",
@@ -618,6 +618,7 @@
     "eg. Aika": "vd: Aika",
     "eg. aika@akatsuki.gg": "vd: aika@akatsuki.gg",
     "hours played": "giờ chơi",
+    "me!": "me!",
     "oppai is licensed under GPL v3. Our implementation can be found <a href='https://github.com/osuAkatsuki/lets/src/master/pp/rippoppai.py'>here</a>.": "oppai được cấp phép theo GPL v3. Bạn có thể xem bản triển khai của chúng mình <a href='https://github.com/osuAkatsuki/lets/src/master/pp/rippoppai.py'>tại đây</a>.",
     "osu!": "osu!",
     "osu! ID %s": "ID osu! %s",

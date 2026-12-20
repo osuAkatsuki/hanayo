@@ -173,6 +173,17 @@
   margin-top: 0.25rem;
 }
 
+.tall-letters .stat-item .stat-label {
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.tall-letters .activity-meta,
+.tall-letters .activity-accuracy {
+  font-size: 12px;
+}
+
 /* Main Content */
 .homepage-main {
   max-width: 1100px;
@@ -523,8 +534,9 @@
   }
 
   .hero-buttons {
-    width: 100%;
-    max-width: 220px;
+    width: max-content;
+    min-width: min(220px, 100%);
+    max-width: 100%;
   }
 
   .btn-primary,

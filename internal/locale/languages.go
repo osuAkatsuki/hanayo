@@ -10,6 +10,9 @@ type Language struct {
 	Name string
 	// Country is the one whose flag stands for it.
 	Country string
+	// Font is a Google font for languages with letters that Rubik, the website's font, doesn't have.
+	// Their letters are taller too, so pages give them more room.
+	Font string
 }
 
 // Default is the language that all texts are written in.
@@ -18,29 +21,29 @@ const Default = "en"
 // Languages are those that the website can be shown in, in the order in which people choose from them:
 // by how many active players come from countries that speak them. The default comes first.
 var Languages = []Language{
-	{Default, "English", "gb"},
-	{"ru", "Русский", "ru"},
-	{"pl", "Polski", "pl"},
-	{"de", "Deutsch", "de"},
-	{"es", "Español", "es"},
-	{"pt", "Português (Brasil)", "br"},
-	{"fr", "Français", "fr"},
-	{"vi", "Tiếng Việt", "vn"},
-	{"ja", "日本語", "jp"},
-	{"uk", "Українська", "ua"},
-	{"id", "Bahasa Indonesia", "id"},
-	{"zh-TW", "繁體中文", "tw"},
-	{"zh", "简体中文", "cn"},
-	{"nl", "Nederlands", "nl"},
-	{"ms", "Bahasa Melayu", "my"},
-	{"th", "ไทย", "th"},
-	{"tr", "Türkçe", "tr"},
-	{"fi", "Suomi", "fi"},
-	{"it", "Italiano", "it"},
-	{"hu", "Magyar", "hu"},
-	{"ro", "Română", "ro"},
-	{"ko", "한국어", "kr"},
-	{"sv", "Svenska", "se"},
+	{Default, "English", "gb", ""},
+	{"ru", "Русский", "ru", ""},
+	{"pl", "Polski", "pl", ""},
+	{"de", "Deutsch", "de", ""},
+	{"es", "Español", "es", ""},
+	{"pt", "Português (Brasil)", "br", ""},
+	{"fr", "Français", "fr", ""},
+	{"vi", "Tiếng Việt", "vn", "Be Vietnam Pro"},
+	{"ja", "日本語", "jp", "Noto Sans JP"},
+	{"uk", "Українська", "ua", ""},
+	{"id", "Bahasa Indonesia", "id", ""},
+	{"zh-TW", "繁體中文", "tw", "Noto Sans TC"},
+	{"zh", "简体中文", "cn", "Noto Sans SC"},
+	{"nl", "Nederlands", "nl", ""},
+	{"ms", "Bahasa Melayu", "my", ""},
+	{"th", "ไทย", "th", "Noto Sans Thai"},
+	{"tr", "Türkçe", "tr", ""},
+	{"fi", "Suomi", "fi", ""},
+	{"it", "Italiano", "it", ""},
+	{"hu", "Magyar", "hu", ""},
+	{"ro", "Română", "ro", ""},
+	{"ko", "한국어", "kr", "Noto Sans KR"},
+	{"sv", "Svenska", "se", ""},
 }
 
 // ByCode returns the language with code, or the default one.

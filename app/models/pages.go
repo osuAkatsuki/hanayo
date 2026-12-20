@@ -116,6 +116,12 @@ func (b *BaseTemplateData) Playstyles() []string {
 	}
 }
 
+// Playtime returns how long somebody has played, in the page's language.
+func (b *BaseTemplateData) Playtime(seconds float64) string {
+	minutes := int(seconds) / 60
+	return b.T("%dd %dh %dm", minutes/60/24, minutes/60%24, minutes%60)
+}
+
 // ScriptTranslations returns the texts of the JavaScript in the page's language.
 func (b *BaseTemplateData) ScriptTranslations() map[string]string {
 	return locale.Scripts(b.Context.Language)

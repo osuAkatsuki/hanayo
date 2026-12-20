@@ -190,6 +190,7 @@ What some texts mean:
 - "Mutual": two players are each other's friends. "Unmutual": a button to stop being friends with someone who is your friend too.
 - "Closed", "Open" and "Invite Only": whether players can join a clan. "Kick": a button that removes a member.
 - "Get": a link that downloads a replay. "Achieved": when a score was set. "Points": the score. "Ranked?": whether it counts for the player's ranking.
+- "me!": the heading of what players write about themselves on their profile. "%dd %dh %dm": days, hours and minutes, as short as possible.
 - "silenced": can't chat for a while. "restricted": hidden from others. "locked" and "banned": can't log in.
 - Texts that start with a space or a dash follow a link.
 - Medals are the achievements of osu!. Their names and descriptions are often jokes, so translate them freely and keep them short and fun. Keep the names of songs and artists.

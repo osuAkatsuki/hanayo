@@ -1,6 +1,5 @@
 {
   "scripts": {
-    "#{{- rank }} on {{- date }}": "#{{- rank }} em {{- date }}",
     "(full combo)": "(full combo)",
     "<b>Blue Team</b> wins by {{ difference }}": "<b>Equipe azul</b> vence por {{ difference }}",
     "<b>Red Team</b> wins by {{ difference }}": "<b>Equipe vermelha</b> vence por {{ difference }}",
@@ -135,6 +134,7 @@
     " Username": " Nome de usuário",
     "#1 Count": "Quantidade de #1",
     "#1 Rankings": "Ranking de #1",
+    "%dd %dh %dm": "%dd %dh %dm",
     "%s claimed #1 on %s": "%s pegou #1 em %s",
     "%s drain": "%s de dreno",
     "%s online": "%s online",
@@ -618,6 +618,7 @@
     "eg. Aika": "ex.: Aika",
     "eg. aika@akatsuki.gg": "ex.: aika@akatsuki.gg",
     "hours played": "horas jogadas",
+    "me!": "eu!",
     "oppai is licensed under GPL v3. Our implementation can be found <a href='https://github.com/osuAkatsuki/lets/src/master/pp/rippoppai.py'>here</a>.": "O oppai é licenciado sob a GPL v3. Nossa implementação está <a href='https://github.com/osuAkatsuki/lets/src/master/pp/rippoppai.py'>aqui</a>.",
     "osu!": "osu!",
     "osu! ID %s": "ID do osu!: %s",

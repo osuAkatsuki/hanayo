@@ -1,6 +1,5 @@
 {
   "scripts": {
-    "#{{- rank }} on {{- date }}": "#{{- rank }} pada {{- date }}",
     "(full combo)": "(kombo penuh)",
     "<b>Blue Team</b> wins by {{ difference }}": "<b>Pasukan Biru</b> menang dengan beza {{ difference }}",
     "<b>Red Team</b> wins by {{ difference }}": "<b>Pasukan Merah</b> menang dengan beza {{ difference }}",
@@ -135,6 +134,7 @@
     " Username": " Nama pengguna",
     "#1 Count": "Jumlah #1",
     "#1 Rankings": "Kedudukan #1",
+    "%dd %dh %dm": "%dh %dj %dm",
     "%s claimed #1 on %s": "%s merebut #1 di %s",
     "%s drain": "%s tanpa rehat",
     "%s online": "%s dalam talian",
@@ -618,6 +618,7 @@
     "eg. Aika": "cth. Aika",
     "eg. aika@akatsuki.gg": "cth. aika@akatsuki.gg",
     "hours played": "jam bermain",
+    "me!": "saya!",
     "oppai is licensed under GPL v3. Our implementation can be found <a href='https://github.com/osuAkatsuki/lets/src/master/pp/rippoppai.py'>here</a>.": "oppai dilesenkan di bawah GPL v3. Implementasi kami boleh didapati <a href='https://github.com/osuAkatsuki/lets/src/master/pp/rippoppai.py'>di sini</a>.",
     "osu!": "osu!",
     "osu! ID %s": "ID osu! %s",
