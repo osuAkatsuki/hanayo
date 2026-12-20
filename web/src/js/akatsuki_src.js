@@ -1139,11 +1139,11 @@ function showModal($modal) {
     .modal({
       autofocus: false,
       onShow: () => $page.prop("inert", true),
-      onVisible: () => $modal.trigger("focus"),
       onHide: () => $page.prop("inert", false),
       onHidden: () => before && before.focus(),
     })
-    .modal("show");
+    // Not onVisible: Semantic takes the focus away right after that.
+    .modal("show", () => $modal.trigger("focus"));
 }
 
 $(document).on("click", ".modal-close", function () {
