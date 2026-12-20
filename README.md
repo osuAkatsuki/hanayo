@@ -40,9 +40,11 @@ Then run this. It has Claude translate what's new and removes what nothing uses 
 go run ./scripts/translations
 ```
 
-The translations are in [internal/locale/translations](internal/locale/translations). Correct them there by hand: the script doesn't touch texts that already have a translation. To have one translated again, delete it there first.
+The translations are in [internal/locale/translations](internal/locale/translations). Correct them there by hand: the script doesn't touch texts that already have a translation, and when an English text changes, Claude gets the old translation to work from. To have one translated again, delete it there first.
 
 To add a language, add it to `locale.Languages`, put its `jquery.timeago.*.js` into `web/static/timeago-locale`, and run the script.
+
+The documents at `/doc` are in [website-docs](https://github.com/osuAkatsuki/website-docs), which has a script of its own.
 
 `go test ./...` fails if a marked text has no translation, or if the HTML of a template has a text that isn't marked. It doesn't notice unmarked texts in Go and JavaScript.
 

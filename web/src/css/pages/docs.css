@@ -80,6 +80,13 @@ a.info-card:hover .docs-arrow {
   border-color: rgba(250, 204, 21, 0.4);
 }
 
+.docs-translated {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
 .docs-text {
   padding: 2rem 2.5rem;
   font-size: 15px;

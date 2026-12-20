@@ -30,6 +30,11 @@
           </div>
         {{ end }}
         <div class="info-card docs-text">{{ blackfriday .Doc.Data }}</div>
+        {{ if and .Doc.IsUpdated (ne .Doc.Language "en") }}
+          <p class="docs-translated">
+            {{ .T "This is a translation. If something differs, the <a href='?lang=en'>English version</a> counts." | html }}
+          </p>
+        {{ end }}
       </div>
     {{ end }}
   </div>
