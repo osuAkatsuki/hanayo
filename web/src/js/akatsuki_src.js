@@ -712,10 +712,7 @@ $(document).ready(function () {
   $.timeago.settings.allowFuture = true;
   $("time.timeago").timeago();
 
-  $("#language-selector select").on("change", function () {
-    document.cookie = "language=" + this.value + ";path=/;max-age=31536000";
-    window.location.reload();
-  });
+  setUpLanguageList($("#language-selector select"));
 
   // Mobile navbar dropdowns
   $("[data-menu]").on("click", function () {
@@ -795,6 +792,38 @@ function setUpMenus($menus) {
   $(document).on("click", function (e) {
     $menus.not($(e.target).closest($menus)).each(function () { close($(this)); });
   });
+}
+
+// Typing in the closed list changes it with every letter and arrow key, so "sv" for Svenska would stop at
+// Suomi. After such a key, the page waits for Enter, or until the focus moves on.
+function setUpLanguageList($list) {
+  var typing = false;
+
+  function show() {
+    var $chosen = $list.find(":selected");
+    $list.siblings("span").text($chosen.text());
+    $list.siblings("img").attr("src", "/static/images/flags/" + $chosen.data("flag") + ".svg");
+  }
+  function use() {
+    if ($list.val() == hanayoConf.language) return;
+    document.cookie = "language=" + $list.val() + ";path=/;max-age=31536000";
+    window.location.reload();
+  }
+
+  $list.on("pointerdown", () => { typing = false; });
+  $list.on("keydown", function (e) {
+    typing = e.key != "Enter";
+    if (e.key == "Enter") use();
+    if (e.key == "Escape") {
+      $list.val(hanayoConf.language);
+      show();
+    }
+  });
+  $list.on("change", function () {
+    show();
+    if (!typing) use();
+  });
+  $list.on("blur", use);
 }
 
 $(document).on("click", ".message-close", function () {

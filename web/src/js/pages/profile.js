@@ -1097,6 +1097,7 @@ function pinSuccess(data) {
   }
 
   do_pin(table, score, favouriteMode);
+  $(".new.map-single").click(viewScoreInfo).removeClass("new");
   $(".new.timeago").timeago().removeClass("new");
   $(".new.downloadstar")
     .on("click", function (e) {

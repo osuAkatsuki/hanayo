@@ -36,6 +36,7 @@
         console.log(data);
         var tb = $(".ui.table tbody");
         tb.find("tr").remove();
+        $("table.sortable th").removeClass("ascending descending").removeAttr("aria-sort");
         if (data.scores == null) {
           data.scores = [];
         }

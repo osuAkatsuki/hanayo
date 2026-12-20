@@ -164,6 +164,17 @@ i.icon {
   }
 }
 
+/* Easy to hit with a thumb, up to the edge of the screen */
+#mobile-menu-toggle {
+  position: relative;
+}
+
+#mobile-menu-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -4px -13px;
+}
+
 a.navbar-logo {
   display: flex;
   align-items: center;

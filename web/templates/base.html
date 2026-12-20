@@ -179,11 +179,11 @@
               class="new-flag fixed--flag--margin"
               alt=""
               src="/static/images/flags/{{ countryCodepoints $language.Country }}.svg" />
-            {{ $language.Name }}
+            <span>{{ $language.Name }}</span>
             <i class="fa-solid fa-caret-down"></i>
             <select aria-label="{{ .T "Language" }}">
               {{ range languages }}
-                <option value="{{ .Code }}" lang="{{ .Code }}" {{ if eq .Code $language.Code }}selected{{ end }}>{{ .Name }}</option>
+                <option value="{{ .Code }}" lang="{{ .Code }}" data-flag="{{ countryCodepoints .Country }}" {{ if eq .Code $language.Code }}selected{{ end }}>{{ .Name }}</option>
               {{ end }}
             </select>
           </div>
