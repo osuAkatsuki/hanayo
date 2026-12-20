@@ -16,6 +16,8 @@
     "Combo": "Kombo",
     "Country Rank": "Kedudukan Negara",
     "Difficulty": "Kesukaran",
+    "Do you want to kick {{- name }} from your clan?": "Mahu singkirkan {{- name }} daripada klan anda?",
+    "Do you want to make {{- name }} the owner of your clan? Only they can undo this.": "Mahu jadikan {{- name }} pemilik klan anda? Hanya dia yang boleh membatalkannya nanti.",
     "Download Replay": "Muat Turun Ulang Tayang",
     "Droplet misses": "Droplet terlepas",
     "Droplets": "Droplet",

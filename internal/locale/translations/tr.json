@@ -16,6 +16,8 @@
     "Combo": "Kombo",
     "Country Rank": "Ülke Sıralaması",
     "Difficulty": "Zorluk",
+    "Do you want to kick {{- name }} from your clan?": "{{- name }} adlı oyuncuyu klanından atmak istiyor musun?",
+    "Do you want to make {{- name }} the owner of your clan? Only they can undo this.": "Klanının sahipliğini {{- name }} adlı oyuncuya devretmek istiyor musun? Bunu yalnızca o geri alabilir.",
     "Download Replay": "Tekrarı İndir",
     "Droplet misses": "Droplet ıskası",
     "Droplets": "Droplet",

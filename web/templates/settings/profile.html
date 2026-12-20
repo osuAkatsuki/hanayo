@@ -47,7 +47,6 @@ MinPrivileges=2
                   name="leaderboard_size"
                   id="lbSizeInput"
                   value="{{ $d.leaderboard_size }}"
-                  oninput="validateLeaderboardSizeInput()"
                   placeholder="1-1000" />
               </div>
             {{ end }}
@@ -181,31 +180,4 @@ MinPrivileges=2
       </div>
     </div>
   </div>
-  {{ if has .Context.User.Privileges 8388608 }}
-    <script>
-      function checkInputFromAPI() {
-        const leaderboardInputEl = document.getElementById("lbSizeInput");
-        if (isNaN(leaderboardInputEl.valueAsNumber)) {
-          leaderboardInputEl.value = "{{ .Conf.APP_DEFAULT_LEADERBOARD_SIZE_SETTING }}";
-        }
-      }
-
-      function validateLeaderboardSizeInput() {
-        const leaderboardInputEl = document.getElementById("lbSizeInput");
-        if (isNaN(leaderboardInputEl.valueAsNumber)) {
-          leaderboardInputEl.value = "";
-        }
-
-        if (leaderboardInputEl.valueAsNumber > 1000) {
-          leaderboardInputEl.value = "1000";
-        }
-
-        if (leaderboardInputEl.valueAsNumber < 1) {
-          leaderboardInputEl.value = "1";
-        }
-      }
-
-      document.addEventListener("DOMContentLoaded", checkInputFromAPI);
-    </script>
-  {{ end }}
 {{ end }}

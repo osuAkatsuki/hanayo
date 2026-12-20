@@ -387,6 +387,13 @@ var singlePageSnippets = {
   },
 
   "/settings": function () {
+    $("#lbSizeInput").on("input", function () {
+      if (isNaN(this.valueAsNumber)) this.value = "";
+      else if (this.valueAsNumber > 1000) this.value = "1000";
+      else if (this.valueAsNumber < 1) this.value = "1";
+    }).each(function () {
+      if (isNaN(this.valueAsNumber)) this.value = hanayoConf.defaultLeaderboardSize;
+    });
     $("input[name='custom_badge.icon']").on("input", function () {
       $("#badge-icon").attr(
         "class",
@@ -524,6 +531,25 @@ var singlePageSnippets = {
   },
 
   "/settings/clansettings": function () {
+    function memberName(button) {
+      return $(button).closest(".content").find("a.header").text().trim();
+    }
+    function reload() {
+      window.location.reload();
+    }
+
+    $("button[name='transfer-ownership']").click(function (e) {
+      e.preventDefault();
+      var question = T("Do you want to make {{- name }} the owner of your clan? Only they can undo this.", { name: memberName(this) });
+      if (!confirm(question)) return;
+      api("clans/transfer-ownership", { new_owner_user_id: parseInt($(this).val()) }, reload, true);
+    });
+    $("button[name='kick-member']").click(function (e) {
+      e.preventDefault();
+      if (!confirm(T("Do you want to kick {{- name }} from your clan?", { name: memberName(this) }))) return;
+      api("clans/kick", { user: parseInt($(this).val()) }, reload, true);
+    });
+
     $("#ginvite").click(function (e) {
       e.preventDefault();
       api(

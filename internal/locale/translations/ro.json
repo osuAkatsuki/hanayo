@@ -16,6 +16,8 @@
     "Combo": "Combo",
     "Country Rank": "Loc pe țară",
     "Difficulty": "Dificultate",
+    "Do you want to kick {{- name }} from your clan?": "Vrei să dai afară din clan pe {{- name }}?",
+    "Do you want to make {{- name }} the owner of your clan? Only they can undo this.": "Vrei ca {{- name }} să devină proprietarul clanului tău? Doar noul proprietar poate anula asta.",
     "Download Replay": "Descarcă reluarea",
     "Droplet misses": "Droplet-uri ratate",
     "Droplets": "Droplet-uri",

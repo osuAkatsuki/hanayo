@@ -16,6 +16,8 @@
     "Combo": "Kombo",
     "Country Rank": "Sijoitus maassa",
     "Difficulty": "Vaikeustaso",
+    "Do you want to kick {{- name }} from your clan?": "Haluatko, että {{- name }} potkitaan pois klaanistasi?",
+    "Do you want to make {{- name }} the owner of your clan? Only they can undo this.": "Haluatko, että {{- name }} on klaanisi uusi omistaja? Vain hän voi perua tämän.",
     "Download Replay": "Lataa uusinta",
     "Droplet misses": "Droplet-hudit",
     "Droplets": "Dropletit",

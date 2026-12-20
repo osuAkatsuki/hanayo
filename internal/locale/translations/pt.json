@@ -16,6 +16,8 @@
     "Combo": "Combo",
     "Country Rank": "Posição no país",
     "Difficulty": "Dificuldade",
+    "Do you want to kick {{- name }} from your clan?": "Quer expulsar {{- name }} do seu clã?",
+    "Do you want to make {{- name }} the owner of your clan? Only they can undo this.": "Quer passar a posse do seu clã para {{- name }}? Só essa pessoa vai poder desfazer isso.",
     "Download Replay": "Baixar replay",
     "Droplet misses": "Erros de gotículas",
     "Droplets": "Gotículas",

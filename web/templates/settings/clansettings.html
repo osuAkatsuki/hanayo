@@ -168,37 +168,6 @@ Include=menu.html
                   {{ end }}
                 {{ end }}
               {{ end }}
-              <script>
-                // jQuery isn't there yet when the browser reads this
-                document.addEventListener("DOMContentLoaded", function () {
-                  $("button[name = 'transfer-ownership']").on(
-                    "click",
-                    function (e) {
-                      e.preventDefault();
-                      api(
-                        "clans/transfer-ownership",
-                        { new_owner_user_id: parseInt($(this).val()) },
-                        function (t) {
-                          window.location.reload();
-                        },
-                        !0,
-                      );
-                    },
-                  );
-
-                  $("button[name = 'kick-member']").on("click", function (e) {
-                    e.preventDefault();
-                    api(
-                      "clans/kick",
-                      { user: parseInt($(this).val()) },
-                      function (t) {
-                        window.location.reload();
-                      },
-                      !0,
-                    );
-                  });
-                });
-              </script>
             </center>
           {{ else }}
             <font size="3">

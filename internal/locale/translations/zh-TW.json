@@ -16,6 +16,8 @@
     "Combo": "連擊",
     "Country Rank": "國內排名",
     "Difficulty": "難度",
+    "Do you want to kick {{- name }} from your clan?": "要把 {{- name }} 踢出你的戰隊嗎?",
+    "Do you want to make {{- name }} the owner of your clan? Only they can undo this.": "要把戰隊隊長轉讓給 {{- name }} 嗎?只有對方才能復原這項操作。",
     "Download Replay": "下載重播",
     "Droplet misses": "Droplet Miss",
     "Droplets": "Droplet",

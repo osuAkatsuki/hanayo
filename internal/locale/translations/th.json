@@ -16,6 +16,8 @@
     "Combo": "คอมโบ",
     "Country Rank": "อันดับประเทศ",
     "Difficulty": "ความยาก",
+    "Do you want to kick {{- name }} from your clan?": "อยากเตะ {{- name }} ออกจากแคลนของคุณไหม?",
+    "Do you want to make {{- name }} the owner of your clan? Only they can undo this.": "อยากให้ {{- name }} เป็นเจ้าของแคลนของคุณไหม? ถ้าโอนแล้ว มีแค่เขาเท่านั้นที่โอนคืนให้คุณได้",
     "Download Replay": "ดาวน์โหลดรีเพลย์",
     "Droplet misses": "Droplet ที่พลาด",
     "Droplets": "Droplet",

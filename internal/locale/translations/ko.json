@@ -16,6 +16,8 @@
     "Combo": "콤보",
     "Country Rank": "국가 순위",
     "Difficulty": "난이도",
+    "Do you want to kick {{- name }} from your clan?": "{{- name }}님을 클랜에서 추방할까요?",
+    "Do you want to make {{- name }} the owner of your clan? Only they can undo this.": "{{- name }}님에게 클랜장을 넘길까요? 넘기고 나면 새 클랜장만 되돌릴 수 있어요.",
     "Download Replay": "리플레이 다운로드",
     "Droplet misses": "드롭렛 미스",
     "Droplets": "드롭렛",

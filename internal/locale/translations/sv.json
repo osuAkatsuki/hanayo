@@ -16,6 +16,8 @@
     "Combo": "Kombo",
     "Country Rank": "Nationell rankning",
     "Difficulty": "Svårighetsgrad",
+    "Do you want to kick {{- name }} from your clan?": "Vill du kicka {{- name }} från din klan?",
+    "Do you want to make {{- name }} the owner of your clan? Only they can undo this.": "Vill du göra {{- name }} till ägare av din klan? Det är bara den nya ägaren som kan ångra det här.",
     "Download Replay": "Ladda ner repris",
     "Droplet misses": "Missade droplets",
     "Droplets": "Droplets",

@@ -16,6 +16,8 @@
     "Combo": "Комбо",
     "Country Rank": "Место в стране",
     "Difficulty": "Сложность",
+    "Do you want to kick {{- name }} from your clan?": "Кикнуть {{- name }} из клана?",
+    "Do you want to make {{- name }} the owner of your clan? Only they can undo this.": "Передать клан игроку {{- name }}? Отменить это сможет только новый владелец.",
     "Download Replay": "Скачать запись",
     "Droplet misses": "Промахи по дроплетам",
     "Droplets": "Дроплеты",

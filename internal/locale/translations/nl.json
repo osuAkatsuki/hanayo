@@ -16,6 +16,8 @@
     "Combo": "Combo",
     "Country Rank": "Landelijke rang",
     "Difficulty": "Moeilijkheid",
+    "Do you want to kick {{- name }} from your clan?": "Wil je {{- name }} uit je clan kicken?",
+    "Do you want to make {{- name }} the owner of your clan? Only they can undo this.": "Wil je {{- name }} de eigenaar van je clan maken? Alleen diegene kan dit ongedaan maken.",
     "Download Replay": "Replay downloaden",
     "Droplet misses": "Gemiste droplets",
     "Droplets": "Droplets",
