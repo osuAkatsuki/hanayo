@@ -41,6 +41,7 @@
   box-shadow: var(--shadow-offset);
 }
 
+.info-card h2,
 .info-card h3 {
   margin: 0 0 0.5rem;
   font-size: 1rem;

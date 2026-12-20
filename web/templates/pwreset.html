@@ -6,6 +6,7 @@ AdditionalJS=https://www.google.com/recaptcha/api.js
 */}}
 {{/* prettier-ignore-end */}}
 {{ define "tpl" }}
+  <h1 class="sr-only">{{ .T "Reset password" }}</h1>
   <div class="ui tiny container">
     {{ if .Context.User.ID }}
       <div class="ui segment">
@@ -26,11 +27,11 @@ AdditionalJS=https://www.google.com/recaptcha/api.js
               action="/pwreset">
               {{ ieForm .Gin }}
               <div class="field">
-                <label>{{ .T "Username or Email Address" }}</label>
-                <input
-                  tabindex="1"
+                <label for="field-username">{{ .T "Username or Email Address" }}</label>
+                <input id="field-username"
                   type="text"
                   name="username"
+                  autocomplete="username"
                   placeholder="{{ .T "e.g. Aika" }}"
                   value="{{ .FormData.username }}"
                   required />
@@ -44,7 +45,6 @@ AdditionalJS=https://www.google.com/recaptcha/api.js
           </div>
           <div class="ui right aligned segment">
             <button
-              tabindex="2"
               class="ui primary button"
               type="submit"
               form="pw-reset-form">

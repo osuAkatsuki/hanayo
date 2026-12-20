@@ -14,14 +14,12 @@ NoCompile=true
             class="user-avatar"
             src="{{ config "PUBLIC_AVATARS_SERVICE_BASE_URL" }}/{{ .id }}"
             alt="" />
-          <h1 class="header">
+          <h2 class="header">
             {{ if .country }}
-              <img
-                class="new-flag fixed--flag--cards"
-                src="/static/images/flags/{{ countryCodepoints .country }}.svg" />
+              {{ $page.Flag .country "fixed--flag--cards" }}
             {{ end }}
             {{ .username }}
-          </h1>
+          </h2>
         </div>
         {{ if .registered_on }}
           <div class="sub-header" title="{{ $page.T "Registered" }}">

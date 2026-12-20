@@ -1,4 +1,7 @@
 {{ define "tpl" }}
+  {{ if not .Found }}
+    <h1 class="sr-only">{{ .TitleBar }}</h1>
+  {{ end }}
   <link rel="stylesheet" href="{{ asset "/static/css/pages/leaderboard.min.css" }}" />
   <div class="ui container">
     {{ $ := . }}
@@ -14,14 +17,15 @@
 
       <div class="ui floating icon labeled dropdown button" id="diff-menu">
         <i class="fa-solid fa-caret-down icon"></i>
-        <span class="text">
+        <button type="button" class="plain text" aria-expanded="false">
           <img
             src="/static/images/modes/{{ .Beatmap.Mode }}.png"
-            class="modes-icons" />
+            class="modes-icons"
+            alt="{{ index modes .Beatmap.Mode }}" />
           {{ .Beatmap.DiffName }} (
           <i class="fa-solid fa-star" style="margin-right: 0"></i>
           {{ printf "%.2f" .Beatmap.DifficultyRating }})
-        </span>
+        </button>
         <div class="menu">
           {{ range .Beatmapset.ChildrenBeatmaps }}
             <a
@@ -30,7 +34,8 @@
               data-bid="{{ .ID }}">
               <img
                 src="/static/images/modes/{{ .Mode }}.png"
-                class="modes-icons" />
+                class="modes-icons"
+                alt="{{ index modes .Mode }}" />
               {{ .DiffName }} (
               <i class="fa-solid fa-star icon" style="margin-right: 0"></i>
               {{ printf "%.2f" .DifficultyRating }})
@@ -114,12 +119,13 @@
                       {{ $.T "Download (no video)" }}
                     </a>
                   {{ end }}
-                  <a
+                  <button
+                    type="button"
                     class="ui purple labeled icon button"
                     id="preview-btn">
                     <i class="fa-solid fa-play icon" id="preview-icon"></i>
                     <span id="preview-text">{{ $.T "Preview Audio" }}</span>
-                  </a>
+                  </button>
                 </div>
               </div>
             </div>
@@ -170,7 +176,7 @@
           <thead>
             <tr>
               <th class="t-heading center aligned">{{ .T "Rank" }}</th>
-              <th class="t-heading center aligned width-30 disabled"></th>
+              <th class="t-heading center aligned width-30 disabled"><span class="sr-only">{{ .T "Player" }}</span></th>
               <th class="t-heading center aligned">{{ .T "Grade" }}</th>
               <th class="t-heading center aligned">{{ .T "Score" }}</th>
               <th class="t-heading center aligned">{{ .T "Accuracy" }}</th>

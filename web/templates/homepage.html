@@ -6,7 +6,7 @@
   {{/* Hero Section */}}
   <div class="hero-section">
     <div class="hero-content">
-      <img src="/static/images/logos/wordmark.svg" alt="Akatsuki" class="hero-wordmark">
+      <h1 class="hero-title"><img src="/static/images/logos/wordmark.svg" alt="Akatsuki" class="hero-wordmark"></h1>
       <div class="hero-online">
         {{ with bget "onlineUsers" }}
           {{ with .result }}
@@ -71,14 +71,14 @@
   <div class="homepage-main">
     {{/* Mode Selectors - matching leaderboard layout */}}
     <div class="mode-selector-bar">
-      <div class="mode-selector" id="rx-selector">
+      <div class="mode-selector" id="rx-selector" role="group" aria-label="{{ .T "Mods" }}">
         {{ range $k, $v := cmodes }}
-          <button class="mode-btn{{ if eq $k 0 }} active{{ end }}" data-rx="{{ $k }}">{{ $v }}</button>
+          <button class="mode-btn{{ if eq $k 0 }} active{{ end }}" aria-pressed="{{ eq $k 0 }}" data-rx="{{ $k }}">{{ $v }}</button>
         {{ end }}
       </div>
-      <div class="mode-selector" id="mode-selector">
+      <div class="mode-selector" id="mode-selector" role="group" aria-label="{{ .T "Mode" }}">
         {{ range $k, $v := modes }}
-          <button class="mode-btn{{ if eq $k 0 }} active{{ end }}" data-mode="{{ $k }}">{{ $v }}</button>
+          <button class="mode-btn{{ if eq $k 0 }} active{{ end }}" aria-pressed="{{ eq $k 0 }}" data-mode="{{ $k }}">{{ $v }}</button>
         {{ end }}
       </div>
     </div>
@@ -88,8 +88,8 @@
       <div class="activity-column">
         <div class="activity-card">
           <div class="activity-tabs">
-            <button class="activity-tab active" data-tab="first-places">{{ .T "First Places" }}</button>
-            <button class="activity-tab" data-tab="high-pp">{{ .T "High PP" }}</button>
+            <button class="activity-tab active" aria-pressed="true" data-tab="first-places">{{ .T "First Places" }}</button>
+            <button class="activity-tab" aria-pressed="false" data-tab="high-pp">{{ .T "High PP" }}</button>
           </div>
 
           <div class="activity-content active" id="first-places">
@@ -151,7 +151,7 @@
       {{/* Right Column: Trending Maps */}}
       <div class="trending-column">
         <div class="trending-card">
-          <h3 class="trending-title">{{ .T "Trending This Week" }}</h3>
+          <h2 class="trending-title">{{ .T "Trending This Week" }}</h2>
           <div class="trending-grid">
             {{ range redigetJSON "akatsuki:trending_beatmaps" }}
               <a href="/b/{{ ftoi .beatmap_id }}" class="trending-map">

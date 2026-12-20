@@ -182,17 +182,6 @@ var FuncMap = template.FuncMap{
 		return i1
 	},
 	"countryCodepoints": geoloc.CountryToCodepoints,
-	"country": func(s string, name bool) template.HTML {
-		var c string
-		if name {
-			c = geoloc.CountryReadable(s)
-			if c == "" {
-				return ""
-			}
-		}
-		codepoints := geoloc.CountryToCodepoints(s)
-		return template.HTML(fmt.Sprintf(`<img src="/static/images/flags/%s.svg" class="new-flag"></img>%s`, codepoints, c))
-	},
 	// humanize pretty-prints a float, e.g.
 	//     humanize(1000) == "1,000"
 	"humanize": func(f float64) string {

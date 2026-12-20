@@ -8,18 +8,18 @@
           </div>
         </div>
         <div class="ui segment">
-          <h3 class="ui header no top margin">
+          <h2 class="ui medium header no top margin">
             <i class="users icon"></i>
             <div class="content">
               {{ $.T "Total accounts merged: %s" (rediget "merge:accounts") | html }}
             </div>
-          </h3>
-          <h3 class="ui header no top margin">
+          </h2>
+          <h2 class="ui medium header no top margin">
             <i class="star icon"></i>
             <div class="content">
               {{ $.T "Total scores merged: %s" (rediget "merge:scores") | html }}
             </div>
-          </h3>
+          </h2>
         </div>
       </div>
     </div>
@@ -28,9 +28,8 @@
         <div class="ui segment">
           <form id="merge-form" class="ui form" method="post" action="/merge">
             <div class="field">
-              <label>{{ .T "Iteki Username" }}</label>
-              <input
-                tabindex="1"
+              <label for="field-username">{{ .T "Iteki Username" }}</label>
+              <input id="field-username"
                 type="text"
                 name="username"
                 placeholder="{{ .T "Username" }}"
@@ -38,9 +37,8 @@
                 required />
             </div>
             <div class="field">
-              <label>{{ .T "Iteki Password" }}</label>
-              <input
-                tabindex="2"
+              <label for="field-password">{{ .T "Iteki Password" }}</label>
+              <input id="field-password"
                 type="password"
                 name="password"
                 placeholder="{{ .T "Password" }}"
@@ -52,7 +50,6 @@
         </div>
         <div class="ui right aligned segment">
           <button
-            tabindex="3"
             class="ui primary button"
             type="submit"
             form="merge-form">

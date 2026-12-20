@@ -154,10 +154,6 @@ a.info-card:hover .docs-arrow {
 .docs-text a,
 .docs-notice a {
   color: var(--color-blue);
-}
-
-.docs-text a:hover,
-.docs-notice a:hover {
   text-decoration: underline;
 }
 

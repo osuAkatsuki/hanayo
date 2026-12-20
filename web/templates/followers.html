@@ -13,16 +13,12 @@ BannerType=1
     <div class="ui segments">
       <div class="ui segment">
         <div class="ui small buttons">
-          <a href="/friends">
-            <button class="ui button">
+          <a href="/friends" class="ui button">
               {{ .T "Friends" }}
-            </button>
-          </a>
-          <a href="/followers">
-            <button class="ui button active">
+            </a>
+          <a href="/followers" class="ui button active" aria-current="page">
               {{ .T "Followers" }}
-            </button>
-          </a>
+            </a>
         </div>
         <br><br>
         {{ .T "On this page you can see all of your followers, and mutual them as you see fit." }}
@@ -45,33 +41,32 @@ BannerType=1
                         style="opacity: 0.5"
                       {{ end }} />
                     <a href="/u/{{ .id }}">
-                      <h1
+                      <h2
                         class="header"
                         {{ if not (has .privileges 1) }}
                           style="opacity: 0.5"
                         {{ end }}>
                         {{ if .country }}
-                          <img
-                            class="new-flag fixed--flag--cards"
-                            src="/static/images/flags/{{ countryCodepoints .country }}.svg" />
+                          {{ $.Flag .country "fixed--flag--cards" }}
                         {{ end }}
                         <span>
                           {{ .username }}
                         </span>
-                      </h1>
+                      </h2>
                     </a>
                   </div>
                   <div
                     class="sub-header"
                     title="{{ $.T "Mutual" }}">
-                    <div
-                      class="ui compact labeled button small-text-btn"
+                    <button
+                      type="button"
+                      class="plain ui compact labeled button small-text-btn"
                       data-userid="{{ .id }}"
                       data-deleted="1">
                       <i
                         class="green plus icon"></i>
                       <span>{{ $.T "Mutual" }}</span>
-                    </div>
+                    </button>
                   </div>
                 </div>
               </div>
