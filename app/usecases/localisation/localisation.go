@@ -14,6 +14,16 @@ func T(c *gin.Context, s Text, args ...interface{}) string {
 	return locale.Get(Language(c), string(s), args...)
 }
 
+// TAfterEnglish returns a text in English, and after the separator in the language of the request. It is for
+// emails: whoever made the request may not be the owner of the account, and the owner has to understand it.
+func TAfterEnglish(c *gin.Context, s Text, separator string, args ...interface{}) string {
+	english := locale.Get(locale.Default, string(s), args...)
+	if Language(c) == locale.Default {
+		return english
+	}
+	return english + separator + T(c, s, args...)
+}
+
 // Language returns the code of the language to answer a request in: the one that was chosen on the
 // website, or the one that the browser prefers.
 func Language(c *gin.Context) string {

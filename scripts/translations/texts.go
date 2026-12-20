@@ -178,6 +178,8 @@ func (f *found) readCommand(file, content string, command *parse.CommandNode) {
 		path = n.Ident
 	case *parse.VariableNode:
 		path = n.Ident
+	case *parse.ChainNode:
+		path = n.Field
 	}
 	if len(path) == 0 || path[len(path)-1] != "T" {
 		return
@@ -222,11 +224,21 @@ func (f *found) findUnmarked(file, page string) {
 			}
 		case html.StartTagToken, html.SelfClosingTagToken, html.EndTagToken:
 			tag := z.Token()
+			isButton := false
 			if tag.Data == "script" || tag.Data == "style" {
 				inCode = kind == html.StartTagToken
 			}
 			for _, a := range tag.Attr {
+				if a.Key == "type" && (a.Val == "submit" || a.Val == "button") {
+					isButton = true
+				}
+			}
+			for _, a := range tag.Attr {
 				switch a.Key {
+				case "value":
+					if isButton {
+						report(a.Val)
+					}
 				case "title", "placeholder", "alt", "aria-label", "data-tooltip", "data-content":
 					report(a.Val)
 				}
@@ -235,6 +247,9 @@ func (f *found) findUnmarked(file, page string) {
 		line += strings.Count(raw, "\n")
 	}
 }
+
+// translating are the functions of app/usecases/localisation that take an English text.
+var translating = map[string]bool{"T": true, "TAfterEnglish": true, "Text": true}
 
 func (f *found) readGo(file, content string) error {
 	parsed, err := goparser.ParseFile(token.NewFileSet(), file, content, 0)
@@ -247,7 +262,7 @@ func (f *found) readGo(file, content string) error {
 			return true
 		}
 		function, ok := call.Fun.(*ast.SelectorExpr)
-		if !ok || function.Sel.Name != "T" && function.Sel.Name != "Text" {
+		if !ok || !translating[function.Sel.Name] {
 			return true
 		}
 		for _, arg := range call.Args {
@@ -276,7 +291,7 @@ func goString(e ast.Expr) (string, bool) {
 }
 
 var (
-	scriptCall = regexp.MustCompile(`(function )?\bT\(\s*("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')?`)
+	scriptCall = regexp.MustCompile(`(function )?\bT\(\s*("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')?\s*([,)])?`)
 	escaped    = regexp.MustCompile(`\\(.)`)
 )
 
@@ -284,7 +299,7 @@ func (f *found) readScript(file, content string) error {
 	for _, at := range scriptCall.FindAllStringSubmatchIndex(content, -1) {
 		switch {
 		case at[2] >= 0: // the definition of T
-		case at[4] < 0:
+		case at[4] < 0 || at[6] < 0:
 			f.problem(file, 1+strings.Count(content[:at[0]], "\n"), "write the text out in T()")
 		default:
 			f.scripts.add(escaped.ReplaceAllString(content[at[4]+1:at[5]-1], "$1"), file)

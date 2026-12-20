@@ -158,9 +158,10 @@ func createDataExport(ctx context.Context, userID int) (*os.File, error) {
 // The email has no data in it, because we don't verify that addresses are right.
 func notifyOfDataExport(c *gin.Context, notice mail.Permit, username string, email string) {
 	notice.SendInBackground(email,
-		lu.T(c, "A copy of your Akatsuki data was downloaded"),
-		lu.T(c,
+		lu.TAfterEnglish(c, "A copy of your Akatsuki data was downloaded", " / "),
+		lu.TAfterEnglish(c,
 			"Hey <b>%s</b>!<br/><br/>Somebody who is logged in to your account just downloaded a copy of your Akatsuki data. If that was you, you can ignore this email.<br/>Otherwise, please <a href='%s'>reset your password</a>.",
+			"<hr/>",
 			username,
 			settingsState.GetSettings().APP_BASE_URL+"/pwreset",
 		),

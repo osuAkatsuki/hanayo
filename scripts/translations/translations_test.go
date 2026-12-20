@@ -2,6 +2,7 @@ package main
 
 import (
 	"os"
+	"strings"
 	"testing"
 
 	"github.com/osuAkatsuki/hanayo/internal/locale"
@@ -70,6 +71,42 @@ func TestCheck(t *testing.T) {
 	} {
 		if err := check(c.text, c.translated); (err == nil) != c.ok {
 			t.Errorf("%q as %q: %v", c.text, c.translated, err)
+		}
+	}
+}
+
+func TestProblems(t *testing.T) {
+	const unmarked, notWrittenOut = "isn't marked with .T", "write the text out"
+	template := func(f *found, code string) error {
+		return f.readTemplate("x.html", `{{ define "tpl" }}`+code+`{{ end }}`)
+	}
+	script := func(f *found, code string) error { return f.readScript("x.js", code) }
+	for _, c := range []struct {
+		read          func(*found, string) error
+		code, problem string
+	}{
+		{template, `<p>{{ .T "Hi" }}</p>`, ""},
+		{template, `<p>Hi there</p>`, unmarked},
+		{template, `<p>{{ if .X }}Yes{{ else }}{{ .T "No" }}{{ end }}</p>`, unmarked},
+		{template, `<img alt="A cat">`, unmarked},
+		{template, `<input type="submit" value="Delete">`, unmarked},
+		{template, `<input type="text" value="{{ .Name }}">`, ""},
+		{template, `<script>var x = "Hi there";</script>`, ""},
+		{template, `<p>Akatsuki, osu!</p>`, ""},
+		{template, `<p>{{ .T .Title }}</p>`, notWrittenOut},
+		{template, `<p>{{ (index . 0).T .Title }}</p>`, notWrittenOut},
+		{script, `T("Hi");`, ""},
+		{script, `T('{{ n }} maps', { n: 5 });`, ""},
+		{script, `T(message);`, notWrittenOut},
+		{script, `T("Hi " + name);`, notWrittenOut},
+	} {
+		f := &found{}
+		if err := c.read(f, c.code); err != nil {
+			t.Fatal(err)
+		}
+		got := strings.Join(f.problems, "; ")
+		if c.problem == "" && got != "" || !strings.Contains(got, c.problem) {
+			t.Errorf("%s: got %q, want %q", c.code, got, c.problem)
 		}
 	}
 }
