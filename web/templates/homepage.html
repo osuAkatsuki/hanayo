@@ -60,7 +60,7 @@
   {{/* Alert Banner */}}
   {{ $set := systemSettings "website_home_alert" }}
   {{ with $set.website_home_alert.String }}
-    <div class="ui container">
+    <div class="ui container homepage-alert">
       <div class="ui warning message" style="margin-top: 1rem;">
         {{ . | html }}
       </div>

@@ -611,6 +611,7 @@
   animation: fade-up 0.6s ease-out 0.1s backwards;
 }
 
+.homepage-alert,
 .mode-selector-bar {
   animation: fade-up 0.6s ease-out 0.15s backwards;
 }
