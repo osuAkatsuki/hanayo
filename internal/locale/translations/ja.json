@@ -17,6 +17,8 @@
     "Combo": "コンボ",
     "Country Rank": "国別ランキング",
     "Difficulty": "難易度",
+    "Do you want to kick {{- name }} from your clan?": "{{- name }}をクランからキックしますか？",
+    "Do you want to make {{- name }} the owner of your clan? Only they can undo this.": "{{- name }}をクランのオーナーにしますか？元に戻せるのは新しいオーナーだけです。",
     "Download Replay": "リプレイをダウンロード",
     "Droplet misses": "ドロップレットのミス",
     "Droplets": "ドロップレット",

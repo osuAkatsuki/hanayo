@@ -17,6 +17,8 @@
     "Combo": "Kombó",
     "Country Rank": "Országos helyezés",
     "Difficulty": "Nehézség",
+    "Do you want to kick {{- name }} from your clan?": "Kirúgod a klánodból ezt a játékost: {{- name }}?",
+    "Do you want to make {{- name }} the owner of your clan? Only they can undo this.": "Átadod a klánod tulajdonjogát neki: {{- name }}? Ezt csak ő tudja visszavonni.",
     "Download Replay": "Visszajátszás letöltése",
     "Droplet misses": "Droplet missek",
     "Droplets": "Dropletek",

@@ -17,6 +17,8 @@
     "Combo": "Combo",
     "Country Rank": "Hạng quốc gia",
     "Difficulty": "Độ khó",
+    "Do you want to kick {{- name }} from your clan?": "Bạn có muốn đuổi {{- name }} khỏi clan không?",
+    "Do you want to make {{- name }} the owner of your clan? Only they can undo this.": "Bạn có muốn chuyển quyền chủ clan cho {{- name }} không? Chỉ người đó mới có thể hoàn tác việc này.",
     "Download Replay": "Tải replay",
     "Droplet misses": "Miss droplet",
     "Droplets": "Droplet",
