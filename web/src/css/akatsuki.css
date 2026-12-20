@@ -1654,6 +1654,10 @@ h2.clan-heading {
   font-weight: 400;
 }
 
+.ui.card a.header {
+  min-height: 24px;
+}
+
 h2.clan-heading.members {
   margin: -16px 0 -4px;
 }

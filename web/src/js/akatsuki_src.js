@@ -646,37 +646,6 @@ var singlePageSnippets = {
   },
 };
 
-// Semantic's dropdown closes as soon as the focus moves from its title to a link in it.
-function setUpNavbarMenus() {
-  var $menus = $("#navbar .ui.dropdown");
-
-  function open($menu) {
-    $menus.not($menu).each(function () { close($(this)); });
-    $menu.addClass("active visible").children("button").attr("aria-expanded", "true");
-  }
-
-  function close($menu) {
-    $menu.removeClass("active visible").children("button").attr("aria-expanded", "false");
-  }
-
-  $menus.on("click", function (e) {
-    if ($(e.target).closest(".menu", this).length) return;
-    if ($(this).hasClass("active")) close($(this));
-    else open($(this));
-  });
-  $menus.on("keydown", function (e) {
-    if (e.key !== "Escape" || !$(this).hasClass("active")) return;
-    close($(this));
-    $(this).children("button").trigger("focus");
-  });
-  $menus.on("focusout", function (e) {
-    if (e.relatedTarget && !this.contains(e.relatedTarget)) close($(this));
-  });
-  $(document).on("click", function (e) {
-    $menus.not($(e.target).closest("#navbar .ui.dropdown")).each(function () { close($(this)); });
-  });
-}
-
 $(document).ready(function () {
   // semantic stuff
   $(".message-close").on("click", closeClosestMessage);
@@ -798,6 +767,37 @@ $(document).ready(function () {
 
 function closeButton(className) {
   return `<button type="button" class="plain ${className}" aria-label="${escapeHTML(T("Close"))}"><i class="fa-solid fa-xmark"></i></button>`;
+}
+
+// Semantic's dropdown closes as soon as the focus moves from its title to a link in it.
+function setUpNavbarMenus() {
+  var $menus = $("#navbar .ui.dropdown");
+
+  function open($menu) {
+    $menus.not($menu).each(function () { close($(this)); });
+    $menu.addClass("active visible").children("button").attr("aria-expanded", "true");
+  }
+
+  function close($menu) {
+    $menu.removeClass("active visible").children("button").attr("aria-expanded", "false");
+  }
+
+  $menus.on("click", function (e) {
+    if ($(e.target).closest(".menu", this).length) return;
+    if ($(this).hasClass("active")) close($(this));
+    else open($(this));
+  });
+  $menus.on("keydown", function (e) {
+    if (e.key !== "Escape" || !$(this).hasClass("active")) return;
+    close($(this));
+    $(this).children("button").trigger("focus");
+  });
+  $menus.on("focusout", function (e) {
+    if (e.relatedTarget && !this.contains(e.relatedTarget)) close($(this));
+  });
+  $(document).on("click", function (e) {
+    $menus.not($(e.target).closest("#navbar .ui.dropdown")).each(function () { close($(this)); });
+  });
 }
 
 function closeClosestMessage() {
