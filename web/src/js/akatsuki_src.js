@@ -592,6 +592,7 @@ var singlePageSnippets = {
 
   "/premium": function () {
     var sl = $("#months-slider")[0];
+    if (!sl) return; // Only shown to people who are signed in
     noUiSlider.create(sl, {
       start: [1],
       step: 1,
