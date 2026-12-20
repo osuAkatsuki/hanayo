@@ -646,11 +646,43 @@ var singlePageSnippets = {
   },
 };
 
+// Semantic's dropdown closes as soon as the focus moves from its title to a link in it.
+function setUpNavbarMenus() {
+  var $menus = $("#navbar .ui.dropdown");
+
+  function open($menu) {
+    $menus.not($menu).each(function () { close($(this)); });
+    $menu.addClass("active visible").children("button").attr("aria-expanded", "true");
+  }
+
+  function close($menu) {
+    $menu.removeClass("active visible").children("button").attr("aria-expanded", "false");
+  }
+
+  $menus.on("click", function (e) {
+    if ($(e.target).closest(".menu", this).length) return;
+    if ($(this).hasClass("active")) close($(this));
+    else open($(this));
+  });
+  $menus.on("keydown", function (e) {
+    if (e.key !== "Escape" || !$(this).hasClass("active")) return;
+    close($(this));
+    $(this).children("button").trigger("focus");
+  });
+  $menus.on("focusout", function (e) {
+    if (e.relatedTarget && !this.contains(e.relatedTarget)) close($(this));
+  });
+  $(document).on("click", function (e) {
+    $menus.not($(e.target).closest("#navbar .ui.dropdown")).each(function () { close($(this)); });
+  });
+}
+
 $(document).ready(function () {
   // semantic stuff
   $(".message-close").on("click", closeClosestMessage);
   $(".ui.checkbox").checkbox();
-  $(".ui.dropdown").dropdown();
+  $(".ui.dropdown").not("#navbar .ui.dropdown").dropdown();
+  setUpNavbarMenus();
   $(".ui.progress").progress();
   $(".ui.form").submit(function (e) {
     var t = $(this);
@@ -699,7 +731,7 @@ $(document).ready(function () {
 
   $(document).keydown(function (e) {
     var activeElement = $(document.activeElement);
-    var isInput = activeElement.is(":input,[contenteditable]");
+    var isInput = activeElement.is(":input:not(button),[contenteditable]");
     if ((e.which === 83 || e.which === 115) && !isInput) {
       $("[id=user-search-input]").focus();
       e.preventDefault();

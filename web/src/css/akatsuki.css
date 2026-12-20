@@ -90,11 +90,6 @@ body {
   outline: none;
 }
 
-:focus-visible {
-  outline: 2px solid #7a9ec2;
-  outline-offset: 2px;
-}
-
 /* Skip focus outline on mouse click but show on keyboard */
 a:focus:not(:focus-visible),
 button:focus:not(:focus-visible),
@@ -1560,6 +1555,12 @@ button.plain {
   cursor: pointer;
 }
 
+#navbar .ui.dropdown.active > .menu {
+  display: block;
+  animation: slideInY 0.2s ease;
+  transform-origin: top center;
+}
+
 button.plain:disabled {
   opacity: 0.4;
   cursor: default;
@@ -1571,6 +1572,7 @@ button.plain:disabled {
 .ui.form textarea:focus-visible,
 .ui.form select:focus-visible,
 .ui.dropdown:focus-visible,
+.ui.checkbox input:focus-visible ~ label:before,
 .ui.button:focus-visible {
   outline: 2px solid #acd2f9 !important;
   outline-offset: 2px;

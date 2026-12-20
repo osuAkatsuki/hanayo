@@ -17,16 +17,16 @@
       </div>
       {{ if $isRAP }}
       {{ else }}
-        <div class="ui dropdown item" role="group">
-          <span>{{ .T "Leaderboard" }}</span>
+        <div class="ui dropdown item">
+          <button type="button" class="plain" aria-expanded="false">{{ .T "Leaderboard" }}</button>
           <div class="menu">
             {{ navbarItem .Path (.T "Performance") "/leaderboard" }}
             {{ navbarItem .Path (.T "Score") "/leaderboard?sort=score" }}
             {{ navbarItem .Path (.T "Clans") "/clans?mode=0" }}
           </div>
         </div>
-        <div class="ui dropdown item" role="group">
-          <span>{{ .T "Information" }}</span>
+        <div class="ui dropdown item">
+          <button type="button" class="plain" aria-expanded="false">{{ .T "Information" }}</button>
           <div class="menu">
             {{/* navbarItem .Path (.T "About Akatsuki") "/about" */}}
             {{ navbarItem .Path (.T "Documentation") "/doc" }}
@@ -61,13 +61,15 @@
         </div>
 
         {{ if .Context.User.Username }}
-          <div class="ui dropdown item" role="group">
-            <img
-              class="ui avatar image"
-              src="{{ config "PUBLIC_AVATARS_SERVICE_BASE_URL" }}/{{ .Context.User.ID }}"
-              alt=""
-            />
-            <span>{{ .Context.User.Username }}</span>
+          <div class="ui dropdown item">
+            <button type="button" class="plain" aria-expanded="false">
+              <img
+                class="ui avatar image"
+                src="{{ config "PUBLIC_AVATARS_SERVICE_BASE_URL" }}/{{ .Context.User.ID }}"
+                alt=""
+              />
+              <span>{{ .Context.User.Username }}</span>
+            </button>
             <div class="menu">
               {{ navbarItem .Path (.T "Profile") (printf "/u/%d" .Context.User.ID) }}
               {{ navbarItem .Path (.T "Friends") "/friends" }}

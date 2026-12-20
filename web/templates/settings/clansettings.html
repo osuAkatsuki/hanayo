@@ -129,27 +129,25 @@ Include=menu.html
                       <div class="column">
                         <div class="ui left aligned fluid card">
                           <div class="content">
-                            <a href="/u/{{ .id }}">
-                              <a class="header" href="/u/{{ .id }}">
-                                {{ $.Flag .country "" }}{{ .username }}
-                              </a>
-                              <div
-                                style="margin-right: 0px; float: right; display: flex; flex-direction: column;">
-                                <button
-                                  name="transfer-ownership"
-                                  value="{{ .id }}"
-                                  class="ui right green button">
-                                  {{ $.T "Transfer Ownership" }}
-                                </button>
-                                <button
-                                  name="kick-member"
-                                  value="{{ .id }}"
-                                  class="ui right green button"
-                                  style="margin-top: 5px;">
-                                  {{ $.T "Kick" }}
-                                </button>
-                              </div>
+                            <a class="header" href="/u/{{ .id }}">
+                              {{ $.Flag .country "" }}{{ .username }}
                             </a>
+                            <div
+                              style="margin-right: 0px; float: right; display: flex; flex-direction: column;">
+                              <button
+                                name="transfer-ownership"
+                                value="{{ .id }}"
+                                class="ui right green button">
+                                {{ $.T "Transfer Ownership" }}
+                              </button>
+                              <button
+                                name="kick-member"
+                                value="{{ .id }}"
+                                class="ui right green button"
+                                style="margin-top: 5px;">
+                                {{ $.T "Kick" }}
+                              </button>
+                            </div>
                           </div>
                         </div>
                       </div>
