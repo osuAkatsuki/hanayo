@@ -17,6 +17,7 @@ var docFiles []Document
 
 // File represents the single documentation file of a determined language.
 type File struct {
+	Language       string
 	IsUpdated      bool
 	Title          string
 	referencesFile string

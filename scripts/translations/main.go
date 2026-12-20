@@ -1,6 +1,7 @@
 // Command translations keeps internal/locale/translations up to date with the website's texts: it removes
 // the ones that nothing uses anymore, and has Claude translate the ones that have no translation yet.
-// Translations that are there stay as they are, so it's fine to correct them by hand.
+// Translations that are there stay as they are, so it's fine to correct them by hand. It lists the new
+// ones that are the same as the English text, as those are either names or mistakes.
 //
 // Run it after changing texts, or after adding a language to locale.Languages:
 //
@@ -82,6 +83,14 @@ func update(ctx context.Context, language locale.Language, f *found) error {
 		return err
 	}
 	translations := map[string]string{}
+	unused := map[string]string{}
+	for _, part := range []map[string]string{catalog.Pages, catalog.Scripts} {
+		for text, translated := range part {
+			if !f.pages.has(text) && !f.scripts.has(text) {
+				unused[text] = translated
+			}
+		}
+	}
 	var missing texts
 	var broken []error
 	for _, text := range append(append(texts{}, f.pages...), f.scripts...) {
@@ -102,15 +111,21 @@ func update(ctx context.Context, language locale.Language, f *found) error {
 	for len(missing) > 0 {
 		batch := missing[:min(textsPerCall, len(missing))]
 		missing = missing[len(batch):]
-		if err := translate(ctx, language, batch, translations); err != nil {
-			return errors.Join(err, writeCatalog(language.Code, f, translations))
+		// Until everything is translated, the unused ones stay in the file for the next run.
+		if err := translate(ctx, language, batch, translations, unused); err != nil {
+			return errors.Join(err, writeCatalog(language.Code, f, translations, unused))
 		}
-		if err := writeCatalog(language.Code, f, translations); err != nil {
+		if err := writeCatalog(language.Code, f, translations, unused); err != nil {
 			return err
 		}
 		fmt.Printf("%s: translated %d texts, %d left\n", language.Code, len(batch), len(missing))
+		for _, text := range batch {
+			if translations[text.Text] == text.Text {
+				fmt.Printf("%s: %q is the same as in English\n", language.Code, text.Text)
+			}
+		}
 	}
-	return errors.Join(append(broken, writeCatalog(language.Code, f, translations))...)
+	return errors.Join(append(broken, writeCatalog(language.Code, f, translations, nil))...)
 }
 
 func catalogPath(code string) string {
@@ -129,7 +144,7 @@ func readCatalog(code string) (locale.Catalog, error) {
 	return catalog, json.Unmarshal(data, &catalog)
 }
 
-func writeCatalog(code string, f *found, translations map[string]string) error {
+func writeCatalog(code string, f *found, translations, unused map[string]string) error {
 	pick := func(wanted texts) map[string]string {
 		picked := map[string]string{}
 		for _, text := range wanted {
@@ -139,11 +154,15 @@ func writeCatalog(code string, f *found, translations map[string]string) error {
 		}
 		return picked
 	}
+	pages := pick(f.pages)
+	for text, translated := range unused {
+		pages[text] = translated
+	}
 	var file bytes.Buffer
 	encoder := json.NewEncoder(&file)
 	encoder.SetEscapeHTML(false)
 	encoder.SetIndent("", "  ")
-	if err := encoder.Encode(locale.Catalog{Pages: pick(f.pages), Scripts: pick(f.scripts)}); err != nil {
+	if err := encoder.Encode(locale.Catalog{Pages: pages, Scripts: pick(f.scripts)}); err != nil {
 		return err
 	}
 	return os.WriteFile(catalogPath(code), file.Bytes(), 0o644)
@@ -152,12 +171,13 @@ func writeCatalog(code string, f *found, translations map[string]string) error {
 const instructions = `You translate the website of Akatsuki, a private server for the rhythm game osu!, for players who speak the language you are given.
 
 - Write what a fluent player would write: natural, short and friendly, with the informal form of address if the language has one. Never translate word by word.
-- Use the words that osu! players of that language use. Keep the English ones that they keep, such as beatmap, pp, combo, replay or the names of mods and ranks.
+- Name things of the game the way the official osu! website does in that language, such as Performance, Circle Size, Combo or Miss. Keep the English word only if that website keeps it too.
 - Keep names: Akatsuki, osu!, Discord, Iteki, Bancho, Vanilla, Relax, Autopilot, and what is in <code>.
 - A text can be a button, a heading or a label, so keep it about as short as the English one. The files that use it tell you where it is.
 - Keep every HTML tag with its attributes, every link and every placeholder exactly as they are. Placeholders are %s, %d, %v and {{ name }} or {{- name }}. If %s and the like have to change their order, number them: %[2]s is the second value of the English text.
 - Any number can take the place of a placeholder, so choose words that fit all of them.
 - You also get the translations that are already there. Use the same words and the same form of address.
+- If a text is a changed version of one that was removed, keep the wording of that one's translation where it still fits. People may have corrected it.
 
 What some texts mean:
 - "%s set %s": a player (first) set a score worth much pp on a map (second). "claimed #1 on": took the first place of the map's leaderboard.
@@ -174,12 +194,13 @@ Answer with one translation for each text, in the same order.`
 const answerSchema = `{"type":"object","properties":{"translations":{"type":"array","items":{"type":"string"}}},"required":["translations"],"additionalProperties":false}`
 
 // translate adds the translations of batch to translations.
-func translate(ctx context.Context, language locale.Language, batch texts, translations map[string]string) error {
+func translate(ctx context.Context, language locale.Language, batch texts, translations, unused map[string]string) error {
 	var mistakes []string
 	for attempt := 1; attempt <= attempts; attempt++ {
 		question, err := json.Marshal(map[string]interface{}{
 			"language":                      fmt.Sprintf("%s (%s)", language.Name, language.Code),
 			"existing_translations":         translations,
+			"removed_texts":                 unused,
 			"mistakes_in_your_last_attempt": mistakes,
 			"texts":                         batch,
 		})

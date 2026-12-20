@@ -24,7 +24,6 @@ import (
 	settingsState "github.com/osuAkatsuki/hanayo/app/states/settings"
 	"github.com/osuAkatsuki/hanayo/app/usecases/geoloc"
 	"github.com/osuAkatsuki/hanayo/app/usecases/misc"
-	"github.com/osuAkatsuki/hanayo/app/version"
 	"github.com/osuAkatsuki/hanayo/internal/bbcode"
 	"github.com/osuAkatsuki/hanayo/internal/doc"
 	fasuimappings "github.com/osuAkatsuki/hanayo/internal/fa-semantic-mappings"
@@ -472,10 +471,6 @@ var FuncMap = template.FuncMap{
 			return ""
 		}
 		return ieUnfucker
-	},
-	// version gets what's the current Hanayo version.
-	"version": func() string {
-		return version.Version
 	},
 	// "generateKey": generateKey,
 	// rediget retrieves a value from redis.
