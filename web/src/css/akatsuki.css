@@ -644,6 +644,7 @@ code {
   font-weight: 600;
   line-height: 14px;
   color: rgb(var(--type));
+  color: color-mix(in srgb, rgb(var(--type)) 60%, white);
   background: rgba(var(--type), 0.16);
   border: 1px solid rgba(var(--type), 0.4);
   border-bottom-width: 2px;
@@ -1176,9 +1177,37 @@ body::-webkit-scrollbar-thumb {
   background: hsl(0, 0%, 15%) !important;
 }
 
+/* Dark enough for white text: at least 4.5:1, as the WCAG guidelines ask for */
+.ui.primary.button,
+.ui.blue.button {
+  background-color: #1c78bd;
+}
+
+.ui.primary.button:hover,
+.ui.primary.button:focus,
+.ui.blue.button:hover,
+.ui.blue.button:focus {
+  background-color: #17669f;
+}
+
+.ui.green.button {
+  background-color: #15803d;
+}
+
+.ui.green.button:hover,
+.ui.green.button:focus {
+  background-color: #116a32;
+}
+
+.ui.dropdown > .default.text,
+.ui.form ::placeholder,
+.ui.input ::placeholder {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
 .ui.osu.button,
 .ui.osu.buttons .button {
-  background-color: #ff66aa;
+  background-color: #d6337f;
   color: #fff;
 }
 
@@ -1186,13 +1215,13 @@ body::-webkit-scrollbar-thumb {
 .ui.osu.buttons .button:hover,
 .ui.osu.button:focus,
 .ui.osu.buttons .button:focus {
-  background-color: #ff5a9f;
+  background-color: #b92a6c;
   color: #fff;
 }
 
 .ui.osu.button:active,
 .ui.osu.buttons .button:active {
-  background-color: #e85296;
+  background-color: #a0245d;
   color: #fff;
 }
 
