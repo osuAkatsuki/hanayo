@@ -1199,7 +1199,15 @@ body::-webkit-scrollbar-thumb {
   background-color: #116a32;
 }
 
-.ui.dropdown > .default.text,
+.ui.pink.button {
+  background-color: #d12a86;
+}
+
+.ui.pink.button:hover,
+.ui.pink.button:focus {
+  background-color: #b02070;
+}
+
 .ui.form ::placeholder,
 .ui.input ::placeholder {
   color: rgba(255, 255, 255, 0.65) !important;
