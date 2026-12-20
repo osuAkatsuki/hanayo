@@ -55,26 +55,11 @@ function modsToString(mods) {
   return parts.join('');
 }
 
-// Format ISO timestamp for tooltip
-function formatISODate(isoString) {
-  const date = new Date(isoString);
-  return date.toLocaleString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    timeZoneName: 'short'
-  });
-}
-
-// Create activity item element safely (no innerHTML)
+// Create activity item element. The links' outerHTML escapes the names in them.
 function createActivityItem(item, type) {
   const userid = Math.floor(item.userid);
   const beatmapId = Math.floor(item.beatmap_id);
   const pp = Math.floor(item.pp);
-  const action = type === 'first-places' ? 'claimed #1 on' : 'set';
 
   const div = document.createElement('div');
   div.className = 'activity-item';
@@ -100,18 +85,19 @@ function createActivityItem(item, type) {
   playerLink.href = `/u/${userid}`;
   playerLink.className = 'activity-player';
   playerLink.textContent = item.username;
-  mainDiv.appendChild(playerLink);
-
-  const actionSpan = document.createElement('span');
-  actionSpan.className = 'activity-action';
-  actionSpan.textContent = ` ${action} `;
-  mainDiv.appendChild(actionSpan);
 
   const mapLink = document.createElement('a');
   mapLink.href = `/b/${beatmapId}`;
   mapLink.className = 'activity-map';
   mapLink.textContent = item.song_name;
-  mainDiv.appendChild(mapLink);
+
+  const actionSpan = document.createElement('span');
+  actionSpan.className = 'activity-action';
+  const links = { player: playerLink.outerHTML, map: mapLink.outerHTML };
+  actionSpan.innerHTML = type === 'first-places'
+    ? T('{{- player }} claimed #1 on {{- map }}', links)
+    : T('{{- player }} set {{- map }}', links);
+  mainDiv.appendChild(actionSpan);
 
   row1.appendChild(mainDiv);
 
@@ -146,7 +132,7 @@ function createActivityItem(item, type) {
     const timeEl = document.createElement('time');
     timeEl.className = 'new timeago';
     timeEl.dateTime = isoString; // ISO format required for jQuery timeago
-    timeEl.title = formatISODate(isoString); // Tooltip with formatted date
+    timeEl.title = formatDateTime(isoString); // Tooltip with formatted date
     metaDiv.appendChild(timeEl);
   }
 
@@ -171,7 +157,7 @@ function createActivityItem(item, type) {
 function createNoActivityMessage(type) {
   const p = document.createElement('p');
   p.className = 'no-activity';
-  p.textContent = type === 'first-places' ? 'No recent first places' : 'No high PP plays in the last 24h';
+  p.textContent = type === 'first-places' ? T('No recent first places') : T('No high PP plays in the last 24h');
   return p;
 }
 

@@ -4,6 +4,7 @@ import (
 	"io"
 
 	"github.com/gin-gonic/gin"
+	lu "github.com/osuAkatsuki/hanayo/app/usecases/localisation"
 	"github.com/osuAkatsuki/hanayo/internal/bbcode"
 )
 
@@ -14,7 +15,7 @@ func ParseBBCodeSubmitHandler(c *gin.Context) {
 	body, err := io.ReadAll(reader)
 	if err != nil || len(body) >= maxUserpageSize {
 		// c.Error(err)
-		c.String(200, "Userpage content is too long, maximum is 65535 characters")
+		c.String(200, lu.T(c, "Userpage content is too long, maximum is 65535 characters"))
 		return
 	}
 	d := bbcode.ConvertBBCodeToHTML(string(body))

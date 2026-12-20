@@ -2,31 +2,38 @@ package localisation
 
 import (
 	"github.com/gin-gonic/gin"
-	localeEngine "github.com/osuAkatsuki/hanayo/internal/locale"
+	"github.com/osuAkatsuki/hanayo/internal/locale"
 )
 
-var localeLanguages = []string{"de", "pl", "it", "es", "ru", "fr", "nl", "ro", "fi", "sv", "vi", "ko"}
+// Text is an English text that has translations. scripts/translations finds texts that are written out in
+// a call of T, and as Text("…") for those that are written out in one place and translated in another.
+type Text string
 
-// T translates a string into the language specified by the request.
-func T(c *gin.Context, s string, args ...interface{}) string {
-	return localeEngine.Get(GetLang(c), s, args...)
+// T translates a text into the language of the request.
+func T(c *gin.Context, s Text, args ...interface{}) string {
+	return locale.Get(Language(c), string(s), args...)
 }
 
-func GetLang(c *gin.Context) []string {
-	s, _ := c.Cookie("language")
-	if s != "" {
-		return []string{s}
+// TAfterEnglish returns a text in English, and after the separator in the language of the request. It is for
+// emails: whoever made the request may not be the owner of the account, and the owner has to understand it.
+func TAfterEnglish(c *gin.Context, s Text, separator string, args ...interface{}) string {
+	english := locale.Get(locale.Default, string(s), args...)
+	if Language(c) == locale.Default {
+		return english
 	}
-	return localeEngine.ParseHeader(c.Request.Header.Get("Accept-Language"))
+	return english + separator + T(c, s, args...)
 }
 
-func GetLanguageFromGin(c *gin.Context) string {
-	for _, l := range GetLang(c) {
-		for _, loc := range localeLanguages {
-			if l == loc {
-				return l
-			}
-		}
+// Language returns the code of the language to answer a request in: the one that was chosen on the
+// website, or the one that the browser prefers.
+func Language(c *gin.Context) string {
+	if known := c.GetString("language"); known != "" {
+		return known
 	}
-	return ""
+	code, _ := c.Cookie("language")
+	if locale.ByCode(code).Code != code {
+		code = locale.Match(c.Request.Header.Get("Accept-Language"))
+	}
+	c.Set("language", code)
+	return code
 }

@@ -1,26 +1,10 @@
-/* Akatsuki Patcher page. Loaded after home.css, which has the hero, buttons and colors. */
-
-.patcher-title {
-  margin: 0 0 0.75rem;
-  font-size: 2.5rem;
-  font-weight: 600;
-  line-height: 1.2;
-  color: var(--text-primary);
-}
-
-.patcher-tagline {
-  max-width: 32rem;
-  margin: 0 auto 1.75rem;
-  font-size: 1.1rem;
-  line-height: 1.5;
-  color: var(--text-secondary);
-}
+/* Akatsuki Patcher page. Loaded after home.css and cards.css. */
 
 .patcher-buttons {
   align-items: stretch;
   width: 250px;
   max-width: none;
-  margin: 0 auto;
+  margin: 1.75rem auto 0;
 }
 
 .patcher-privacy {
@@ -29,79 +13,17 @@
   color: var(--text-secondary);
 }
 
-.patcher-heading {
-  margin: 0 0 1.25rem;
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.patcher-features,
-.patcher-steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 .patcher-features {
   margin-bottom: 3rem;
 }
 
-.patcher-card {
-  padding: 1.5rem;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
-  box-shadow: var(--shadow-offset);
-}
-
-.patcher-card h3 {
-  margin: 0 0 0.5rem;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.patcher-card p {
-  margin: 0;
-  line-height: 1.5;
-  color: var(--text-secondary);
-}
-
-.patcher-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  margin-bottom: 1rem;
-  font-size: 16px;
-  font-weight: 600;
-  color: #fff;
-  background: var(--gradient-primary);
-  border-radius: 12px;
-}
-
-@media (max-width: 900px) {
-  .patcher-features {
-    grid-template-columns: repeat(2, 1fr);
+@media (min-width: 769px) {
+  .patcher-steps {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
 @media (max-width: 768px) {
-  .patcher-title {
-    font-size: 2rem;
-  }
-
-  .patcher-features,
-  .patcher-steps {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
   .patcher-features {
     margin-bottom: 2rem;
   }

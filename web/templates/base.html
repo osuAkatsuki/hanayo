@@ -1,13 +1,13 @@
 {{ define "base" }}
   {{ $ := . }}
   <!doctype html>
-  <html>
+  <html lang="{{ .Context.Language }}">
     <head>
       <meta charset="utf-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
 
       {{/* prettier-ignore-start */}}
-      <title>{{ if .TitleBar }}{{ .T .TitleBar }} - {{ end }}Akatsuki</title>
+      <title>{{ if .TitleBar }}{{ .TitleBar }} - {{ end }}Akatsuki</title>
       {{/* prettier-ignore-end */}}
 
       {{ if .OGTitle }}
@@ -49,12 +49,18 @@
           profileHistoryAPI: '{{ .Conf.PUBLIC_PROFILE_HISTORY_SERVICE_BASE_URL }}',
           cheesegullAPI: '{{ .Conf.PUBLIC_BEATMAPS_SERVICE_BASE_URL }}',
 
-          defaultLeaderboardSize: parseInt('{{ .Conf.APP_DEFAULT_LEADERBOARD_SIZE_SETTING }}')
+          defaultLeaderboardSize: parseInt('{{ .Conf.APP_DEFAULT_LEADERBOARD_SIZE_SETTING }}'),
+
+          language: '{{ .Context.Language }}',
+          translations: {{ .ScriptTranslations }}
         };
         var currentUserID = '{{ .Context.User.ID }}';
       </script>
 
       <script src="{{ asset "/static/js/dist.min.js" }}" defer></script>
+      {{ if ne .Context.Language "en" }}
+        <script src="/static/timeago-locale/jquery.timeago.{{ .Context.Language }}.js" defer></script>
+      {{ end }}
 
       <style>
         body {
@@ -81,8 +87,7 @@
 
         <div id="messages-container">
           <noscript>
-            Research has proven this website works 727% better if you have
-            JavaScript enabled.
+            {{ .T "Research has proven this website works 727% better if you have JavaScript enabled." }}
           </noscript>
           {{ if and .Context.User.Username (not (has .Context.User.Privileges 1)) }}
             <div class="ui warning message">
@@ -127,9 +132,9 @@
             <div class="ui container">
               <h1>
                 {{ if .HeadingTitle }}
-                  {{ .T .HeadingTitle | html }}
+                  {{ .HeadingTitle | html }}
                 {{ else }}
-                  {{ .T .TitleBar }}
+                  {{ .TitleBar }}
                 {{ end }}
               </h1>
             </div>
@@ -160,28 +165,23 @@
             class="ui scrolling dropdown"
             style="margin-left: 5px;"
             id="language-selector">
-            {{ $lang := .Context.Language }}
-            {{ with $lang }}
-              {{ $info := languageInformationByNameShort . }}
-              <span class="text">
-                <img
-                  class="new-flag fixed--flag--margin"
-                  style="margin-bottom: 0.2em !important;"
-                  src="/static/images/flags/{{ countryCodepoints $info.CountryShort }}.svg" />
-                {{ countryReadable $info.CountryShort }}
-              </span>
-            {{ else }}
-              <span class="default text">{{ .T "Language" }}</span>
-            {{ end }}
+            {{ $language := languageByCode .Context.Language }}
+            <span class="text">
+              <img
+                class="new-flag fixed--flag--margin"
+                style="margin-bottom: 0.2em !important;"
+                src="/static/images/flags/{{ countryCodepoints $language.Country }}.svg" />
+              {{ $language.Name }}
+            </span>
             <i class="fa-solid fa-caret-down"></i>
             <div class="menu">
-              {{ range languageInformation }}
+              {{ range languages }}
                 <div
-                  class="language-select {{ if eq .NameShort $lang }}
+                  class="language-select {{ if eq .Code $language.Code }}
                     selected
                   {{ end }}item"
-                  data-lang="{{ .NameShort }}">
-                  {{ country .CountryShort false }}{{ .Name }}
+                  data-lang="{{ .Code }}">
+                  {{ country .Country false }}{{ .Name }}
                 </div>
               {{ end }}
             </div>

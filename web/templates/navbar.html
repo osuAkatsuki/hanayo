@@ -7,7 +7,7 @@
     {{ end }}"
     id="navbar"
     role="navigation"
-    aria-label="Main navigation"
+    aria-label="{{ .T "Main navigation" }}"
   >
     <div class="ui container">
       <div class="item">
@@ -42,7 +42,7 @@
         {{ end }}
       {{ end }}
       <div class="firetrucking-right-menu">
-        {{ navbarItem .Path (printf "<span data-tooltip=\"Support us! (♥ω♥ ) ~♪\" data-position=\"bottom right\"><i class=\"red heart icon m-less\"></i></span>") "/premium" }}
+        {{ navbarItem .Path (printf "<span data-tooltip=\"%s (♥ω♥ ) ~♪\" data-position=\"bottom right\"><i class=\"red heart icon m-less\"></i></span>" (.T "Support us!" | htmlescaper)) "/premium" }}
 
 
         <div class="item">
@@ -81,13 +81,13 @@
 
 
         <a class="item mobile" onclick="toggleNavbar()">
-          <button class="ui icon button" aria-label="Toggle navigation menu" aria-expanded="false" id="mobile-menu-toggle">
+          <button class="ui icon button" aria-label="{{ .T "Toggle navigation menu" }}" aria-expanded="false" id="mobile-menu-toggle">
             <i class="list icon" aria-hidden="true"></i>
           </button>
         </a>
       </div>
     </div>
-    <div class="mobile-header" role="navigation" aria-label="Mobile navigation">
+    <div class="mobile-header" role="navigation" aria-label="{{ .T "Mobile navigation" }}">
       {{ if .Context.User.Username }}
         <div class="head">
           <a href="/u/{{ .Context.User.ID }}" class="user">
@@ -104,14 +104,14 @@
         <div class="head">
           <a href="#" class="user">
             <img class="avatar" src="https://a.akatsuki.gg/999" />
-            <div class="username">Guest</div>
+            <div class="username">{{ .T "Guest" }}</div>
           </a>
           <div class="user-control">
             <a class="single" href="/login">
-              <span class="header-block--title">Login</span>
+              <span class="header-block--title">{{ .T "Login" }}</span>
             </a>
             <a class="single" href="/register">
-              <span class="header-block--title">Register</span>
+              <span class="header-block--title">{{ .T "Register" }}</span>
             </a>
           </div>
         </div>
@@ -119,10 +119,10 @@
       <div class="mcontent">
         {{ if .Context.User.Username }}
           <a class="single" href="/friends">
-            <span class="header-block--title">Friends</span>
+            <span class="header-block--title">{{ .T "Friends" }}</span>
           </a>
           <a class="single" href="/settings">
-            <span class="header-block--title">Settings</span>
+            <span class="header-block--title">{{ .T "Settings" }}</span>
           </a>
           <div class="single">
             <span
@@ -130,13 +130,13 @@
               data-invoked="false"
               class="header-block--title"
             >
-              Leaderboard
+              {{ .T "Leaderboard" }}
               <i data-dropdown-icon="lb" class="fa-solid fa-caret-down"></i>
             </span>
             <div data-dropdown-menu="lb" class="m-menu" style="display: none;">
-              <a class="single" href="/leaderboard">Performance</a>
-              <a class="single" href="/leaderboard?sort=score">Score</a>
-              <a class="single" href="/clans?mode=0">Clans</a>
+              <a class="single" href="/leaderboard">{{ .T "Performance" }}</a>
+              <a class="single" href="/leaderboard?sort=score">{{ .T "Score" }}</a>
+              <a class="single" href="/clans?mode=0">{{ .T "Clans" }}</a>
             </div>
           </div>
           <div class="single">
@@ -145,7 +145,7 @@
               data-invoked="false"
               class="header-block--title"
             >
-              Information
+              {{ .T "Information" }}
               <i data-dropdown-icon="info" class="fa-solid fa-caret-down"></i>
             </span>
             <div
@@ -153,13 +153,13 @@
               class="m-menu"
               style="display: none;"
             >
-              <a class="single" href="/doc">Documentation</a>
-              <a class="single" href="/doc/tos">Rules</a>
+              <a class="single" href="/doc">{{ .T "Documentation" }}</a>
+              <a class="single" href="/doc/tos">{{ .T "Rules" }}</a>
               <a
                 class="single"
                 href="https://www.youtube.com/channel/UCjf8Fx_BlUr-htEy6hficcQ"
               >
-                Youtube
+                YouTube
               </a>
             </div>
           </div>
@@ -175,10 +175,10 @@
             </div>
           </div>
           <a class="single" href="/discord">
-            <span class="header-block--title">Discord</span>
+            <span class="header-block--title">{{ .T "Discord" }}</span>
           </a>
           <a class="single" href="/logout?k={{ .Session.Get "logout" }}">
-            <span class="header-block--title">Logout</span>
+            <span class="header-block--title">{{ .T "Logout" }}</span>
           </a>
         {{ else }}
           <div class="single">
@@ -187,13 +187,13 @@
               data-invoked="false"
               class="header-block--title"
             >
-              Leaderboard
+              {{ .T "Leaderboard" }}
               <i data-dropdown-icon="lb" class="fa-solid fa-caret-down"></i>
             </span>
             <div data-dropdown-menu="lb" class="m-menu" style="display: none;">
-              <a class="single" href="/leaderboard">Performance</a>
-              <a class="single" href="/leaderboard?sort=score">Score</a>
-              <a class="single" href="/clans?mode=0">Clans</a>
+              <a class="single" href="/leaderboard">{{ .T "Performance" }}</a>
+              <a class="single" href="/leaderboard?sort=score">{{ .T "Score" }}</a>
+              <a class="single" href="/clans?mode=0">{{ .T "Clans" }}</a>
             </div>
           </div>
           <div class="single">
@@ -202,7 +202,7 @@
               data-invoked="false"
               class="header-block--title"
             >
-              Information
+              {{ .T "Information" }}
               <i data-dropdown-icon="info" class="fa-solid fa-caret-down"></i>
             </span>
             <div
@@ -210,13 +210,13 @@
               class="m-menu"
               style="display: none;"
             >
-              <a class="single" href="/doc">Documentation</a>
-              <a class="single" href="/doc/tos">Rules</a>
+              <a class="single" href="/doc">{{ .T "Documentation" }}</a>
+              <a class="single" href="/doc/tos">{{ .T "Rules" }}</a>
               <a
                 class="single"
                 href="https://www.youtube.com/channel/UCjf8Fx_BlUr-htEy6hficcQ"
               >
-                Youtube
+                YouTube
               </a>
             </div>
           </div>
@@ -232,7 +232,7 @@
             </div>
           </div>
           <a class="single" href="/discord">
-            <span class="header-block--title">Discord</span>
+            <span class="header-block--title">{{ .T "Discord" }}</span>
           </a>
         {{ end }}
       </div>

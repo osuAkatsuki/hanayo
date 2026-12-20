@@ -16,8 +16,6 @@
   },
   "dependencies": {
     "fomantic-ui": "^2.9.3",
-    "i18next": "^23.11.2",
-    "i18next-xhr-backend": "^3.2.2",
     "jquery": "^3.7.1",
     "timeago": "^1.6.7"
   }

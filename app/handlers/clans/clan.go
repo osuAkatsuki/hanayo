@@ -48,7 +48,7 @@ func ClanPageHandler(c *gin.Context) {
 	defer tu.Resp(c, 200, "clansample.html", data)
 
 	if data.ClanID == 0 {
-		data.TitleBar = "Clan not found"
+		data.TitleBar = lu.T(c, "Clan not found")
 		data.Messages = append(data.Messages, msg.WarningMessage{lu.T(c, "That clan could not be found.")})
 		return
 	}

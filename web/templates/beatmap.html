@@ -86,9 +86,7 @@
                 <br />
                 <b>{{ $.T "Length" }}:</b>
                 <span id="length"></span>
-                (
-                <span id="drainLength"></span>
-                drain)
+                ({{ $.T "%s drain" "<span id='drainLength'></span>" | html }})
                 <br />
                 <b>{{ $.T "BPM" }}:</b>
                 <span id="bpm"></span>

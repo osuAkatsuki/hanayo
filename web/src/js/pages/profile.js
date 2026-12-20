@@ -29,21 +29,6 @@ function loadApexCharts(callback) {
   document.head.appendChild(script);
 }
 
-// Format ISO timestamp to human-readable date/time
-function formatISODate(isoString) {
-  var date = new Date(isoString);
-  var options = {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    timeZoneName: 'short'
-  };
-  return date.toLocaleString('en-US', options);
-}
-
 // code that is executed on every user profile
 $(document).ready(function () {
   // userID is defined in profile.html - exit early if not on a profile page
@@ -172,22 +157,12 @@ $(document).ready(function () {
       favouriteMode
     );
   };
-  if (i18nLoaded) i();
-  else
-    i18next.on("loaded", function () {
-      i();
-    });
+  i();
 });
 
 function createLabels(dataLength) {
-  var labels = ["Today"];
-  for (var i = 1; i < dataLength; i++) {
-    if (i == 1) {
-      labels.push(`1 day ago`);
-    } else {
-      labels.push(`${i} days ago`);
-    }
-  }
+  var labels = [T("Today")];
+  for (var i = 1; i < dataLength; i++) labels.push(daysAgo(i));
   return labels.reverse();
 }
 
@@ -219,16 +194,16 @@ function applyPeakRankLabel() {
       var rank = addCommas(resp.data.rank);
       var date = Date.parse(resp.data.captured_at);
 
-      // using en-gb because we want `09 Mar 2022` syntax.
-      var formatter = new Intl.DateTimeFormat("en-gb", {
+      var formatter = new Intl.DateTimeFormat(dateLocale, {
         day: "numeric",
         month: "short",
         year: "numeric",
       });
       var formattedDate = formatter.format(date);
-      rankLabel.attr("data-tooltip", `Peak rank: #${rank} on ${formattedDate}`);
+      var peak = { rank: rank, date: formattedDate };
+      rankLabel.attr("data-tooltip", T("Peak rank: #{{- rank }} on {{- date }}", peak));
       rankRow.removeAttr("hidden");
-      rankRowText.text(`#${rank} on ${formattedDate}`);
+      rankRowText.text(T("#{{- rank }} on {{- date }}", peak));
     },
   });
 }
@@ -248,7 +223,7 @@ function getCountryRank(idx) {
 
   var rank = window.countryRankPoints[idx];
   if (rank == undefined || rank == null) {
-    return "N/A";
+    return T("N/A");
   }
 
   return addCommas(rank);
@@ -272,7 +247,7 @@ function getGraphTooltip({ series, seriesIndex, dataPointIndex, w }) {
           ${
             graphType == "rank"
               ? `<div class="apexcharts-tooltip-y-group" style="padding: 2px 0;">
-            <span class="apexcharts-tooltip-text-y-label">Country Rank: </span>
+            <span class="apexcharts-tooltip-text-y-label">${T("Country Rank")}: </span>
             <span class="apexcharts-tooltip-text-y-value">#${getCountryRank(
               dataPointIndex
             )}</span>
@@ -307,7 +282,7 @@ function initialiseChartGraph(graphType, udpate) {
 
   window.graphPoints = [];
   window.countryRankPoints = [];
-  window.graphName = graphType == "pp" ? "Performance Points" : "Global Rank";
+  window.graphName = graphType == "pp" ? T("Performance Points") : T("Global Rank");
   window.graphColor = graphType == "pp" ? brandCyan : brandPurple;
   var yaxisReverse = graphType == "pp" ? false : true;
 
@@ -435,10 +410,10 @@ function initialiseChartGraph(graphType, udpate) {
             },
             formatter: function (value) {
               // Show labels only at key positions
-              if (value === "Today") return "Today";
-              if (value === "30 days ago") return "30d";
-              if (value === "60 days ago") return "60d";
-              if (value === "89 days ago") return "90d";
+              if (value === T("Today")) return value;
+              if (value === daysAgo(30)) return formatUnit(30, "day");
+              if (value === daysAgo(60)) return formatUnit(60, "day");
+              if (value === daysAgo(89)) return formatUnit(90, "day");
               return "";
             },
           },
@@ -703,9 +678,6 @@ function setDefaultScoreTable() {
     );
 }
 
-i18next.on("loaded", function (loaded) {
-  setDefaultScoreTable();
-});
 function initialiseScores(el, mode) {
   el.attr("data-loaded", "1");
   var pinned = defaultScoreTable.clone(true);
@@ -747,7 +719,7 @@ function initialiseScores(el, mode) {
       $("<div class='ui segment margin sui' />").append(
         `<div class='header-top'><h2 class='ui header'>${T(
           "First Place Ranks"
-        )} <span id='first-${firstSuffix}' style='font-size: medium;'>(.. in total)</span></h2></div>`,
+        )} <span id='first-${firstSuffix}' style='font-size: medium;'>(${T("{{- total }} in total", { total: ".." })})</span></h2></div>`,
         first
       ),
       $("<div class='ui segment margin sui' />").append(
@@ -797,8 +769,8 @@ var aPage = {
 };
 
 const scoreNotFoundElement = `<div class="empty-state" id="not-found-container">
-  <div class="empty-state-title">No scores yet</div>
-  <div class="empty-state-description">Play some maps to see scores here</div>
+  <div class="empty-state-title">${T("No scores yet")}</div>
+  <div class="empty-state-description">${T("Play some maps to see scores here")}</div>
 </div>`;
 
 function loadMostPlayedBeatmaps(type, mode) {
@@ -905,7 +877,7 @@ function loadScoresPage(type, mode) {
         let rxAsString =
           preferRelax != 0 ? (preferRelax == 1 ? "r" : "a") : "v";
         let firstSuffix = `${rxAsString}${mode}`;
-        $(`#first-${firstSuffix}`).text(`(${r.total} in total)`);
+        $(`#first-${firstSuffix}`).text(`(${T("{{- total }} in total", { total: r.total })})`);
       }
 
       if (r.scores == null || r.scores.length === 0) {
@@ -960,7 +932,7 @@ function loadScoresPage(type, mode) {
                 )} / ${addCommas(v.max_combo)}x / <b>${getScoreMods(v.mods, true)}</b>
               </div>
               <div class="map-date">
-                <time class="new timeago" datetime="${v.time}" title="${formatISODate(v.time)}">
+                <time class="new timeago" datetime="${v.time}" title="${formatDateTime(v.time)}">
                   ${v.time}
                 </time>
               </div>
@@ -974,7 +946,7 @@ function loadScoresPage(type, mode) {
                 <div class="map-pp">
                   ${ppOrScore(v.pp, v.score)}
                 </div>
-                <div class="map-acc">accuracy:&nbsp;<b>
+                <div class="map-acc">${T("accuracy")}:&nbsp;<b>
                   ${v.accuracy.toFixed(2)}%
                   </b>
                 </div>
@@ -1080,7 +1052,7 @@ function do_pin(table, score, mode) {
 						<div class="map-pp">
 							${ppOrScore(score.pp, score.score)}
 						</div>
-						<div class="map-acc">accuracy:&nbsp;<b>
+						<div class="map-acc">${T("accuracy")}:&nbsp;<b>
 							${score.accuracy.toFixed(2)}%
 							</b>
 						</div>
@@ -1107,7 +1079,7 @@ function pinSuccess(data) {
       preferRelax +
       "] div[data-type=pinned] .scores"
   );
-  if (!table) return showMessage("error", "Tell Flame to fix this");
+  if (!table) return showMessage("error", T("Tell Flame to fix this"));
 
   notFoundElement = table.find("#not-found-container");
   if (table[0].childElementCount === 1 && notFoundElement) {
@@ -1130,7 +1102,7 @@ function pinSuccess(data) {
   var otherScores = $(`[data-btns-score-id="${data["score_id"]}"]`);
   otherScores.find(".pinbutton").remove();
 
-  showMessage("success", "Score pinned.");
+  showMessage("success", T("Score pinned."));
 }
 
 function unpinSuccess(data) {
@@ -1158,7 +1130,7 @@ function unpinSuccess(data) {
     })
     .removeClass("new");
 
-  showMessage("success", "Score unpinned.");
+  showMessage("success", T("Score unpinned."));
 }
 
 function pinScore(id, rx) {
@@ -1182,33 +1154,23 @@ function unpinScore(id, rx) {
 }
 
 function pinButton(id, rx) {
-  return `<a href="#" class="new pinbutton" title="Pin Score" onclick='pinScore("${id}", ${rx})'><i class='pin icon'></i></a>`;
+  return `<a href="#" class="new pinbutton" title="${escapeHTML(T("Pin Score"))}" onclick='pinScore("${id}", ${rx})'><i class='pin icon'></i></a>`;
 }
 
 function unpinButton(id, rx) {
-  return `<a href="#" class="new unpinbutton" title="Unpin Score" onclick='unpinScore("${id}", ${rx})'><i class='pin icon'></i></a>`;
+  return `<a href="#" class="new unpinbutton" title="${escapeHTML(T("Unpin Score"))}" onclick='unpinScore("${id}", ${rx})'><i class='pin icon'></i></a>`;
 }
 
 function downloadStar(id) {
   return (
     "<a href='/web/replays/" +
     id +
-    "' title='Download Replay' class='new downloadstar'><i class='fa-solid fa-download icon'></i></a>"
+    "' title='" +
+    escapeHTML(T("Download Replay")) +
+    "' class='new downloadstar'><i class='fa-solid fa-download icon'></i></a>"
   );
 }
 
-function weightedPP(type, page, idx, pp) {
-  if (type != "best" || pp == 0) return "";
-  var perc = Math.pow(0.95, (page - 1) * 10 + idx);
-  var wpp = pp * perc;
-  return (
-    "<i title='Weighted PP, " +
-    Math.round(perc * 100) +
-    "%'>(" +
-    wpp.toFixed(2) +
-    "pp)</i>"
-  );
-}
 function disableLoadMoreButton(type, mode, enable) {
   var button = $(
     "#scores-zone div[data-mode=" +
@@ -1245,78 +1207,75 @@ function viewScoreInfo() {
   var s = scoreStore[scoreid];
   if (s === undefined) return;
 
-  // data to be displayed in the table.
-  var data = {
-    Points: addCommas(s.score),
-    PP: addCommas(s.pp),
-    Beatmap:
-      "<a href='/b/" +
-      s.beatmap.beatmap_id +
-      "'>" +
-      escapeHTML(s.beatmap.song_name) +
-      "</a>",
-    Accuracy: s.accuracy + "%",
-    "Max combo":
-      addCommas(s.max_combo) +
-      "/" +
-      addCommas(s.beatmap.max_combo) +
-      (s.full_combo ? " " + T("(full combo)") : ""),
-    Difficulty: T("{{ stars }} star", {
-      stars: s.beatmap.difficulty2[modesShort[s.play_mode]],
-      count: Math.round(s.beatmap.difficulty2[modesShort[s.play_mode]]),
-    }),
-    Mods: getScoreMods(s.mods, true),
-  };
-
-  // hits data
-  var hd = {};
-  var trans = modeTranslations[s.play_mode];
-  [
+  // rows of the table
+  var difficulty = s.beatmap.difficulty2[modesShort[s.play_mode]];
+  var hits = [
     s.count_300,
     s.count_100,
     s.count_50,
     s.count_geki,
     s.count_katu,
     s.count_miss,
-  ].forEach(function (val, i) {
-    hd[trans[i]] = val;
-  });
+  ];
+  var rows = [
+    [T("Points"), addCommas(s.score)],
+    [T("PP"), addCommas(s.pp)],
+    [
+      T("Beatmap"),
+      "<a href='/b/" +
+        s.beatmap.beatmap_id +
+        "'>" +
+        escapeHTML(s.beatmap.song_name) +
+        "</a>",
+    ],
+    [T("Accuracy"), s.accuracy + "%"],
+    [
+      T("Max combo"),
+      addCommas(s.max_combo) +
+        "/" +
+        addCommas(s.beatmap.max_combo) +
+        (s.full_combo ? " " + T("(full combo)") : ""),
+    ],
+    [T("Difficulty"), T("{{ stars }} stars", { stars: difficulty })],
+    [T("Mods"), getScoreMods(s.mods, true)],
+    ...hitNames[s.play_mode].map((name, i) => [name, hits[i]]),
+    [T("Ranked?"), s.completed == 3 ? T("Yes") : T("No")],
+    [T("Achieved"), s.time],
+    [T("Mode"), modes[s.play_mode]],
+    [
+      T("File"),
+      "<a href='/web/replays/" +
+        s.id +
+        "' class='new downloadstar'>" +
+        T("Replay") +
+        "</a>",
+    ],
+  ];
 
-  data = $.extend(data, hd, {
-    "Ranked?": T(s.completed == 3 ? "Yes" : "No"),
-    Achieved: s.time,
-    Mode: modes[s.play_mode],
-    File:
-      "<a href='/web/replays/" + s.id + "' class='new downloadstar'>Replay</a>",
-  });
-
-  var els = [];
-  $.each(data, function (key, value) {
-    els.push(
-      $("<tr />").append(
-        $("<td>" + T(key) + "</td>"),
-        $("<td>" + value + "</td>")
-      )
-    );
-  });
+  var els = rows.map(([name, value]) =>
+    $("<tr />").append(
+      $("<td>" + name + "</td>"),
+      $("<td>" + value + "</td>")
+    )
+  );
 
   $("#score-data-table tr").remove();
   $("#score-data-table").append(els);
   $("#profile-score-modal").modal("show");
 }
 
-var modeTranslations = [
-  ["300s", "100s", "50s", "Gekis", "Katus", "Misses"],
-  ["GREATs", "GOODs", "50s", "GREATs (Gekis)", "GOODs (Katus)", "Misses"],
+var hitNames = [
+  ["300s", "100s", "50s", T("Gekis"), T("Katus"), T("Misses")],
+  [T("GREATs"), T("GOODs"), "50s", T("GREATs (Gekis)"), T("GOODs (Katus)"), T("Misses")],
   [
-    "Fruits (300s)",
-    "Ticks (100s)",
-    "Droplets",
-    "Gekis",
-    "Droplet misses",
-    "Misses",
+    T("Fruits (300s)"),
+    T("Ticks (100s)"),
+    T("Droplets"),
+    T("Gekis"),
+    T("Droplet misses"),
+    T("Misses"),
   ],
-  ["300s", "200s", "50s", "Max 300s", "100s", "Misses"],
+  ["300s", "200s", "50s", T("Max 300s"), "100s", T("Misses")],
 ];
 
 function getRank(gameMode, mods, acc, c300, c100, c50, cmiss) {

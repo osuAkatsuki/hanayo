@@ -53,7 +53,7 @@
                   type="password"
                   id="passwd"
                   name="password"
-                  placeholder="{{ .T "********" }}"
+                  placeholder="********"
                   value="{{ .FormData.password }}"
                   required
                   pattern="^.{8,}$" />
@@ -64,7 +64,7 @@
                   tabindex="4"
                   type="password"
                   name="password2"
-                  placeholder="{{ .T "********" }}"
+                  placeholder="********"
                   value="{{ .FormData.password2 }}"
                   required
                   pattern="^.{8,}$"
@@ -103,7 +103,7 @@
           warningDisplayed = true;
           showIdMessage(
             "warning",
-            "The passwords don't match!",
+            {{ .T "The passwords don't match!" }},
             "passwd-warning",
           );
           submitBtn.disabled = true;

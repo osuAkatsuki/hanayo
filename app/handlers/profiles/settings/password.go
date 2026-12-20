@@ -182,9 +182,10 @@ func ChangePasswordSubmitHandler(c *gin.Context) {
 // notifyOldAddress tells the owner, in case somebody else is using their account.
 func notifyOldAddress(c *gin.Context, notice mail.Permit, username string, oldAddress string) {
 	notice.SendInBackground(oldAddress,
-		lu.T(c, "The email address of your Akatsuki account was changed"),
-		lu.T(c,
+		lu.TAfterEnglish(c, "The email address of your Akatsuki account was changed", " / "),
+		lu.TAfterEnglish(c,
 			"Hey <b>%s</b>!<br/><br/>The email address of your Akatsuki account was just changed, so emails about it no longer come here. If that was you, you can ignore this email.<br/>Otherwise, somebody else may know your password. Please write to support@akatsuki.gg or open a ticket on our <a href='%s'>Discord server</a> right away.",
+			"<hr/>",
 			username,
 			settingsState.GetSettings().APP_BASE_URL+"/discord",
 		),

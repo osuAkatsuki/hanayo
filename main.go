@@ -26,6 +26,7 @@ import (
 	clansHandlers "github.com/osuAkatsuki/hanayo/app/handlers/clans"
 	clanCreationHandlers "github.com/osuAkatsuki/hanayo/app/handlers/clans/create"
 	connectionHandlers "github.com/osuAkatsuki/hanayo/app/handlers/connections"
+	docsHandlers "github.com/osuAkatsuki/hanayo/app/handlers/docs"
 	errorHandlers "github.com/osuAkatsuki/hanayo/app/handlers/errors"
 	ircHandlers "github.com/osuAkatsuki/hanayo/app/handlers/irc"
 	miscHandlers "github.com/osuAkatsuki/hanayo/app/handlers/misc"
@@ -204,6 +205,8 @@ func generateEngine() *gin.Engine {
 	r.POST("/register", registerHandlers.RegisterSubmitHandler)
 	r.GET("/register/verify", registerHandlers.VerifyAccountPageHandler)
 	r.GET("/register/welcome", registerHandlers.WelcomePageHandler)
+
+	r.GET("/doc/:id", docsHandlers.DocPageHandler)
 
 	r.GET("/clans/create", clanCreationHandlers.ClanCreatePageHandler)
 	r.POST("/clans/create", sameOrigin, clanCreationHandlers.ClanCreateSubmitHandler)

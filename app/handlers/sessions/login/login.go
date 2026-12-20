@@ -77,11 +77,11 @@ func LoginSubmitHandler(c *gin.Context) {
 	passwordMD5 := cryptography.MakeMD5(c.PostForm("password"))
 	attempt, err := limits.BeginLogin(su.ClientIP(c), data.ID, entered, passwordMD5, captchaSolved(c))
 	if err == limits.ErrTooManyWrongPasswords || err == limits.ErrCaptchaNeeded {
-		message := "There were too many wrong passwords. Please try again in an hour."
+		message := lu.T(c, "There were too many wrong passwords. Please try again in an hour.")
 		if err == limits.ErrCaptchaNeeded {
-			message = "There were too many wrong passwords. Please solve the captcha to log in."
+			message = lu.T(c, "There were too many wrong passwords. Please solve the captcha to log in.")
 		}
-		tu.Simple(c, tu.GetSimple("/login"), []msg.Message{msg.ErrorMessage{lu.T(c, message)}},
+		tu.Simple(c, tu.GetSimple("/login"), []msg.Message{msg.ErrorMessage{message}},
 			map[string]interface{}{"captcha": err == limits.ErrCaptchaNeeded})
 		return
 	}

@@ -118,7 +118,7 @@ func ClanCreateSubmitHandler(c *gin.Context) {
 
 func clanCreateResp(c *gin.Context, messages ...msg.Message) {
 	tu.Resp(c, 200, "clans/create.html", &models.BaseTemplateData{
-		TitleBar:      "Create Clan",
+		TitleBar:      lu.T(c, "Create Clan"),
 		BannerContent: "register.jpg",
 		BannerType:    1,
 		Messages:      messages,
