@@ -14,7 +14,7 @@ MinPrivileges=2
       {{ template "settingsSidebar" . }}
       <div class="twelve wide column">
         <div class="ui segment">
-          <h3 class="ui header">{{ .T "Download your data" }}</h3>
+          <h2 class="ui medium header">{{ .T "Download your data" }}</h2>
           <p>
             {{ .T "Get a copy of what we store about your account, such as your scores, statistics and messages. It's a zip file that also explains what's in it and what isn't." }}
           </p>
@@ -23,8 +23,8 @@ MinPrivileges=2
           </p>
           <form class="ui form" method="post" action="/settings/data">
             <div class="field">
-              <label>{{ .T "Current password" }}</label>
-              <input
+              <label for="field-currentpassword">{{ .T "Current password" }}</label>
+              <input id="field-currentpassword"
                 type="password"
                 name="currentpassword"
                 autocomplete="current-password"
@@ -39,7 +39,7 @@ MinPrivileges=2
           </form>
         </div>
         <div class="ui segment">
-          <h3 class="ui header">{{ .T "Delete your account" }}</h3>
+          <h2 class="ui medium header">{{ .T "Delete your account" }}</h2>
           <p>
             {{ .T "Write to support@akatsuki.gg or open a ticket on our <a href='/discord'>Discord server</a>. Our <a href='/doc/privacy'>privacy policy</a> explains what we delete and what we keep." | html }}
           </p>

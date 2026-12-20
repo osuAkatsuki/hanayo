@@ -13,17 +13,13 @@ BannerType=1
     <div class="ui segments">
       <div class="ui segment">
         <div class="ui small buttons">
-          <a href="/friends">
-            <button class="ui button active">
+          <a href="/friends" class="ui button active" aria-current="page">
               {{ .T "Friends" }}
-            </button>
-          </a>
-          {{ if has .Context.User.Privileges 8388608 }}
-            <a href="/followers">
-              <button class="ui button">
-                {{ .T "Followers" }}
-              </button>
             </a>
+          {{ if has .Context.User.Privileges 8388608 }}
+            <a href="/followers" class="ui button">
+                {{ .T "Followers" }}
+              </a>
           {{ else }}
             <span data-position="bottom left" data-tooltip='{{ .T "Requires Akatsuki+" }}'>
               <div class="ui button btn-disabled">
@@ -53,20 +49,18 @@ BannerType=1
                         style="opacity: 0.5"
                       {{ end }} />
                     <a href="/u/{{ .id }}">
-                      <h1
+                      <h2
                         class="header"
                         {{ if not (has .privileges 1) }}
                           style="opacity: 0.5"
                         {{ end }}>
                         {{ if .country }}
-                          <img
-                            class="new-flag fixed--flag--cards"
-                            src="/static/images/flags/{{ countryCodepoints .country }}.svg" />
+                          {{ $.Flag .country "fixed--flag--cards" }}
                         {{ end }}
                         <span>
                           {{ .username }}
                         </span>
-                      </h1>
+                      </h2>
                     </a>
                   </div>
                   <div
@@ -76,8 +70,9 @@ BannerType=1
                     {{ else }}
                       {{ $.T "Friend" }}
                     {{ end }}">
-                    <div
-                      class="ui compact labeled button small-text-btn"
+                    <button
+                      type="button"
+                      class="plain ui compact labeled button small-text-btn"
                       data-userid="{{ .id }}">
                       <i
                         class="{{ if .is_mutual }}
@@ -92,7 +87,7 @@ BannerType=1
                           {{ $.T "Remove" }}
                         {{ end }}
                       </span>
-                    </div>
+                    </button>
                   </div>
                 </div>
               </div>

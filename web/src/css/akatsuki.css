@@ -1208,7 +1208,7 @@ body::-webkit-scrollbar-thumb {
   margin-top: 24px;
 }
 
-.connections-section h3 {
+.connections-section h2 {
   margin: 0 0 12px;
   font-size: 1.1rem;
 }
@@ -1521,4 +1521,139 @@ html:not([lang="en"]) :is(h1, h2, h3, .page-tagline) {
 .grade-badge-a .grade-label {
   color: #8ef97d;
   text-shadow: 0 0 8px rgba(142, 249, 125, 0.5);
+}
+
+/* Only for screen readers */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px !important;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 8px;
+  z-index: 2000;
+  padding: 10px 16px;
+  color: #fff;
+  background: #000;
+  border-radius: 0 0 8px 8px;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* A button that looks like the text or icon in it */
+button.plain {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+button.plain:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+:focus-visible,
+.ui.input input:focus-visible,
+.ui.form input:focus-visible,
+.ui.form textarea:focus-visible,
+.ui.form select:focus-visible,
+.ui.dropdown:focus-visible,
+.ui.button:focus-visible {
+  outline: 2px solid #acd2f9 !important;
+  outline-offset: 2px;
+}
+
+main:focus-visible,
+.ui.modal:focus-visible {
+  outline: none !important;
+}
+
+.message-close,
+.modal-close {
+  position: absolute !important;
+  top: 8px;
+  right: 10px;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  text-align: center !important;
+}
+
+.footer {
+  text-align: center;
+}
+
+.footer-links {
+  display: inline-block;
+}
+
+#language-selector {
+  position: relative;
+  display: inline-block;
+  margin-left: 5px;
+}
+
+/* The list is the browser's own, so it works with keyboards, screen readers and phones */
+#language-selector select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  font-size: 16px;
+  color: #fff;
+  background: #222;
+  opacity: 0;
+  cursor: pointer;
+}
+
+#language-selector:has(select:focus-visible) {
+  outline: 2px solid #acd2f9;
+  outline-offset: 2px;
+}
+
+.docs-text a,
+.ui.segment p a:not(.button),
+.ui.list > li a,
+.event-container a,
+.underlined-links a {
+  text-decoration: underline;
+}
+
+.ui.segment > h2.clan-heading,
+h2.clan-heading {
+  margin: -6px 0 22px;
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.team-intro {
+  font-size: 1.28rem;
+  font-weight: 700;
+}
+
+h2.ui.heading.big {
+  font-size: 2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

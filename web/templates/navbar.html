@@ -17,17 +17,17 @@
       </div>
       {{ if $isRAP }}
       {{ else }}
-        <div class="ui dropdown item" aria-haspopup="true">
+        <div class="ui dropdown item" role="group">
           <span>{{ .T "Leaderboard" }}</span>
-          <div class="menu" role="menu">
+          <div class="menu">
             {{ navbarItem .Path (.T "Performance") "/leaderboard" }}
             {{ navbarItem .Path (.T "Score") "/leaderboard?sort=score" }}
             {{ navbarItem .Path (.T "Clans") "/clans?mode=0" }}
           </div>
         </div>
-        <div class="ui dropdown item" aria-haspopup="true">
+        <div class="ui dropdown item" role="group">
           <span>{{ .T "Information" }}</span>
-          <div class="menu" role="menu">
+          <div class="menu">
             {{/* navbarItem .Path (.T "About Akatsuki") "/about" */}}
             {{ navbarItem .Path (.T "Documentation") "/doc" }}
             {{ navbarItem .Path (.T "Rules") "/doc/tos" }}
@@ -42,7 +42,7 @@
         {{ end }}
       {{ end }}
       <div class="firetrucking-right-menu">
-        {{ navbarItem .Path (printf "<span data-tooltip=\"%s (♥ω♥ ) ~♪\" data-position=\"bottom right\"><i class=\"red heart icon m-less\"></i></span>" (.T "Support us!" | htmlescaper)) "/premium" }}
+        {{ navbarItem .Path (printf "<span data-tooltip=\"%[1]s (♥ω♥ ) ~♪\" data-position=\"bottom right\"><i class=\"red heart icon m-less\" role=\"img\" aria-label=\"%[1]s\"></i></span>" (.T "Support us!" | htmlescaper)) "/premium" }}
 
 
         <div class="item">
@@ -51,6 +51,7 @@
               <input
                 class="prompt"
                 type="text"
+                aria-label="{{ .T "Looking for someone?" }}"
                 placeholder="{{ .T "Looking for someone?" }}"
                 id="user-search-input"
               />
@@ -60,14 +61,14 @@
         </div>
 
         {{ if .Context.User.Username }}
-          <div class="ui dropdown item" aria-haspopup="true">
+          <div class="ui dropdown item" role="group">
             <img
               class="ui avatar image"
               src="{{ config "PUBLIC_AVATARS_SERVICE_BASE_URL" }}/{{ .Context.User.ID }}"
               alt=""
             />
             <span>{{ .Context.User.Username }}</span>
-            <div class="menu" role="menu">
+            <div class="menu">
               {{ navbarItem .Path (.T "Profile") (printf "/u/%d" .Context.User.ID) }}
               {{ navbarItem .Path (.T "Friends") "/friends" }}
               {{ navbarItem .Path (.T "Settings") "/settings" }}
@@ -80,11 +81,11 @@
         {{ end }}
 
 
-        <a class="item mobile" onclick="toggleNavbar()">
-          <button class="ui icon button" aria-label="{{ .T "Toggle navigation menu" }}" aria-expanded="false" id="mobile-menu-toggle">
+        <div class="item mobile">
+          <button type="button" class="ui icon button" onclick="toggleNavbar()" aria-label="{{ .T "Toggle navigation menu" }}" aria-expanded="false" id="mobile-menu-toggle">
             <i class="list icon" aria-hidden="true"></i>
           </button>
-        </a>
+        </div>
       </div>
     </div>
     <div class="mobile-header" role="navigation" aria-label="{{ .T "Mobile navigation" }}">
@@ -94,6 +95,7 @@
             <img
               class="avatar"
               src="{{ .Conf.PUBLIC_AVATARS_SERVICE_BASE_URL }}/{{ .Context.User.ID }}"
+              alt=""
             />
             <div class="username">
               {{ .Context.User.Username }}
@@ -102,10 +104,10 @@
         </div>
       {{ else }}
         <div class="head">
-          <a href="#" class="user">
-            <img class="avatar" src="https://a.akatsuki.gg/999" />
+          <div class="user">
+            <img class="avatar" src="https://a.akatsuki.gg/999" alt="" />
             <div class="username">{{ .T "Guest" }}</div>
-          </a>
+          </div>
           <div class="user-control">
             <a class="single" href="/login">
               <span class="header-block--title">{{ .T "Login" }}</span>
@@ -125,14 +127,15 @@
             <span class="header-block--title">{{ .T "Settings" }}</span>
           </a>
           <div class="single">
-            <span
+            <button
+              type="button"
               data-menu="lb"
-              data-invoked="false"
-              class="header-block--title"
+              aria-expanded="false"
+              class="plain header-block--title"
             >
               {{ .T "Leaderboard" }}
               <i data-dropdown-icon="lb" class="fa-solid fa-caret-down"></i>
-            </span>
+            </button>
             <div data-dropdown-menu="lb" class="m-menu" style="display: none;">
               <a class="single" href="/leaderboard">{{ .T "Performance" }}</a>
               <a class="single" href="/leaderboard?sort=score">{{ .T "Score" }}</a>
@@ -140,14 +143,15 @@
             </div>
           </div>
           <div class="single">
-            <span
+            <button
+              type="button"
               data-menu="info"
-              data-invoked="false"
-              class="header-block--title"
+              aria-expanded="false"
+              class="plain header-block--title"
             >
               {{ .T "Information" }}
               <i data-dropdown-icon="info" class="fa-solid fa-caret-down"></i>
-            </span>
+            </button>
             <div
               data-dropdown-menu="info"
               class="m-menu"
@@ -168,6 +172,7 @@
               <input
                 class="prompt"
                 type="text"
+                aria-label="{{ .T "Looking for someone?" }}"
                 placeholder="{{ .T "Looking for someone?" }}"
                 id="user-search-input"
               />
@@ -182,14 +187,15 @@
           </a>
         {{ else }}
           <div class="single">
-            <span
+            <button
+              type="button"
               data-menu="lb"
-              data-invoked="false"
-              class="header-block--title"
+              aria-expanded="false"
+              class="plain header-block--title"
             >
               {{ .T "Leaderboard" }}
               <i data-dropdown-icon="lb" class="fa-solid fa-caret-down"></i>
-            </span>
+            </button>
             <div data-dropdown-menu="lb" class="m-menu" style="display: none;">
               <a class="single" href="/leaderboard">{{ .T "Performance" }}</a>
               <a class="single" href="/leaderboard?sort=score">{{ .T "Score" }}</a>
@@ -197,14 +203,15 @@
             </div>
           </div>
           <div class="single">
-            <span
+            <button
+              type="button"
               data-menu="info"
-              data-invoked="false"
-              class="header-block--title"
+              aria-expanded="false"
+              class="plain header-block--title"
             >
               {{ .T "Information" }}
               <i data-dropdown-icon="info" class="fa-solid fa-caret-down"></i>
-            </span>
+            </button>
             <div
               data-dropdown-menu="info"
               class="m-menu"
@@ -225,6 +232,7 @@
               <input
                 class="prompt"
                 type="text"
+                aria-label="{{ .T "Looking for someone?" }}"
                 placeholder="{{ .T "Looking for someone?" }}"
                 id="user-search-input"
               />

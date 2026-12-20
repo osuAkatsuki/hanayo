@@ -24,46 +24,46 @@
               method="post"
               action="/register">
               <div class="field">
-                <label>
+                <label for="field-username">
                   {{ .T "Username (2 to 15 characters, alphanumeric, spaces, <code>_[]-</code>)" | html }}
                 </label>
-                <input
-                  tabindex="1"
+                <input id="field-username"
                   type="text"
                   name="username"
+                  autocomplete="username"
                   placeholder="{{ .T "eg. Aika" }}"
                   value="{{ .FormData.username }}"
                   required
                   pattern="^[A-Za-z0-9 _\[\]-]{2,15}$" />
               </div>
               <div class="field">
-                <label>{{ .T "Email" }}</label>
-                <input
-                  tabindex="2"
+                <label for="field-email">{{ .T "Email" }}</label>
+                <input id="field-email"
                   type="email"
                   name="email"
+                  autocomplete="email"
                   placeholder="{{ .T "eg. aika@akatsuki.gg" }}"
                   value="{{ .FormData.email }}"
                   required />
               </div>
               <div class="field">
-                <label>{{ .T "Password (at least 8 characters)" }}</label>
+                <label for="passwd">{{ .T "Password (at least 8 characters)" }}</label>
                 <input
-                  tabindex="3"
                   type="password"
                   id="passwd"
                   name="password"
+                  autocomplete="new-password"
                   placeholder="********"
                   value="{{ .FormData.password }}"
                   required
                   pattern="^.{8,}$" />
               </div>
               <div class="field">
-                <label>{{ .T "Confirm Password" }}</label>
-                <input
-                  tabindex="4"
+                <label for="field-password2">{{ .T "Confirm Password" }}</label>
+                <input id="field-password2"
                   type="password"
                   name="password2"
+                  autocomplete="new-password"
                   placeholder="********"
                   value="{{ .FormData.password2 }}"
                   required
@@ -80,7 +80,6 @@
           </div>
           <div class="ui right aligned segment">
             <button
-              tabindex="4"
               class="ui primary button"
               id="submit-btn"
               type="submit"

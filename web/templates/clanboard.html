@@ -61,15 +61,13 @@ BannerType=1
     <table class="ui table clan-table">
       <thead>
         {{ if eq $sort "1s" }}
-          {{ template "simplepag" 3 }}
+          {{ template "simplepag" (slice $ 3) }}
         {{ else }}
-          {{ template
-            "simplepag" 5
-          }}
+          {{ template "simplepag" (slice $ 5) }}
         {{ end }}
         <tr>
-          <th class="one wide l-head"></th>
-          <th class="eleven wide l-head"></th>
+          <th class="one wide l-head"><span class="sr-only">{{ .T "Rank" }}</span></th>
+          <th class="eleven wide l-head"><span class="sr-only">{{ .T "Clan" }}</span></th>
           {{ if eq $sort "1s" }}
             <th class="two wide l-head center aligned">{{ .T "#1 Count" }}</th>
           {{ else }}
@@ -86,11 +84,9 @@ BannerType=1
       <tbody></tbody>
       <tfoot>
         {{ if eq $sort "1s" }}
-          {{ template "simplepag" 3 }}
+          {{ template "simplepag" (slice $ 3) }}
         {{ else }}
-          {{ template
-            "simplepag" 5
-          }}
+          {{ template "simplepag" (slice $ 5) }}
         {{ end }}
       </tfoot>
     </table>

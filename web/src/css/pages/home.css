@@ -53,6 +53,12 @@
   padding: 1rem 0;
 }
 
+.hero-title {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
 .hero-wordmark {
   height: 60px;
   margin-bottom: 0.75rem;

@@ -1,9 +1,16 @@
+// Marks one of several buttons as the chosen one.
+function choose(chosen, all) {
+  document.querySelectorAll(all).forEach(button => {
+    button.classList.toggle('active', button === chosen);
+    button.setAttribute('aria-pressed', button === chosen);
+  });
+}
+
 // Activity feed tab switching
 document.querySelectorAll('.activity-tab').forEach(tab => {
   tab.addEventListener('click', () => {
-    document.querySelectorAll('.activity-tab').forEach(t => t.classList.remove('active'));
+    choose(tab, '.activity-tab');
     document.querySelectorAll('.activity-content').forEach(c => c.classList.remove('active'));
-    tab.classList.add('active');
     document.getElementById(tab.dataset.tab).classList.add('active');
   });
 });
@@ -32,7 +39,7 @@ function updateModeAvailability() {
   if (!available.includes(currentMode)) {
     currentMode = available[0];
     document.querySelectorAll('#mode-selector .mode-btn').forEach(btn => {
-      btn.classList.toggle('active', parseInt(btn.dataset.mode) === currentMode);
+      if (parseInt(btn.dataset.mode) === currentMode) choose(btn, '#mode-selector .mode-btn');
     });
   }
 }
@@ -171,8 +178,7 @@ async function updateActivityData() {
 // RX selector (Vanilla/Relax/Autopilot)
 document.querySelectorAll('#rx-selector .mode-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('#rx-selector .mode-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    choose(btn, '#rx-selector .mode-btn');
     currentRx = parseInt(btn.dataset.rx);
     updateModeAvailability();
     updateActivityData();
@@ -183,8 +189,7 @@ document.querySelectorAll('#rx-selector .mode-btn').forEach(btn => {
 document.querySelectorAll('#mode-selector .mode-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     if (btn.disabled) return;
-    document.querySelectorAll('#mode-selector .mode-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    choose(btn, '#mode-selector .mode-btn');
     currentMode = parseInt(btn.dataset.mode);
     updateActivityData();
   });

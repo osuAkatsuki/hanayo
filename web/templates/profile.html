@@ -1,4 +1,7 @@
 {{ define "tpl" }}
+  {{ if not .UserID }}
+    <h1 class="sr-only">{{ .TitleBar }}</h1>
+  {{ end }}
   {{ if .UserID }}
     {{ $gqm := atoi (.Gin.Query "mode") }}
     {{ $global := . }}
@@ -66,7 +69,8 @@
                       <div class="profile-country">
                         <img
                           src="/static/images/flags/{{ countryCodepoints .country }}.svg"
-                          class="pflag" />
+                          class="pflag"
+                          alt="" />
                         <div class="profile-country-name">
                           {{ $global.CountryName .country }}
                         </div>
@@ -124,9 +128,10 @@
                       </div>
                       <div class="profile-actions">
                         {{ if and (ne $global.Context.User.ID $global.UserID) (ne $global.Context.User.ID 0) }}
-                          <a
+                          <button
+                            type="button"
                             class="ui button loading action-button"
-                            id="add-friend-button"></a>
+                            id="add-friend-button"></button>
                         {{ end }}
                         {{ if eq $global.Context.User.ID $global.UserID }}
                           <a
@@ -180,7 +185,8 @@
                           <div class="profile-rank">
                             <img
                               src="/static/images/flags/{{ countryCodepoints $user.country }}.svg"
-                              class="profile-rank-flag" />
+                              class="profile-rank-flag"
+                              alt="{{ $global.CountryName $user.country }}" />
                             #{{ with .country_leaderboard_rank }}
                               {{ humanize . }}
                             {{ else }}
@@ -323,7 +329,8 @@
                                     href="/leaderboard?mode={{ $k }}&rx=0&country={{ $user.country }}">
                                     <img
                                       src="/static/images/flags/{{ countryCodepoints $user.country }}.svg"
-                                      class="new-flag new-flag-margin" />
+                                      class="new-flag new-flag-margin"
+                                      alt="{{ $global.CountryName $user.country }}" />
                                   </a>
                                 </b>
                               </td>
@@ -444,7 +451,7 @@
                   {{ $global.T "PP" }}
                 </button>
               </div>
-              <div id="profile-history-graph" style="display: none;"></div>
+              <div id="profile-history-graph" role="img" aria-label="{{ $global.T "Rank and pp of the last 90 days" }}" style="display: none;"></div>
               <div id="profile-history-not-found" class="empty-state" style="display: none">
                 <div class="empty-state-title">{{ $global.T "No history available" }}</div>
                 <div class="empty-state-description">{{ $global.T "Play some maps to start tracking progress" }}</div>
@@ -480,17 +487,19 @@
               <div id="achievements" class="ui grid achivement-data"></div>
               <div class="right aligned">
                 <div class="extra-block">
-                  <a class="show-button" id="load-more-achievements">
+                  <button type="button" class="show-button" id="load-more-achievements">
                     {{ $global.T "Load more" }}
-                  </a>
+                  </button>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div id="profile-score-modal" class="ui modal">
-          <i class="close icon"></i>
+        <div id="profile-score-modal" class="ui modal" aria-label="{{ $global.T "Score details" }}">
+          <button type="button" class="plain modal-close" aria-label="{{ $global.T "Close" }}">
+            <i class="close icon"></i>
+          </button>
           <div class="content">
             <table class="ui definition table" id="score-data-table"></table>
           </div>

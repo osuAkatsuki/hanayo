@@ -1,4 +1,7 @@
 {{ define "tpl" }}
+  {{ if not .Found }}
+    <h1 class="sr-only">{{ .TitleBar }}</h1>
+  {{ end }}
   <link rel="stylesheet" href="{{ asset "/static/css/pages/leaderboard.min.css" }}" />
   <div class="ui container">
     {{ $ := . }}

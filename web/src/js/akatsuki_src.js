@@ -215,7 +215,9 @@ var singlePageSnippets = {
                     v.country.toLowerCase() +
                     "'><img src='/static/images/flags/" +
                     codepoints +
-                    ".svg' class='new-flag nopad'></img></a><a href='/u/" +
+                    ".svg' class='new-flag nopad' alt='" +
+                    escapeHTML(countryName(v.country)) +
+                    "'></a><a href='/u/" +
                     v.id +
                     "?mode=" +
                     favouriteMode +
@@ -267,7 +269,7 @@ var singlePageSnippets = {
 
     // country stuff
     $("#country-chooser-modal").on("click", function () {
-      $(".ui.modal").modal("show");
+      showModal($(".ui.modal"));
     });
 
     $(".lb-country").on("click", function () {
@@ -368,7 +370,7 @@ var singlePageSnippets = {
 
   "/team": function () {
     $("#everyone").on("click", function () {
-      $(".ui.modal").modal("show");
+      showModal($(".ui.modal"));
     });
   },
 
@@ -646,7 +648,7 @@ var singlePageSnippets = {
 
 $(document).ready(function () {
   // semantic stuff
-  $(".message .close").on("click", closeClosestMessage);
+  $(".message-close").on("click", closeClosestMessage);
   $(".ui.checkbox").checkbox();
   $(".ui.dropdown").dropdown();
   $(".ui.progress").progress();
@@ -711,12 +713,8 @@ $(document).ready(function () {
   $.timeago.settings.allowFuture = true;
   $("time.timeago").timeago();
 
-  // Language selector
-  $(".language-select").on("click", function (event) {
-    event.stopPropagation();
-    event.stopImmediatePropagation();
-    var lang = $(this).data("lang");
-    document.cookie = "language=" + lang + ";path=/;max-age=31536000";
+  $("#language-selector select").on("change", function () {
+    document.cookie = "language=" + this.value + ";path=/;max-age=31536000";
     window.location.reload();
   });
 
@@ -728,13 +726,13 @@ $(document).ready(function () {
     var $dropdownIcon = $('[data-dropdown-icon="' + dropdownType + '"]');
 
     if (!isInvoked) {
-      $(this).data("invoked", "true");
+      $(this).data("invoked", "true").attr("aria-expanded", "true");
       $dropdown.slideDown(300, function () {
         $dropdown.css("display", "");
         $dropdownIcon.removeClass("fa-caret-down").addClass("fa-caret-up");
       });
     } else {
-      $(this).data("invoked", "false");
+      $(this).data("invoked", "false").attr("aria-expanded", "false");
       $dropdown.slideUp(300, function () {
         $dropdown.css("display", "none");
         $dropdownIcon.removeClass("fa-caret-up").addClass("fa-caret-down");
@@ -766,6 +764,10 @@ $(document).ready(function () {
   });
 });
 
+function closeButton(className) {
+  return `<button type="button" class="plain ${className}" aria-label="${escapeHTML(T("Close"))}"><i class="fa-solid fa-xmark"></i></button>`;
+}
+
 function closeClosestMessage() {
   $(this)
     .closest(".message")
@@ -778,11 +780,12 @@ function showMessage(type, message) {
   var newEl = $(
     '<div class="ui ' +
       type +
-      ' message hidden"><i class="close icon"></i>' +
+      ' message hidden">' +
+      closeButton("message-close") +
       message +
       "</div>"
   );
-  newEl.find(".close.icon").click(closeClosestMessage);
+  newEl.find(".message-close").click(closeClosestMessage);
   $("#messages-container").append(newEl);
   newEl.slideDown(300);
 }
@@ -793,11 +796,12 @@ function showIdMessage(type, message, id) {
       id +
       '" class="ui ' +
       type +
-      ' message hidden"><i class="close icon"></i>' +
+      ' message hidden">' +
+      closeButton("message-close") +
       message +
       "</div>"
   );
-  newEl.find(".close.icon").click(closeClosestMessage);
+  newEl.find(".message-close").click(closeClosestMessage);
   $("#messages-container").append(newEl);
   newEl.slideDown(300);
 }
@@ -887,27 +891,19 @@ function escapeHTML(str) {
 }
 
 function setupSimplepag(callback) {
-  var el = $(".simplepag");
-  el.find(".left.floated .item").on("click", function () {
-    if ($(this).hasClass("disabled")) return false;
+  $(".simplepag .left.floated .item").on("click", function () {
     page--;
     callback();
   });
-  el.find(".right.floated .item").on("click", function () {
-    if ($(this).hasClass("disabled")) return false;
+  $(".simplepag .right.floated .item").on("click", function () {
     page++;
     callback();
   });
 }
 
 function disableSimplepagButtons(right) {
-  var el = $(".simplepag");
-
-  if (page <= 1) el.find(".left.floated .item").addClass("disabled");
-  else el.find(".left.floated .item").removeClass("disabled");
-
-  if (right) el.find(".right.floated .item").addClass("disabled");
-  else el.find(".right.floated .item").removeClass("disabled");
+  $(".simplepag .left.floated .item").prop("disabled", page <= 1);
+  $(".simplepag .right.floated .item").prop("disabled", right);
 }
 
 window.URL = window.URL || window.webkitURL;
@@ -997,7 +993,7 @@ function modBadges(number, mode) {
     var multiplier = total && scoreMultiplier([mod], mode);
     if (total && mods.length > 1)
       multiplier = T("{{- multiplier }}, all mods together {{- total }}", { multiplier, total });
-    return `<span class="mod mod-${mod[2]}" data-name="${mod[1]}" data-multiplier="${escapeHTML(multiplier)}">${mod[0]}</span>`;
+    return `<span class="mod mod-${mod[2]}" role="img" aria-label="${mod[1]}" data-name="${mod[1]}" data-multiplier="${escapeHTML(multiplier)}">${mod[0]}</span>`;
   });
   return `<span class="mods">${badges.join("")}</span>`;
 }
@@ -1104,6 +1100,51 @@ function T(text, values) {
   return translated.replace(/{{(-?) (\w+) }}/g, function (_, raw, name) {
     return raw ? values[name] : escapeHTML(values[name]);
   });
+}
+
+// showModal opens a popup. While it's open, the page behind it can't be used, and the keyboard goes back to
+// where it was when it closes.
+function showModal($modal) {
+  var before = document.activeElement;
+  var $page = $("#app, .footer, .skip-link");
+  $modal
+    .attr({ role: "dialog", "aria-modal": "true", tabindex: -1 })
+    .modal({
+      autofocus: false,
+      onShow: () => $page.prop("inert", true),
+      onVisible: () => $modal.trigger("focus"),
+      onHide: () => $page.prop("inert", false),
+      onHidden: () => before && before.focus(),
+    })
+    .modal("show");
+}
+
+$(document).on("click", ".modal-close", function () {
+  $(this).closest(".ui.modal").modal("hide");
+});
+
+// Menus mark the chosen item with a class, which screen readers don't see.
+var chosenItems =
+  "#mode-menu > a, #rx-menu > a, #cmode-menu > a, #sort-menu > a, #country-menu > button";
+function markChosenItems() {
+  $(chosenItems).each(function () {
+    var $item = $(this);
+    if ($item.hasClass("active")) $item.attr("aria-current", "true");
+    else $item.removeAttr("aria-current");
+    var disabled = $item.hasClass("disabled");
+    $item.attr({ "aria-disabled": disabled, tabindex: disabled ? -1 : 0 });
+  });
+}
+$(document).on("click", chosenItems, () => setTimeout(markChosenItems));
+$(window).on("load", markChosenItems);
+
+// countryName returns what a country is called in the page's language.
+function countryName(code) {
+  try {
+    return new Intl.DisplayNames([hanayoConf.language], { type: "region" }).of(code.toUpperCase());
+  } catch {
+    return code;
+  }
 }
 
 // daysAgo returns how long ago something was, in the page's language.

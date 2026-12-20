@@ -4,6 +4,9 @@ Include=clan_member.html
 */}}
 {{/* prettier-ignore-end */}}
 {{ define "tpl" }}
+  {{ if not .ClanID }}
+    <h1 class="sr-only">{{ .TitleBar }}</h1>
+  {{ end }}
   <link rel="stylesheet" href="{{ asset "/static/css/pages/clanpage.min.css" }}" />
   {{ if .ClanID }}
     {{ $global := . }}
@@ -100,7 +103,7 @@ Include=clan_member.html
           <div class="ui two column divided stackable grid segment">
             <div class="row">
               <div class="column">
-                <h1 class="ui heading">{{ $.T "Clan Statistics" }}</h1>
+                <h2 class="ui heading big">{{ $.T "Clan Statistics" }}</h2>
                 <p>{{ $.T "The statistics of the clan." }}</p>
                 {{ range $k, $v := modes }}
                   <div
@@ -220,7 +223,7 @@ Include=clan_member.html
                   </div>
                 {{ end }}
 
-                <h1 class="ui heading">{{ $global.T "Clan Owner" }}</h1>
+                <h2 class="ui heading big">{{ $global.T "Clan Owner" }}</h2>
                 <p>
                   {{ $.T "The leader of the clan." }}
                   <br />
@@ -232,7 +235,7 @@ Include=clan_member.html
             </div>
           </div>
           <div class="ui aligned segment">
-            <h1 class="ui heading">{{ $.T "Members" }}</h1>
+            <h2 class="ui heading big">{{ $.T "Members" }}</h2>
             {{ template "clanMembers" (slice $ ($.Get "clans/members?id=%v" (int $.ClanID))) }}
           </div>
         </div>

@@ -739,6 +739,8 @@
   background: var(--color-bg-elevated);
   color: var(--color-text-primary);
   margin: 0px 8px 8px 8px;
+  font: inherit;
+  border: 0;
   cursor: pointer;
 }
 

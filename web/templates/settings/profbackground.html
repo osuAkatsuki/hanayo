@@ -10,6 +10,7 @@ AdditionalJS=https://cdnjs.cloudflare.com/ajax/libs/jquery-minicolors/2.2.4/jque
 */}}
 {{/* prettier-ignore-end */}}
 {{ define "tpl" }}
+  <h1 class="sr-only">{{ .T "Profile background" }}</h1>
   <div class="ui container">
     <div class="ui stackable grid">
       {{ template "settingsSidebar" . }}
@@ -21,7 +22,7 @@ AdditionalJS=https://cdnjs.cloudflare.com/ajax/libs/jquery-minicolors/2.2.4/jque
           {{ $value := or $d.value.String "" }}
           {{ $time  := or $d.time.Int 0 }}
           <p>
-            <select class="ui dropdown" id="background-type" name="type">
+            <select class="ui dropdown" id="background-type" name="type" aria-label="{{ .T "Background type" }}">
               <option value="">{{ .T "Background type" }}</option>
               <option value="0">{{ .T "None" }}</option>
               <option value="1" {{ if eq $type 1 }}selected{{ end }}>
@@ -116,6 +117,7 @@ AdditionalJS=https://cdnjs.cloudflare.com/ajax/libs/jquery-minicolors/2.2.4/jque
                 type="text"
                 {{ if and (eq $type 2) $value }}value="{{ $value }}"{{ end }}
                 id="colorpicker"
+                aria-label="{{ .T "Solid colour" }}"
                 name="value" />
             </div>
             <p class="little top margin">

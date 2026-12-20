@@ -1,18 +1,20 @@
+{{/* It gets the page, and how many columns the table has. */}}
 {{ define "simplepag" }}
+  {{ $page := index . 0 }}
   <tr>
-    <th colspan="{{ . }}">
+    <td colspan="{{ index . 1 }}">
       <div class="simplepag">
         <div class="ui left floated pagination menu">
-          <a class="icon item">
+          <button type="button" class="plain icon item" aria-label="{{ $page.T "Previous page" }}">
             <i class="left chevron icon"></i>
-          </a>
+          </button>
         </div>
         <div class="ui right floated pagination menu">
-          <a class="icon item">
+          <button type="button" class="plain icon item" aria-label="{{ $page.T "Next page" }}">
             <i class="right chevron icon"></i>
-          </a>
+          </button>
         </div>
       </div>
-    </th>
+    </td>
   </tr>
 {{ end }}
