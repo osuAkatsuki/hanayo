@@ -1555,6 +1555,11 @@ button.plain {
   cursor: pointer;
 }
 
+#navbar .ui.dropdown > button {
+  display: flex;
+  align-items: center;
+}
+
 #navbar .ui.dropdown.active > .menu {
   display: block;
   animation: slideInY 0.2s ease;
@@ -1592,6 +1597,11 @@ main:focus-visible,
   width: 28px;
   height: 28px;
   text-align: center !important;
+}
+
+.message-close {
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .footer {
@@ -1638,6 +1648,10 @@ h2.clan-heading {
   margin: -6px 0 22px;
   font-size: 32px;
   font-weight: 400;
+}
+
+h2.clan-heading.members {
+  margin: -16px 0 -4px;
 }
 
 .team-intro {
