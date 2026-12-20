@@ -20,7 +20,6 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/jmoiron/sqlx"
 	"github.com/osuAkatsuki/akatsuki-api/common"
-	"github.com/osuAkatsuki/hanayo/app/models"
 	"github.com/osuAkatsuki/hanayo/app/states/services"
 	settingsState "github.com/osuAkatsuki/hanayo/app/states/settings"
 	"github.com/osuAkatsuki/hanayo/app/usecases/geoloc"
@@ -63,7 +62,6 @@ func loadAssetManifest() {
 
 // funcMap contains useful functions for the various templates.
 var FuncMap = template.FuncMap{
-	"print": fmt.Println,
 	// asset returns the content-hashed path for a static asset
 	"asset": func(path string) string {
 		loadAssetManifest()
@@ -338,19 +336,6 @@ var FuncMap = template.FuncMap{
 	// unixNano returns the UNIX timestamp of when hanayo was started in nanoseconds.
 	"unixNano": func() string {
 		return strconv.FormatInt(hanayoStarted, 10)
-	},
-	// playstyle returns the string representation of a playstyle.
-	"playstyle": func(i float64, f *models.ProfileData) string {
-		var parts []string
-
-		p := int(i)
-		for k, v := range f.Playstyles() {
-			if p&(1<<uint(k)) > 0 {
-				parts = append(parts, v)
-			}
-		}
-
-		return strings.Join(parts, ", ")
 	},
 	// arithmetic plus/minus
 	"plus": func(i ...float64) float64 {

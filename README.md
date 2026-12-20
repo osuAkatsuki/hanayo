@@ -44,7 +44,7 @@ The translations are in [internal/locale/translations](internal/locale/translati
 
 To add a language, add it to `locale.Languages`, put its `jquery.timeago.*.js` into `web/static/timeago-locale`, and run the script.
 
-`go test ./...` fails if a text isn't marked or has no translation.
+`go test ./...` fails if a marked text has no translation, or if the HTML of a template has a text that isn't marked. It doesn't notice unmarked texts in Go and JavaScript.
 
 ## Docker
 

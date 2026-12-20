@@ -18,7 +18,7 @@ func TestEveryTextIsTranslated(t *testing.T) {
 	for _, problem := range f.problems {
 		t.Error(problem)
 	}
-	const fix = "run go run ./scripts/translations"
+	const fix = "run: go run ./scripts/translations"
 	for _, language := range locale.Languages {
 		if language.Code == locale.Default {
 			continue
@@ -32,13 +32,16 @@ func TestEveryTextIsTranslated(t *testing.T) {
 			translations map[string]string
 		}{{f.pages, catalog.Pages}, {f.scripts, catalog.Scripts}} {
 			for _, text := range part.texts {
-				if err := check(text.Text, part.translations[text.Text]); err != nil {
-					t.Errorf("%s: the translation of %q can't be used, %s (%s)", language.Code, text.Text, err, fix)
+				translated := part.translations[text.Text]
+				if translated == "" {
+					t.Errorf("%s: %q has no translation (%s)", language.Code, text.Text, fix)
+				} else if err := check(text.Text, translated); err != nil {
+					t.Errorf("%s: the translation of %q can't be used: %s", language.Code, text.Text, err)
 				}
 			}
 			for text := range part.translations {
 				if !part.texts.has(text) {
-					t.Errorf("%s: nothing uses %q anymore (%s)", language.Code, text, fix)
+					t.Errorf("%s: %q isn't used there anymore (%s)", language.Code, text, fix)
 				}
 			}
 		}

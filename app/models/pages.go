@@ -97,7 +97,7 @@ func (b BaseTemplateData) Conf() interface{} {
 }
 
 func (b *BaseTemplateData) T(s string, args ...interface{}) string {
-	return lu.T(b.Gin, s, args...)
+	return lu.T(b.Gin, lu.Text(s), args...)
 }
 
 // Playstyles returns what people can play with, in the page's language. The bits of a user's play style

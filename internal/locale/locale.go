@@ -14,10 +14,10 @@ import (
 
 // Catalog is a language's file in translations/. Its keys are the English texts.
 type Catalog struct {
-	// Pages are the texts of the templates and the Go code.
-	Pages map[string]string `json:"pages"`
-	// Scripts are those of the JavaScript, which gets them with each page.
+	// Scripts are the texts of the JavaScript, which gets them with each page.
 	Scripts map[string]string `json:"scripts"`
+	// Pages are those that only the templates and the Go code use.
+	Pages map[string]string `json:"pages"`
 }
 
 //go:embed translations/*.json
@@ -49,7 +49,10 @@ func load() map[string]Catalog {
 
 // Get returns text in the language with code, or as it is when there is no translation.
 func Get(code, text string, vars ...interface{}) string {
-	if translated := catalogs[code].Pages[text]; translated != "" {
+	catalog := catalogs[code]
+	if translated := catalog.Pages[text]; translated != "" {
+		text = translated
+	} else if translated := catalog.Scripts[text]; translated != "" {
 		text = translated
 	}
 	if len(vars) > 0 {

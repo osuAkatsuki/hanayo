@@ -1079,6 +1079,9 @@ function formatUnit(amount, unit) {
   }).format(amount);
 }
 
+// dateLocale is for dates without a time. English ones start with the day, as in "9 March 2022".
+var dateLocale = hanayoConf.language == "en" ? "en-gb" : hanayoConf.language;
+
 // formatDateTime is for the text that shows up when the mouse is on a date.
 function formatDateTime(isoString) {
   return new Date(isoString).toLocaleString(hanayoConf.language, {

@@ -14,14 +14,14 @@ func CompareHashPasswords(bcryptHash string, password string) error {
 	return err
 }
 
-func ValidatePassword(p string) string {
+func ValidatePassword(p string) lu.Text {
 	if len(p) < 8 {
-		return lu.Mark("Your password is too short! It must be at least 8 characters long.")
+		return lu.Text("Your password is too short! It must be at least 8 characters long.")
 	}
 
 	for _, k := range tp.TopPasswords {
 		if k == p {
-			return lu.Mark("Your password is one of the most common passwords on the entire internet. No way we're letting you use that!")
+			return lu.Text("Your password is one of the most common passwords on the entire internet. No way we're letting you use that!")
 		}
 	}
 

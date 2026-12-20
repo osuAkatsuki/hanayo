@@ -40,7 +40,7 @@ func (t texts) has(text string) bool {
 	return false
 }
 
-// found is what the source code has to translate.
+// found is what the source code has to translate. A text that both use is only in scripts.
 type found struct {
 	pages, scripts texts
 	// problems are places with a text that can't be translated as it is.
@@ -72,6 +72,13 @@ func find() (*found, error) {
 			return nil, err
 		}
 	}
+	var onlyPages texts
+	for _, text := range f.pages {
+		if !f.scripts.has(text.Text) {
+			onlyPages = append(onlyPages, text)
+		}
+	}
+	f.pages = onlyPages
 	return f, nil
 }
 
@@ -240,7 +247,7 @@ func (f *found) readGo(file, content string) error {
 			return true
 		}
 		function, ok := call.Fun.(*ast.SelectorExpr)
-		if !ok || function.Sel.Name != "T" && function.Sel.Name != "Mark" {
+		if !ok || function.Sel.Name != "T" && function.Sel.Name != "Text" {
 			return true
 		}
 		for _, arg := range call.Args {

@@ -1363,6 +1363,14 @@ body::-webkit-scrollbar-thumb {
   }
 }
 
+/* Some languages have headings with words that are longer than a phone's screen */
+@media only screen and (max-width: 500px) {
+  html:not([lang="en"]) :is(h1, h2, h3) {
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+}
+
 /* Modern button hover effects (exclude dropdowns to prevent menu misalignment) */
 .ui.button:not(.disabled):not(.loading):not(.dropdown) {
   transition: transform 0.15s ease,

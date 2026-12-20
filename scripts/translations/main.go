@@ -83,15 +83,19 @@ func update(ctx context.Context, language locale.Language, f *found) error {
 	}
 	translations := map[string]string{}
 	var missing texts
+	var broken []error
 	for _, text := range append(append(texts{}, f.pages...), f.scripts...) {
 		translated := catalog.Pages[text.Text]
 		if translated == "" {
 			translated = catalog.Scripts[text.Text]
 		}
-		if translated != "" {
-			translations[text.Text] = translated
-		} else if !missing.has(text.Text) {
+		if translated == "" {
 			missing = append(missing, text)
+			continue
+		}
+		translations[text.Text] = translated
+		if err := check(text.Text, translated); err != nil {
+			broken = append(broken, fmt.Errorf("correct the translation of %q, or delete it to have it translated again: %w", text.Text, err))
 		}
 	}
 
@@ -106,7 +110,7 @@ func update(ctx context.Context, language locale.Language, f *found) error {
 		}
 		fmt.Printf("%s: translated %d texts, %d left\n", language.Code, len(batch), len(missing))
 	}
-	return writeCatalog(language.Code, f, translations)
+	return errors.Join(append(broken, writeCatalog(language.Code, f, translations))...)
 }
 
 func catalogPath(code string) string {

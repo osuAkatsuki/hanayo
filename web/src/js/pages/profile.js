@@ -194,9 +194,7 @@ function applyPeakRankLabel() {
       var rank = addCommas(resp.data.rank);
       var date = Date.parse(resp.data.captured_at);
 
-      // English uses en-gb because we want `09 Mar 2022` syntax.
-      var locale = hanayoConf.language == "en" ? "en-gb" : hanayoConf.language;
-      var formatter = new Intl.DateTimeFormat(locale, {
+      var formatter = new Intl.DateTimeFormat(dateLocale, {
         day: "numeric",
         month: "short",
         year: "numeric",

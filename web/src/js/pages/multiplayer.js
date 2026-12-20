@@ -119,7 +119,7 @@ function generateFullDateFormat(date) {
     day: "numeric",
   };
 
-  return `${date.toLocaleDateString(hanayoConf.language, options)} ${generateTimeFormat(
+  return `${date.toLocaleDateString(dateLocale, options)} ${generateTimeFormat(
     date
   )}`;
 }
